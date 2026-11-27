@@ -49,6 +49,8 @@ import fi.anssi.kalakartta.ui.WeatherController
 import fi.anssi.kalakartta.ui.LocationController
 import fi.anssi.kalakartta.ui.ReplayMapController
 import fi.anssi.kalakartta.ui.MapNavigationController
+import fi.anssi.kalakartta.ui.SummaryMapNavigator
+import fi.anssi.kalakartta.ui.DiaryActivity
 import fi.anssi.kalakartta.ui.DialogOrientationLock
 import fi.anssi.kalakartta.ui.MAX_AUTOMATIC_MISSING_WEATHER_UPDATE_COUNT
 import fi.anssi.kalakartta.ui.MissingWeatherDataNotification
@@ -62,6 +64,7 @@ class MainActivity : AppCompatActivity() {
         const val MAP_STATE_LATITUDE = "map_state_latitude"
         const val MAP_STATE_LONGITUDE = "map_state_longitude"
         const val MAP_STATE_ZOOM = "map_state_zoom"
+        const val RETURN_TO_DIARY_STATE = "return_to_diary"
     }
 
     private val dialogOrientationLock by lazy { DialogOrientationLock(this) }
@@ -146,10 +149,12 @@ class MainActivity : AppCompatActivity() {
     }
 
     private var isSelectionMode = false
+    private var returnToDiaryOnBack = false
 
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
+        outState.putBoolean(RETURN_TO_DIARY_STATE, returnToDiaryOnBack)
         if (::map.isInitialized) {
             val center = map.mapCenter
             outState.putDouble(MAP_STATE_LATITUDE, center.latitude)
@@ -222,6 +227,8 @@ class MainActivity : AppCompatActivity() {
             }
 
             super.onCreate(savedInstanceState)
+            returnToDiaryOnBack = savedInstanceState?.getBoolean(RETURN_TO_DIARY_STATE)
+                ?: intent.getBooleanExtra(SummaryMapNavigator.EXTRA_RETURN_TO_DIARY, false)
 
             android.util.Log.d("KalaKartta", "before config init")
             Configuration.getInstance().userAgentValue = packageName
@@ -315,7 +322,13 @@ class MainActivity : AppCompatActivity() {
 
             onBackPressedDispatcher.addCallback(this, object : androidx.activity.OnBackPressedCallback(true) {
                 override fun handleOnBackPressed() {
-                    if (findViewById<android.view.View>(R.id.replayPlayerLayout).visibility == android.view.View.VISIBLE) {
+                    if (returnToDiaryOnBack) {
+                        returnToDiaryOnBack = false
+                        intent.removeExtra(SummaryMapNavigator.EXTRA_RETURN_TO_DIARY)
+                        startActivity(Intent(this@MainActivity, DiaryActivity::class.java).apply {
+                            addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
+                        })
+                    } else if (findViewById<android.view.View>(R.id.replayPlayerLayout).visibility == android.view.View.VISIBLE) {
                         val sessionId = replayMapController.getVisibleArchivedSessionId()
                         hideArchivedSession()
 
@@ -1061,6 +1074,9 @@ class MainActivity : AppCompatActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        if (intent.getBooleanExtra("EXTRA_ZOOM_TO_SUMMARY", false)) {
+            returnToDiaryOnBack = intent.getBooleanExtra(SummaryMapNavigator.EXTRA_RETURN_TO_DIARY, false)
+        }
         if (::mapNavigationController.isInitialized) {
             mapNavigationController.handleIntent(intent)
         }

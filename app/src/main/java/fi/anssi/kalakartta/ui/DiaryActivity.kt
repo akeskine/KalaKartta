@@ -322,7 +322,7 @@ class DiaryActivity : AppCompatActivity() {
         val mediaLayout = item.findViewById<LinearLayout>(R.id.mediaListLayout)
         item.tag = page.id
         item.findViewById<TextView>(R.id.diaryPageTitle).text = formatPageTitle(page, pageNumber)
-        details.text = buildPageDetails(page)
+        bindPageContent(item, page)
         DiaryMediaGallery.render(this, mediaLayout, media)
         setPageExpanded(item, false)
         item.setOnClickListener { setPageExpanded(item, details.visibility != View.VISIBLE) }
@@ -334,6 +334,7 @@ class DiaryActivity : AppCompatActivity() {
     private fun setPageExpanded(item: View, expanded: Boolean) {
         val visibility = if (expanded) View.VISIBLE else View.GONE
         item.findViewById<View>(R.id.diaryPageDetails).visibility = visibility
+        item.findViewById<View>(R.id.diaryPageStory).visibility = visibility
         item.findViewById<View>(R.id.expandDiaryPageIcon).rotation = if (expanded) 180f else 0f
         val mediaLayout = item.findViewById<LinearLayout>(R.id.mediaListLayout)
         mediaLayout.visibility = if (mediaLayout.childCount > 0) visibility else View.GONE
@@ -457,6 +458,15 @@ class DiaryActivity : AppCompatActivity() {
         }
     }
 
+    private fun bindPageContent(item: View, page: FishDiaryPage) {
+        item.findViewById<TextView>(R.id.diaryPageDetails).text = buildPageDetails(page)
+        item.findViewById<TextView>(R.id.diaryPageStoryText).text = page.story.ifBlank { "Ei kertomusta." }
+        item.findViewById<View>(R.id.diaryPageMapButton).setOnClickListener {
+            val range = DiaryPageDateRange.from(page)
+            SummaryMapNavigator.open(this, db, range.start, range.end, returnToDiary = true)
+        }
+    }
+
     private fun buildPageDetails(page: FishDiaryPage): CharSequence {
         val dates = formatPageDates(page)
         val result = SpannableStringBuilder()
@@ -464,9 +474,7 @@ class DiaryActivity : AppCompatActivity() {
         appendBoldLine(result, "Paikka: ", page.location.ifBlank { "-" })
         appendBoldLine(result, "Kalastustapa: ", page.fishingMethod.ifBlank { "-" })
         appendBoldLine(result, "Saalis: ", page.catch.ifBlank { "-" })
-        result.append("\n")
-        appendBoldLine(result, "Kertomus:\n", page.story.ifBlank { "Ei kertomusta." })
-        return result
+        return result.trimEnd()
     }
 
     private fun mediaForDate(date: Calendar): List<Media> {
@@ -583,7 +591,7 @@ class DiaryActivity : AppCompatActivity() {
         val details = item.findViewById<TextView>(R.id.diaryPageDetails)
         item.tag = page.id
         item.findViewById<TextView>(R.id.diaryPageTitle).text = formatPageTitle(page)
-        details.text = buildPageDetails(page)
+        bindPageContent(item, page)
         setPageExpanded(item, false)
         item.setOnClickListener { setPageExpanded(item, details.visibility != View.VISIBLE) }
         item.findViewById<ImageView>(R.id.editDiaryPageButton)

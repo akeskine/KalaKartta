@@ -11,7 +11,6 @@ import android.text.SpannableStringBuilder
 import android.text.Spanned
 import android.text.style.StyleSpan
 import android.graphics.Typeface
-import fi.anssi.kalakartta.MainActivity
 import android.os.Build
 import android.os.Bundle
 import android.view.View
@@ -59,7 +58,6 @@ class SummaryActivity : AppCompatActivity() {
     private lateinit var generateRangeSummaryButton: TextView
     private lateinit var summaryProgress: ProgressBar
     private lateinit var summaryProgressText: TextView
-    private lateinit var filterManager: FilterManager
     private var fishermanList: List<String> = emptyList()
 
     private val dateFormat = SimpleDateFormat("dd.MM.yyyy", Locale.getDefault())
@@ -104,8 +102,6 @@ class SummaryActivity : AppCompatActivity() {
         generateRangeSummaryButton = findViewById(R.id.generateRangeSummaryButton)
         summaryProgress = findViewById(R.id.summaryProgress)
         summaryProgressText = findViewById(R.id.summaryProgressText)
-
-        filterManager = FilterManager(this)
 
         copyToClipboardButton.setOnClickListener {
             val summary = summaryResultText.text.toString()
@@ -560,82 +556,17 @@ class SummaryActivity : AppCompatActivity() {
             cal.timeInMillis
         } else null
 
-        val startMinutes: Int? = if (startTimeSet && startDateTime != null) {
-            startDateTime!!.get(Calendar.HOUR_OF_DAY) * 60 + startDateTime!!.get(Calendar.MINUTE)
-        } else null
-
-        val endMinutes: Int? = if (endTimeSet && endDateTime != null) {
-            endDateTime!!.get(Calendar.HOUR_OF_DAY) * 60 + endDateTime!!.get(Calendar.MINUTE)
-        } else null
-
         val selectedFisherman = if (fishermanSpinner.selectedItemPosition > 0) {
             fishermanList[fishermanSpinner.selectedItemPosition]
         } else null
 
-        val filters = filterManager.getFilters().copy(
-            startDate = start,
-            endDate = end,
-            startTimeMinutes = null,
-            endTimeMinutes = null,
-            fisherman = selectedFisherman
-        )
-
-        val settingsStore = SettingsStore(getSharedPreferences("settings", MODE_PRIVATE))
-        val checkHeatmap = settingsStore.heatmapEnabled
-        val checkRoutes = settingsStore.fishingRoutesEnabled
-
-        fun moveSummaryToMap() {
-            filterManager.saveFilters(filters)
-
-            val intent = Intent(this, MainActivity::class.java)
-            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-            intent.putExtra("EXTRA_ZOOM_TO_SUMMARY", true)
-            if (start != null) {
-                intent.putExtra("EXTRA_START_TIME", start)
-            } else if (startDateTime != null) {
-                intent.putExtra("EXTRA_START_TIME", startDateTime!!.timeInMillis)
-            }
-            if (end != null) {
-                intent.putExtra("EXTRA_END_TIME", end)
-            } else if (endDateTime != null) {
-                intent.putExtra("EXTRA_END_TIME", endDateTime!!.timeInMillis)
-            }
-            if (selectedFisherman != null) {
-                intent.putExtra("EXTRA_SUMMARY_FISHERMAN", selectedFisherman)
-            }
-            startActivity(intent)
-            finish()
-        }
-
-        if (!checkHeatmap && !checkRoutes) {
-            moveSummaryToMap()
-            return
-        }
-
-        SettingsManager.checkLimits(
-            context = this,
+        SummaryMapNavigator.open(
+            activity = this,
             db = db,
-            lifecycleScope = lifecycleScope,
-            checkHeatmap = checkHeatmap,
-            checkRoutes = checkRoutes,
-            providedFilters = FilterManager.Filters(
-                startDate = start,
-                endDate = end,
-                fisherman = selectedFisherman
-            ),
-            onResult = { withinLimits ->
-                if (!withinLimits) {
-                    settingsStore.heatmapEnabled = false
-                    settingsStore.fishingRoutesEnabled = false
-                    Toast.makeText(
-                        this,
-                        "Reitit ja heat map piilotettiin, koska kehittäjäasetusten rajat ylittyivät",
-                        Toast.LENGTH_LONG
-                    ).show()
-                }
-                moveSummaryToMap()
-            },
-            showWarning = false
+            start = start,
+            end = end,
+            fisherman = selectedFisherman,
+            onOpened = { finish() }
         )
     }
 

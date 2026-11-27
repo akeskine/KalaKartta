@@ -38,6 +38,7 @@
     <string name="fish_diary_fishing_method">Kalastustapa</string>
     <string name="fish_diary_catch">Saalis</string>
     <string name="fish_diary_story">Kertomus</string>
+    <string name="fish_diary_show_summary_on_map">Näytä päiväkirjasivun aikavälin yhteenveto kartalla</string>
     <string name="fisherman">Kalastaja</string>
     <string name="lure">Viehe</string>
     <string name="lure_color">Väri</string>
