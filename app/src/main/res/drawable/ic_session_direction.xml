@@ -1,0 +1,23 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- Each outline leaves a 1dp band outside the next layer. -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#000000"
+        android:strokeWidth="4"
+        android:strokeLineJoin="round"
+        android:pathData="M24,8 L38,40 L24,34 L10,40 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#FF0000"
+        android:strokeWidth="2"
+        android:strokeLineJoin="round"
+        android:pathData="M24,8 L38,40 L24,34 L10,40 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M24,8 L38,40 L24,34 L10,40 Z" />
+</vector>

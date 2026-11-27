@@ -12,6 +12,7 @@ import android.view.MotionEvent
 import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
+import androidx.core.graphics.drawable.toBitmap
 import com.google.android.material.button.MaterialButton
 import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.MapView as OsmMapView
@@ -90,6 +91,10 @@ class LocationController(
                     android.util.Log.e("LocationController", "Error drawing location overlay: ${e.message}")
                 }
             }
+        }
+        ContextCompat.getDrawable(activity, R.drawable.ic_session_direction)?.let { arrow ->
+            locationOverlay.setDirectionIcon(arrow.toBitmap())
+            locationOverlay.setDirectionAnchor(0.5f, 0.5f)
         }
         map.overlays.add(locationOverlay)
         requestLocationPermission()
