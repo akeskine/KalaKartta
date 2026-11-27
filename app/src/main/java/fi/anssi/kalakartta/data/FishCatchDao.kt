@@ -40,6 +40,9 @@ interface FishCatchDao {
     @Query("SELECT * FROM FishCatch WHERE caughtAt >= :startDate AND caughtAt <= :endDate")
     fun getCatchesInRange(startDate: Long, endDate: Long): List<FishCatch>
 
+    @Query("SELECT EXISTS(SELECT 1 FROM FishCatch WHERE caughtAt >= :startDate AND caughtAt <= :endDate AND species != 'UNKNOWN')")
+    fun hasFishPointsInRange(startDate: Long, endDate: Long): Boolean
+
     data class FishermanCount(
         val fisherman: String,
         val count: Int

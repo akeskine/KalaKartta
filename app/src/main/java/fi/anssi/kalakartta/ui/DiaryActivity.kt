@@ -157,6 +157,18 @@ class DiaryActivity : AppCompatActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        if (!::diaryPagesContainer.isInitialized || !::searchResultsRecyclerView.isInitialized) return
+        for (container in listOf(diaryPagesContainer, searchResultsRecyclerView)) {
+            for (index in 0 until container.childCount) {
+                val button = container.getChildAt(index).findViewById<View>(R.id.diaryPageMapButton)
+                val page = button.tag as? FishDiaryPage ?: continue
+                updateMapButtonVisibility(button, page)
+            }
+        }
+    }
+
     override fun onSaveInstanceState(outState: Bundle) {
         outState.putString(SEARCH_QUERY_STATE, if (isSearchMode) searchQuery else "")
         super.onSaveInstanceState(outState)
@@ -461,9 +473,24 @@ class DiaryActivity : AppCompatActivity() {
     private fun bindPageContent(item: View, page: FishDiaryPage) {
         item.findViewById<TextView>(R.id.diaryPageDetails).text = buildPageDetails(page)
         item.findViewById<TextView>(R.id.diaryPageStoryText).text = page.story.ifBlank { "Ei kertomusta." }
-        item.findViewById<View>(R.id.diaryPageMapButton).setOnClickListener {
+        val mapButton = item.findViewById<View>(R.id.diaryPageMapButton)
+        mapButton.tag = page
+        mapButton.visibility = View.INVISIBLE
+        updateMapButtonVisibility(mapButton, page)
+        mapButton.setOnClickListener {
             val range = DiaryPageDateRange.from(page)
             SummaryMapNavigator.open(this, db, range.start, range.end, returnToDiary = true)
+        }
+    }
+
+    private fun updateMapButtonVisibility(button: View, page: FishDiaryPage) {
+        val range = DiaryPageDateRange.from(page)
+        lifecycleScope.launch {
+            val hasMapContent = withContext(Dispatchers.IO) {
+                db.fishingSessionDao().hasSessionInRange(range.start, range.end) ||
+                    db.fishCatchDao().hasFishPointsInRange(range.start, range.end)
+            }
+            button.visibility = if (hasMapContent) View.VISIBLE else View.INVISIBLE
         }
     }
 

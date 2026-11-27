@@ -22,6 +22,9 @@ interface FishingSessionDao {
     @Query("SELECT * FROM FishingSession WHERE (startedAt <= :endDate AND (endedAt IS NULL OR endedAt >= :startDate))")
     fun getSessionsInRange(startDate: Long, endDate: Long): List<FishingSession>
 
+    @Query("SELECT EXISTS(SELECT 1 FROM FishingSession WHERE startedAt <= :endDate AND (endedAt IS NULL OR endedAt >= :startDate))")
+    fun hasSessionInRange(startDate: Long, endDate: Long): Boolean
+
     @Query("DELETE FROM FishingSession WHERE id = :id")
     fun deleteById(id: Long)
 
