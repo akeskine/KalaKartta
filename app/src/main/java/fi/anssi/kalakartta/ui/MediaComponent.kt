@@ -2,7 +2,6 @@ package fi.anssi.kalakartta.ui
 
 import android.content.Context
 import android.content.Intent
-import android.graphics.BitmapFactory
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.*
@@ -31,7 +30,10 @@ object MediaComponent {
             fileName.visibility = if (showFileName || !isImage) View.VISIBLE else View.GONE
             if (isImage) {
                 val file = File(context.filesDir, "media/${item.fileName}")
-                if (file.exists()) { thumb.setImageBitmap(BitmapFactory.decodeFile(file.absolutePath)); thumb.visibility = View.VISIBLE }
+                MediaThumbnailLoader.decode(file, thumb.layoutParams.width)?.let { bitmap ->
+                    thumb.setImageBitmap(bitmap)
+                    thumb.visibility = View.VISIBLE
+                }
             }
             view.setOnClickListener { open(context, item) }
             view.isClickable = true
