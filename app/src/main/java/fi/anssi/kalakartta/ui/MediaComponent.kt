@@ -23,17 +23,30 @@ object MediaComponent {
         container.removeAllViews()
         media.forEach { item ->
             val view = LayoutInflater.from(context).inflate(R.layout.item_media, container, false)
+            val preview = view.findViewById<View>(R.id.mediaPreview)
             val thumb = view.findViewById<ImageView>(R.id.mediaThumbnail)
+            thumb.contentDescription = item.originalFileName
             val fileName = view.findViewById<TextView>(R.id.mediaFileName)
             fileName.text = item.originalFileName
             val isImage = item.mimeType.startsWith("image/")
+            val isVideo = item.mimeType.startsWith("video/")
+            view.findViewById<View>(R.id.mediaVideoBadge).visibility = if (isVideo) View.VISIBLE else View.GONE
             fileName.visibility = if (showFileName || !isImage) View.VISIBLE else View.GONE
             if (isImage) {
                 val file = File(context.filesDir, "media/${item.fileName}")
                 MediaThumbnailLoader.decode(file, thumb.layoutParams.width)?.let { bitmap ->
                     thumb.setImageBitmap(bitmap)
-                    thumb.visibility = View.VISIBLE
+                    preview.visibility = View.VISIBLE
                 }
+            } else {
+                thumb.setImageResource(when {
+                    item.mimeType.startsWith("audio/") -> R.drawable.ic_media_audio
+                    isVideo -> R.drawable.ic_media_video
+                    else -> R.drawable.ic_media_file
+                })
+                val iconPadding = (14 * context.resources.displayMetrics.density).toInt()
+                thumb.setPadding(iconPadding, iconPadding, iconPadding, iconPadding)
+                preview.visibility = View.VISIBLE
             }
             view.setOnClickListener { open(context, item) }
             view.isClickable = true
@@ -54,6 +67,24 @@ object MediaComponent {
                     .setNegativeButton("Peruuta", null).show()
             }
             container.addView(view)
+            if (isVideo) {
+                (context as? LifecycleOwner)?.lifecycleScope?.launch {
+                    val bitmap = withContext(Dispatchers.IO) {
+                        MediaThumbnailLoader.decodeVideo(
+                            File(context.filesDir, "media/${item.fileName}"),
+                            thumb.layoutParams.width
+                        )
+                    }
+                    if (bitmap != null) {
+                        if (view.parent === container) {
+                            thumb.setPadding(0, 0, 0, 0)
+                            thumb.setImageBitmap(bitmap)
+                        } else {
+                            bitmap.recycle()
+                        }
+                    }
+                }
+            }
         }
     }
 

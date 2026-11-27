@@ -323,7 +323,7 @@ class DiaryActivity : AppCompatActivity() {
         item.tag = page.id
         item.findViewById<TextView>(R.id.diaryPageTitle).text = formatPageTitle(page, pageNumber)
         details.text = buildPageDetails(page)
-        MediaComponent.render(this, mediaLayout, media, { false }, showFileName = false)
+        DiaryMediaGallery.render(this, mediaLayout, media)
         setPageExpanded(item, false)
         item.setOnClickListener { setPageExpanded(item, details.visibility != View.VISIBLE) }
         item.findViewById<ImageView>(R.id.editDiaryPageButton).setOnClickListener { showPageMenu(it, page) }

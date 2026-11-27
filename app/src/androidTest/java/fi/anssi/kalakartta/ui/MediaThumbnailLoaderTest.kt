@@ -87,6 +87,13 @@ class MediaThumbnailLoaderTest {
         assertNull(MediaThumbnailLoader.decode(invalid, 60))
     }
 
+    @Test
+    fun skipsMissingAndInvalidVideos() {
+        assertNull(MediaThumbnailLoader.decodeVideo(File(temporaryFolder.root, "missing.mp4"), 80))
+        val invalid = temporaryFolder.newFile("invalid.mp4").apply { writeText("invalid video") }
+        assertNull(MediaThumbnailLoader.decodeVideo(invalid, 80))
+    }
+
     private fun createImage(
         width: Int = 80,
         height: Int = 40,

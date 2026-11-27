@@ -284,4 +284,6 @@
     <string name="fish_size_large">suuri</string>
     <string name="fish_size_giant">jätti</string>
     <string name="fish_size_none">ei valintoja</string>
+    <string name="media_open_photo">Avaa kuva: %1$s</string>
+    <string name="media_open_video">Avaa video: %1$s</string>
 </resources>

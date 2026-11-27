@@ -7,13 +7,31 @@
     android:gravity="center_vertical"
     android:padding="8dp">
 
-    <ImageView
-        android:id="@+id/mediaThumbnail"
+    <FrameLayout
+        android:id="@+id/mediaPreview"
         android:layout_width="60dp"
         android:layout_height="60dp"
-        android:scaleType="centerCrop"
         android:layout_marginEnd="8dp"
-        android:visibility="gone" />
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/mediaThumbnail"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:scaleType="centerCrop" />
+
+        <ImageView
+            android:id="@+id/mediaVideoBadge"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="4dp"
+            android:background="@drawable/media_video_badge_background"
+            android:padding="4dp"
+            android:src="@drawable/ic_media_play"
+            android:importantForAccessibility="no"
+            android:visibility="gone" />
+    </FrameLayout>
 
     <TextView
         android:id="@+id/mediaFileName"
