@@ -5,18 +5,15 @@ import android.graphics.drawable.GradientDrawable
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
-import android.widget.AdapterView
-import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.GridLayout
-import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.ScrollView
-import android.widget.Spinner
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.doOnLayout
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.color.MaterialColors
 import fi.anssi.kalakartta.R
@@ -38,10 +35,8 @@ internal class CopernicusDatePickerDialog(
         val calendar = CopernicusDateSettings.calendarFor(selectedDate).apply { set(Calendar.DAY_OF_MONTH, 1) }
         val firstYear = minOf(2014, calendar.get(Calendar.YEAR))
         val lastYear = maxOf(Calendar.getInstance().get(Calendar.YEAR), calendar.get(Calendar.YEAR))
-        val years = (firstYear..lastYear).toList()
         var year = calendar.get(Calendar.YEAR)
         var month = calendar.get(Calendar.MONTH)
-        var updatingSelectors = false
         var availableDates: Set<String>? = null
         var request: Job? = null
         val cache = mutableMapOf<Pair<Int, Int>, Set<String>>()
@@ -51,39 +46,10 @@ internal class CopernicusDatePickerDialog(
             orientation = LinearLayout.VERTICAL
             setPadding(dp(4), dp(4), dp(4), dp(8))
         }
-        val navigation = LinearLayout(activity).apply { gravity = Gravity.CENTER_VERTICAL }
-        fun navigationButton(icon: Int, description: Int) = ImageButton(activity).apply {
-            setImageResource(icon)
-            contentDescription = activity.getString(description)
-            setBackgroundResource(android.R.color.transparent)
-            layoutParams = LinearLayout.LayoutParams(dp(48), dp(48))
+        val navigation = MonthYearSelector(activity, firstYear..lastYear, year, month).apply {
+            monthSpinner.id = R.id.copernicusCalendarMonth
+            yearSpinner.id = R.id.copernicusCalendarYear
         }
-        val previous = navigationButton(android.R.drawable.ic_media_previous, R.string.copernicus_previous_month)
-        val next = navigationButton(android.R.drawable.ic_media_next, R.string.copernicus_next_month)
-        fun <T> selectorAdapter(items: List<T>) =
-            ArrayAdapter(activity, R.layout.copernicus_calendar_spinner_item, items).apply {
-                setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-            }
-        val monthSpinner = Spinner(activity).apply {
-            id = R.id.copernicusCalendarMonth
-            contentDescription = activity.getString(R.string.copernicus_calendar_month)
-            adapter = selectorAdapter(DateFormatSymbols(locale).months.take(12).map { it.take(3).uppercase(locale) })
-            setPadding(dp(2), 0, dp(20), 0)
-            layoutParams = LinearLayout.LayoutParams(0, dp(48), 1f)
-            setSelection(month)
-        }
-        val yearSpinner = Spinner(activity).apply {
-            id = R.id.copernicusCalendarYear
-            contentDescription = activity.getString(R.string.copernicus_calendar_year)
-            adapter = selectorAdapter(years)
-            setPadding(dp(2), 0, dp(20), 0)
-            layoutParams = LinearLayout.LayoutParams(dp(96), dp(48))
-            setSelection(years.indexOf(year))
-        }
-        navigation.addView(previous)
-        navigation.addView(monthSpinner)
-        navigation.addView(yearSpinner)
-        navigation.addView(next)
         content.addView(navigation)
         val progress = ProgressBar(activity, null, android.R.attr.progressBarStyleHorizontal).apply {
             id = R.id.copernicusCalendarLoading
@@ -107,11 +73,13 @@ internal class CopernicusDatePickerDialog(
             visibility = View.GONE
         }
         content.addView(retry)
-        content.addView(TextView(activity).apply {
+        val legend = TextView(activity).apply {
+            id = R.id.copernicusCalendarLegend
             setText(R.string.copernicus_calendar_legend)
-            setPadding(dp(4), dp(8), dp(4), 0)
+            setPadding(dp(20), dp(8), dp(20), 0)
             textSize = 13f
-        })
+        }
+        content.addView(legend)
         val dialog = AlertDialog.Builder(activity)
             .setTitle(R.string.copernicus_custom_date)
             .setView(ScrollView(activity).apply { addView(content) })
@@ -192,8 +160,6 @@ internal class CopernicusDatePickerDialog(
             availableDates = cache[key]
             retry.visibility = View.GONE
             renderDays()
-            previous.isEnabled = year > firstYear || month > Calendar.JANUARY
-            next.isEnabled = year < lastYear || month < Calendar.DECEMBER
             fun finishLoading() {
                 progress.visibility = View.INVISIBLE
                 status.text = ""
@@ -225,38 +191,21 @@ internal class CopernicusDatePickerDialog(
             }
         }
 
-        fun changeMonth(newYear: Int, newMonth: Int) {
-            if (year == newYear && month == newMonth) return
+        navigation.onMonthChanged = { newYear, newMonth ->
             year = newYear
             month = newMonth
             calendar.set(year, month, 1)
-            updatingSelectors = true
-            monthSpinner.setSelection(month)
-            yearSpinner.setSelection(years.indexOf(year))
-            updatingSelectors = false
             loadMonth()
-        }
-        val selectionListener = object : AdapterView.OnItemSelectedListener {
-            override fun onNothingSelected(parent: AdapterView<*>?) = Unit
-            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
-                if (updatingSelectors) return
-                changeMonth(years[yearSpinner.selectedItemPosition], monthSpinner.selectedItemPosition)
-            }
-        }
-        monthSpinner.onItemSelectedListener = selectionListener
-        yearSpinner.onItemSelectedListener = selectionListener
-        previous.setOnClickListener {
-            val earlier = calendar.clone() as Calendar
-            earlier.add(Calendar.MONTH, -1)
-            changeMonth(earlier.get(Calendar.YEAR), earlier.get(Calendar.MONTH))
-        }
-        next.setOnClickListener {
-            val later = calendar.clone() as Calendar
-            later.add(Calendar.MONTH, 1)
-            changeMonth(later.get(Calendar.YEAR), later.get(Calendar.MONTH))
         }
         retry.setOnClickListener { loadMonth() }
         onShowDialog(dialog)
+        legend.doOnLayout {
+            val title = dialog.findViewById<TextView>(androidx.appcompat.R.id.alertTitle) ?: return@doOnLayout
+            val titlePosition = IntArray(2).also { title.getLocationInWindow(it) }
+            val legendPosition = IntArray(2).also { legend.getLocationInWindow(it) }
+            val inset = (titlePosition[0] + title.compoundPaddingLeft - legendPosition[0]).coerceAtLeast(0)
+            legend.setPadding(inset, legend.paddingTop, inset, legend.paddingBottom)
+        }
         loadMonth()
     }
 }

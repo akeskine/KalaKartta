@@ -42,11 +42,20 @@ class CopernicusDatePickerDialogTest {
                         label.paint.measureText(label.text.toString()) <= availableWidth)
                 }
                 val months = dialog.findViewById<Spinner>(R.id.copernicusCalendarMonth)!!
-                for (index in 0 until months.count) {
-                    val month = months.getItemAtPosition(index).toString()
-                    assertEquals(3, month.length)
-                    assertEquals(month.uppercase(java.util.Locale.getDefault()), month)
+                val locale = java.util.Locale.getDefault()
+                val monthNames = (0..11).map { index ->
+                    java.text.SimpleDateFormat("LLLL", locale).format(java.util.Calendar.getInstance().apply {
+                        set(2026, index, 1)
+                    }.time).lowercase(locale)
                 }
+                for (index in 0 until months.count) {
+                    assertEquals(monthNames[index], months.getItemAtPosition(index).toString())
+                }
+                val title = dialog.findViewById<TextView>(androidx.appcompat.R.id.alertTitle)!!
+                val legend = dialog.findViewById<TextView>(R.id.copernicusCalendarLegend)!!
+                val titlePosition = IntArray(2).also { title.getLocationInWindow(it) }
+                val legendPosition = IntArray(2).also { legend.getLocationInWindow(it) }
+                assertEquals(titlePosition[0] + title.compoundPaddingLeft, legendPosition[0] + legend.compoundPaddingLeft)
                 assertEquals(View.VISIBLE, dialog.findViewById<View>(R.id.copernicusCalendarLoading)!!.visibility)
                 assertFalse(hasImage(dialog, "2026-11-26"))
             }

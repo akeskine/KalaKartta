@@ -24,41 +24,11 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:layout_marginBottom="8dp">
-
-                <Button
-                    android:id="@+id/prevMonthButton"
-                    style="@style/Widget.Material3.Button.TextButton"
-                    android:layout_width="wrap_content"
+            <FrameLayout
+                    android:id="@+id/calendarNavigation"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="&lt;" />
-
-                <TextView
-                    android:id="@+id/monthYearText"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:text="Elokuu 2026"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:background="?attr/selectableItemBackground"
-                    android:contentDescription="Valitse kuukausi ja vuosi" />
-
-                <Button
-                    android:id="@+id/nextMonthButton"
-                    style="@style/Widget.Material3.Button.TextButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="&gt;" />
-            </LinearLayout>
+                    android:layout_marginBottom="8dp" />
 
             <GridLayout
                 android:id="@+id/calendarGrid"

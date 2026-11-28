@@ -175,7 +175,7 @@ Kalastussessiot mahdollistavat kuljetun reitin tallentamisen automaattisesti tau
 - **Tallennuksen aloitus:** **Valikko -> Kalastussessiot -> Aloita tallennus**. Kun tallennus on käynnissä, kartan vasemmassa yläkulmassa näkyy REC-teksti. Tallennuksen aloitus on mahdollista vain, jos sijaintipalvelu on puhelimessa päällä.
 - **Tallennuksen lopetus:** **Valikko -> Kalastussessiot -> Lopeta tallennus**.
 - **Sessioiden tarkastelu:** Pääset selaamaan tallennettuja sessioita kohdasta **Valikko -> Kalastussessiot -> Hae kalastussessiot**.
-- **Kalenteri:** Sessiot on järjestetty kalenteriin. Valitse päivä nähdäksesi kyseisen päivän sessiot.
+- **Kalenteri:** Sessiot on järjestetty kalenteriin. Vaihda kuukautta ja vuotta suoraan kalenterin yläpuolisista valikoista tai selaa kuukausia nuolilla. Valinta päivittää kalenterin heti. Valitse päivä nähdäksesi kyseisen päivän sessiot.
 - **Toistaminen:** Klikkaamalla sessiota näet sen keston, pituuden ja reittipisteiden määrän. Voit toistaa session kartalla painamalla **"Toista"**. Toiston käynnistys on manuaalinen. Toiston aikana voit säätää nopeutta (jopa 2880x), kelata reittiä eteen ja taaksepäin tai pysäyttää toiston haluamaasi kohtaan.
 - **Muokkaus ja trimmaus:** Voit muokata session tietoja, kuten **kalastajan nimeä**, session editorissa. Trimmaustoiminnolla voit poistaa session alusta tai lopusta turhia siirtymiä (esim. siirtymä rannasta kalapaikalle).
 - **Tallennusvälit:** Voit säätää reittipisteiden tallennusvälejä omassa dialogissaan. Sovellus pidentää tallennusväliä automaattisesti, jos pysyt paikallaan (etäisyys < 20 m) akun säästämiseksi.
@@ -213,7 +213,7 @@ Puhuva kello on toiminnallisuus, joka kertoo kellonajan ja muita tietoja äänee
 
 Kalapäiväkirja löytyy kohdasta **Valikko -> Kalapäiväkirja**. Se on erillinen muistiinpano-osio saalismerkinnöistä ja kalastussessioista koostuville reissukuvauksille.
 
-- **Kalenterin käyttö:** Kalenterissa päivä, jolla on vähintään yksi päiväkirjasivu, merkitään erillisellä ilmaisimella. Vaihda kuukautta nuolipainikkeilla tai napauttamalla kuukausi- ja vuositekstiä. Valitse päivä nähdäksesi sitä koskevat sivut. Koko näkymää voi vierittää myös vaakasuuntaisessa näyttötilassa.
+- **Kalenterin käyttö:** Kalenterissa päivä, jolla on vähintään yksi päiväkirjasivu, merkitään erillisellä ilmaisimella. Vaihda kuukautta ja vuotta suoraan kalenterin yläpuolisista valikoista tai selaa kuukausia nuolilla. Valinta päivittää kalenterin heti. Valitse päivä nähdäksesi sitä koskevat sivut. Koko näkymää voi vierittää myös vaakasuuntaisessa näyttötilassa.
 - **Uusi sivu:** Valitse **Lisää päiväkirjasivu**, valitse päivämäärä ja syötä paikka, kalastustapa, saalis ja kertomus. Valitsemalla **Usean päivän merkintä** voit antaa sivulle myös loppupäivämäärän.
 - **Tekstin generointi:** **Saalis**-kentän **Generoi** muodostaa yhteenvedon valitun aikavälin saaliista. **Kertomus**-kentän **Generoi** muodostaa yhteenvedon samalla aikavälillä tallennetuista kalastussessioista. Voit muokata muodostettua tekstiä ennen tallentamista.
 - **Media:** Päiväkirjasivulle voi liittää kuvia, äänitteitä ja videoita. Kalenterinäkymässä kortin avaaminen näyttää sivun tiedot ja siihen liittyvän median.

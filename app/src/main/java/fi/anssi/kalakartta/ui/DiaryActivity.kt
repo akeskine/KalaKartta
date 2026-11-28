@@ -42,10 +42,10 @@ import kotlin.math.abs
 class DiaryActivity : AppCompatActivity() {
     private lateinit var db: AppDatabase
     private lateinit var calendarGrid: GridLayout
-    private lateinit var monthYearText: TextView
+    private lateinit var monthYearSelector: MonthYearSelector
     private lateinit var diaryPagesContainer: LinearLayout
     private lateinit var noPagesText: TextView
-    private lateinit var calendarNavigation: View
+    private lateinit var calendarNavigation: FrameLayout
     private lateinit var diaryPagesDivider: View
     private lateinit var diaryScrollView: ScrollView
     private lateinit var searchEdit: EditText
@@ -107,10 +107,15 @@ class DiaryActivity : AppCompatActivity() {
         ViewCompat.requestApplyInsets(diaryScrollView)
         db = AppDatabase.getInstance(this)
         calendarGrid = findViewById(R.id.calendarGrid)
-        monthYearText = findViewById(R.id.monthYearText)
         diaryPagesContainer = findViewById(R.id.diaryPagesContainer)
         noPagesText = findViewById(R.id.noPagesText)
         calendarNavigation = findViewById(R.id.calendarNavigation)
+        monthYearSelector = MonthYearSelector(
+            this, 1..9999, currentCalendar.get(Calendar.YEAR), currentCalendar.get(Calendar.MONTH)
+        ).apply { onMonthChanged = { year, month -> navigateToMonth(year, month) } }
+        calendarNavigation.addView(monthYearSelector, FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT
+        ))
         diaryPagesDivider = findViewById(R.id.diaryPagesDivider)
         searchEdit = findViewById(R.id.diarySearchEdit)
         searchButton = findViewById(R.id.diarySearchButton)
@@ -125,9 +130,6 @@ class DiaryActivity : AppCompatActivity() {
                 finishToMap()
             }
         })
-        findViewById<Button>(R.id.prevMonthButton).setOnClickListener { changeMonth(-1) }
-        findViewById<Button>(R.id.nextMonthButton).setOnClickListener { changeMonth(1) }
-        monthYearText.setOnClickListener { MonthYearPickerDialog.show(this, currentCalendar) { y, m -> navigateToMonth(y, m) } }
         findViewById<View>(R.id.addDiaryPageButton).setOnClickListener { openNewPage() }
         searchButton.setOnClickListener { performSearch(searchEdit.text.toString()) }
         clearSearchButton.setOnClickListener { searchEdit.text.clear() }
@@ -284,12 +286,6 @@ class DiaryActivity : AppCompatActivity() {
         val totalCount: Int?,
         val pages: List<FishDiaryPage>
     )
-
-    private fun changeMonth(amount: Int) {
-        val target = currentCalendar.clone() as Calendar
-        target.set(Calendar.DAY_OF_MONTH, 1); target.add(Calendar.MONTH, amount)
-        navigateToMonth(target.get(Calendar.YEAR), target.get(Calendar.MONTH))
-    }
 
     private fun navigateToMonth(year: Int, month: Int) {
         val day = selectedCalendar.get(Calendar.DAY_OF_MONTH)
@@ -559,8 +555,7 @@ class DiaryActivity : AppCompatActivity() {
 
     private fun updateCalendar() {
         calendarGrid.removeAllViews()
-        val sdf = SimpleDateFormat("MMMM yyyy", Locale("fi", "FI")).apply { timeZone = this@DiaryActivity.timeZone }
-        monthYearText.text = sdf.format(currentCalendar.time).replaceFirstChar { it.uppercase() }
+        monthYearSelector.setMonth(currentCalendar.get(Calendar.YEAR), currentCalendar.get(Calendar.MONTH))
         val cal = currentCalendar.clone() as Calendar; cal.set(Calendar.DAY_OF_MONTH, 1)
         var first = cal.get(Calendar.DAY_OF_WEEK) - Calendar.MONDAY; if (first < 0) first += 7
         listOf("ma", "ti", "ke", "to", "pe", "la", "su").forEach { name ->

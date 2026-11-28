@@ -27,7 +27,7 @@ class FishingSessionActivity : AppCompatActivity() {
 
     private lateinit var db: AppDatabase
     private lateinit var calendarGrid: GridLayout
-    private lateinit var monthYearText: TextView
+    private lateinit var monthYearSelector: MonthYearSelector
     private lateinit var sessionsContainer: LinearLayout
     private lateinit var sessionsLabel: TextView
     private lateinit var mergeSessionsButton: TextView
@@ -75,7 +75,12 @@ class FishingSessionActivity : AppCompatActivity() {
 
         db = AppDatabase.getInstance(this)
         calendarGrid = findViewById(R.id.calendarGrid)
-        monthYearText = findViewById(R.id.monthYearText)
+        monthYearSelector = MonthYearSelector(
+            this, 1..9999, currentCalendar.get(Calendar.YEAR), currentCalendar.get(Calendar.MONTH)
+        ).apply { onMonthChanged = { year, month -> navigateToMonth(year, month) } }
+        findViewById<FrameLayout>(R.id.calendarNavigation).addView(monthYearSelector, FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT
+        ))
         sessionsContainer = findViewById(R.id.sessionsContainer)
         sessionsLabel = findViewById(R.id.sessionsLabel)
         mergeSessionsButton = findViewById(R.id.mergeSessionsButton)
@@ -94,20 +99,6 @@ class FishingSessionActivity : AppCompatActivity() {
             }
         })
 
-        findViewById<Button>(R.id.prevMonthButton).setOnClickListener {
-            changeMonth(-1)
-        }
-
-        findViewById<Button>(R.id.nextMonthButton).setOnClickListener {
-            changeMonth(1)
-        }
-
-        monthYearText.setOnClickListener {
-            MonthYearPickerDialog.show(this, currentCalendar) { year, month ->
-                navigateToMonth(year, month)
-            }
-        }
-
         loadSessions()
     }
 
@@ -119,13 +110,6 @@ class FishingSessionActivity : AppCompatActivity() {
     private fun finishToMap() {
         setResult(RESULT_OK)
         finish()
-    }
-
-    private fun changeMonth(amount: Int) {
-        val target = currentCalendar.clone() as Calendar
-        target.set(Calendar.DAY_OF_MONTH, 1)
-        target.add(Calendar.MONTH, amount)
-        navigateToMonth(target.get(Calendar.YEAR), target.get(Calendar.MONTH))
     }
 
     private fun navigateToMonth(year: Int, month: Int) {
@@ -188,8 +172,7 @@ class FishingSessionActivity : AppCompatActivity() {
     private fun updateCalendar() {
         calendarGrid.removeAllViews()
         
-        val sdf = SimpleDateFormat("MMMM yyyy", Locale("fi", "FI"))
-        monthYearText.text = sdf.format(currentCalendar.time).replaceFirstChar { it.uppercase() }
+        monthYearSelector.setMonth(currentCalendar.get(Calendar.YEAR), currentCalendar.get(Calendar.MONTH))
 
         val cal = currentCalendar.clone() as Calendar
         cal.set(Calendar.DAY_OF_MONTH, 1)

@@ -4,6 +4,7 @@
     <item name="copernicusCalendarYear" type="id" />
     <item name="copernicusCalendarGrid" type="id" />
     <item name="copernicusCalendarStatus" type="id" />
+    <item name="copernicusCalendarLegend" type="id" />
     <item name="copernicusCalendarLoading" type="id" />
     <item name="copernicusCalendarRetry" type="id" />
     <string name="copernicus_calendar_month">Kuukausi</string>
