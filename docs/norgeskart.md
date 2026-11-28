@@ -13,11 +13,11 @@ URL: `https://cache.kartverket.no/v1/wmts/1.0.0/{layer}/default/webmercator/{mat
 
 ## Lisenssi ja lähdemerkinnät
 
-[Kartverketin käyttöehdot](https://www.kartverket.no/api-og-data/vilkar-for-bruk) sallivat avointen tuotteiden kaupallisen ja ei-kaupallisen käytön CC BY 4.0 -lisenssillä. Lähde on ilmoitettava muodossa © Kartverket, mahdollisuuksien mukaan linkitettynä. KalaKartta näyttää lähdelinkin kartalla, tiiviit lisenssitiedot Taustakartta-valinnassa ja käyttöehtolinkin käyttöohjeessa.
+[Kartverketin käyttöehdot](https://www.kartverket.no/api-og-data/vilkar-for-bruk) sallivat avointen tuotteiden kaupallisen ja ei-kaupallisen käytön CC BY 4.0 -lisenssillä. Lähde on ilmoitettava muodossa © Kartverket, mahdollisuuksien mukaan linkitettynä. KalaKartta näyttää lähteen ja tiiviit lisenssitiedot Taustakartta-valinnassa sekä käyttöehtolinkin käyttöohjeessa.
 
 Tarkimpien maastokarttatasojen (ehdoissa zoom 12–20) Geovekst-aineistoa saa näyttää palvelusta sellaisenaan. Kopiointi ja muu käyttö edellyttävät erillistä lupaa oikeudenhaltijoilta. Karttoja näytetään karttapalvelusta; muutos ei lisää karttojen erillislatausta, vientiä tai uudelleenjakelua.
 
-Merikartta merkitään kartalla, valinnassa ja ohjeessa tekstillä **Ei navigointikäyttöön**. Katso myös [Kartverketin rasterimerikartan tuotemäärittely](https://register.geonorge.no/data/documents/Produktspesifikasjoner_sjokart-raster-hovedkart_v1_produktspesifikasjon-kartverket-sj%C3%B8kart-raster-hovedkart-20210901_.pdf).
+Merikartta merkitään Taustakartta-valinnassa ja ohjeessa tekstillä **Ei navigointikäyttöön**. Katso myös [Kartverketin rasterimerikartan tuotemäärittely](https://register.geonorge.no/data/documents/Produktspesifikasjoner_sjokart-raster-hovedkart_v1_produktspesifikasjon-kartverket-sj%C3%B8kart-raster-hovedkart-20210901_.pdf).
 
 Rasterimerikartan tuleva saatavuus on epävarma: [Geodata ilmoittaa oman rasterimerikarttapalvelunsa päättyvän 12.1.2027](https://dokumentasjon.geodataonline.no/nyheter/2026/10/07/) ja kertoo taustalla Kartverketin rasterituotteiden alasajosta. Tämä ei yksilöi KalaKartan käyttämän Kartverketin WMTS-osoitteen sulkemispäivää. Käyttäjälle ei luvata jatkuvaa saatavuutta tai tiettyä päivitysväliä.
 

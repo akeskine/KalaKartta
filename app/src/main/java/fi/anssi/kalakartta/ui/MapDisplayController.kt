@@ -5,8 +5,6 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.drawable.BitmapDrawable
-import android.text.Html
-import android.text.method.LinkMovementMethod
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.TextView
@@ -114,15 +112,6 @@ class MapDisplayController(
             }
         }
         updateCopernicusDateOverlay()
-        activity.findViewById<TextView>(R.id.norgeskartAttributionText).apply {
-            visibility = if (settingsStore.mapSource == MapSourceIds.NORGESKART_TOPO ||
-                settingsStore.mapSource == MapSourceIds.NORGESKART_SEA_RASTER) View.VISIBLE else View.GONE
-            val credit = if (settingsStore.mapSource == MapSourceIds.NORGESKART_SEA_RASTER) {
-                R.string.norgeskart_sea_map_credit
-            } else R.string.norgeskart_map_credit
-            text = Html.fromHtml(activity.getString(credit), Html.FROM_HTML_MODE_LEGACY)
-            movementMethod = LinkMovementMethod.getInstance()
-        }
         updateScaleBar()
         if (settingsStore.mapSource == MapSourceIds.COPERNICUS_S2) {
             updateCopernicusSceneDateForCenter()
