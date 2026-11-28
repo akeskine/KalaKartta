@@ -11,7 +11,6 @@
     <string name="copernicus_previous_month">Edellinen kuukausi</string>
     <string name="copernicus_next_month">Seuraava kuukausi</string>
     <string name="copernicus_calendar_loading">Haetaan kuvauspäiviä…</string>
-    <string name="copernicus_calendar_available_count">Kuva saatavilla %1$d päivänä tässä kuussa.</string>
     <string name="copernicus_calendar_available_day">%1$s, satelliittikuva saatavilla</string>
     <string name="copernicus_calendar_failed">Kuvauspäivien haku epäonnistui. Voit yrittää uudelleen tai valita päivän ilman saatavuustietoa.</string>
     <string name="copernicus_calendar_retry">Yritä uudelleen</string>

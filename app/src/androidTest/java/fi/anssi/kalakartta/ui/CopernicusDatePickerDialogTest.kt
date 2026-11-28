@@ -27,15 +27,39 @@ class CopernicusDatePickerDialogTest {
     fun metadataMarksAvailableDaysAndSelectingOneReturnsTheExactDate() {
         val response = CompletableDeferred<Set<String>>()
         withCalendar({ _, _ -> response.await() }) { dialog, result ->
+            waitUntil {
+                val month = dialog.findViewById<Spinner>(R.id.copernicusCalendarMonth)!!.selectedView as? TextView
+                val year = dialog.findViewById<Spinner>(R.id.copernicusCalendarYear)!!.selectedView as? TextView
+                month?.width?.let { it > 0 } == true && year?.width?.let { it > 0 } == true
+            }
             onMain {
+                for (id in listOf(R.id.copernicusCalendarMonth, R.id.copernicusCalendarYear)) {
+                    val spinner = dialog.findViewById<Spinner>(id)!!
+                    val label = spinner.selectedView as TextView
+                    assertEquals(spinner.selectedItem.toString(), label.text.toString())
+                    val availableWidth = label.width - label.compoundPaddingLeft - label.compoundPaddingRight
+                    assertTrue("Calendar selector text must fit without clipping",
+                        label.paint.measureText(label.text.toString()) <= availableWidth)
+                }
+                val months = dialog.findViewById<Spinner>(R.id.copernicusCalendarMonth)!!
+                for (index in 0 until months.count) {
+                    val month = months.getItemAtPosition(index).toString()
+                    assertEquals(3, month.length)
+                    assertEquals(month.uppercase(java.util.Locale.getDefault()), month)
+                }
                 assertEquals(View.VISIBLE, dialog.findViewById<View>(R.id.copernicusCalendarLoading)!!.visibility)
-                assertFalse(day(dialog, "2026-11-26").text.contains('●'))
+                assertFalse(hasImage(dialog, "2026-11-26"))
             }
             response.complete(setOf("2026-11-05", "2026-11-26"))
-            waitUntil { day(dialog, "2026-11-26").text.contains('●') }
+            waitUntil { hasImage(dialog, "2026-11-26") &&
+                day(dialog, "2026-11-26").findViewById<View>(R.id.sessionIndicator).width > 0 }
             onMain {
-                assertTrue(day(dialog, "2026-11-05").text.contains('●'))
-                assertFalse(day(dialog, "2026-11-06").text.contains('●'))
+                val marker = day(dialog, "2026-11-26").findViewById<View>(R.id.sessionIndicator)
+                val markerSize = dialog.context.resources.getDimensionPixelSize(R.dimen.calendar_day_indicator_size)
+                assertEquals(markerSize, marker.width)
+                assertEquals(markerSize, marker.height)
+                assertTrue(hasImage(dialog, "2026-11-05"))
+                assertFalse(hasImage(dialog, "2026-11-06"))
                 assertEquals(dialog.context.getString(R.string.copernicus_calendar_available_day, "26.11.2026"),
                     day(dialog, "2026-11-26").contentDescription)
                 day(dialog, "2026-11-26").performClick()
@@ -64,25 +88,25 @@ class CopernicusDatePickerDialogTest {
             onMain { dialog.findViewById<Spinner>(R.id.copernicusCalendarMonth)!!.setSelection(11) }
             waitUntil { requests.contains(2026 to 11) }
             december.complete(setOf("2026-12-02"))
-            waitUntil { day(dialog, "2026-12-02").text.contains('●') }
+            waitUntil { hasImage(dialog, "2026-12-02") }
             november.complete(setOf("2026-11-26"))
             onMain {
-                assertTrue(day(dialog, "2026-12-02").text.contains('●'))
+                assertTrue(hasImage(dialog, "2026-12-02"))
                 dialog.findViewById<Spinner>(R.id.copernicusCalendarMonth)!!.setSelection(10)
             }
-            waitUntil { requests.count { it == 2026 to 10 } == 2 && day(dialog, "2026-11-26").text.contains('●') }
+            waitUntil { requests.count { it == 2026 to 10 } == 2 && hasImage(dialog, "2026-11-26") }
             onMain { dialog.findViewById<Spinner>(R.id.copernicusCalendarMonth)!!.setSelection(11) }
-            waitUntil { day(dialog, "2026-12-02").text.contains('●') }
+            waitUntil { hasImage(dialog, "2026-12-02") }
             onMain { assertEquals(1, requests.count { it == 2026 to 11 }) }
             onMain { dialog.findViewById<Spinner>(R.id.copernicusCalendarMonth)!!.setSelection(0) }
-            waitUntil { day(dialog, "2026-01-03").text.contains('●') }
+            waitUntil { hasImage(dialog, "2026-01-03") }
             onMain {
                 val previousButtons = ArrayList<View>()
                 dialog.window!!.decorView.findViewsWithText(previousButtons,
                     dialog.context.getString(R.string.copernicus_previous_month), View.FIND_VIEWS_WITH_CONTENT_DESCRIPTION)
                 previousButtons.single().performClick()
             }
-            waitUntil { day(dialog, "2025-12-03").text.contains('●') }
+            waitUntil { hasImage(dialog, "2025-12-03") }
             onMain {
                 assertEquals(2025, dialog.findViewById<Spinner>(R.id.copernicusCalendarYear)!!.selectedItem)
                 assertEquals(11, dialog.findViewById<Spinner>(R.id.copernicusCalendarMonth)!!.selectedItemPosition)
@@ -105,16 +129,18 @@ class CopernicusDatePickerDialogTest {
             }
             waitUntil { requests == 2 && dialog.findViewById<View>(R.id.copernicusCalendarLoading)!!.visibility == View.INVISIBLE }
             onMain {
-                assertEquals(dialog.context.getString(R.string.copernicus_calendar_available_count, 0),
-                    dialog.findViewById<TextView>(R.id.copernicusCalendarStatus)!!.text)
+                assertEquals(View.GONE, dialog.findViewById<TextView>(R.id.copernicusCalendarStatus)!!.visibility)
                 day(dialog, "2026-11-04").performClick()
                 assertEquals("2026-11-04", result())
             }
         }
     }
 
-    private fun day(dialog: AlertDialog, date: String): TextView =
+    private fun day(dialog: AlertDialog, date: String): View =
         requireNotNull(dialog.findViewById<GridLayout>(R.id.copernicusCalendarGrid)).findViewWithTag(date)
+
+    private fun hasImage(dialog: AlertDialog, date: String): Boolean =
+        day(dialog, date).findViewById<View>(R.id.sessionIndicator).visibility == View.VISIBLE
 
     private fun withCalendar(
         load: suspend (Int, Int) -> Set<String>,

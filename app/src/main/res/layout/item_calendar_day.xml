@@ -16,8 +16,8 @@
 
     <View
         android:id="@+id/sessionIndicator"
-        android:layout_width="12dp"
-        android:layout_height="12dp"
+        android:layout_width="@dimen/calendar_day_indicator_size"
+        android:layout_height="@dimen/calendar_day_indicator_size"
         android:layout_marginTop="2dp"
         android:background="@drawable/red_dot"
         android:visibility="invisible" />

@@ -2,10 +2,6 @@ package fi.anssi.kalakartta.ui
 
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
-import android.text.SpannableString
-import android.text.Spanned
-import android.text.style.ForegroundColorSpan
-import android.text.style.RelativeSizeSpan
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
@@ -53,7 +49,7 @@ internal class CopernicusDatePickerDialog(
         fun dp(value: Int) = (value * density).toInt()
         val content = LinearLayout(activity).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(12), dp(4), dp(12), dp(8))
+            setPadding(dp(4), dp(4), dp(4), dp(8))
         }
         val navigation = LinearLayout(activity).apply { gravity = Gravity.CENTER_VERTICAL }
         fun navigationButton(icon: Int, description: Int) = ImageButton(activity).apply {
@@ -64,18 +60,23 @@ internal class CopernicusDatePickerDialog(
         }
         val previous = navigationButton(android.R.drawable.ic_media_previous, R.string.copernicus_previous_month)
         val next = navigationButton(android.R.drawable.ic_media_next, R.string.copernicus_next_month)
+        fun <T> selectorAdapter(items: List<T>) =
+            ArrayAdapter(activity, R.layout.copernicus_calendar_spinner_item, items).apply {
+                setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+            }
         val monthSpinner = Spinner(activity).apply {
             id = R.id.copernicusCalendarMonth
             contentDescription = activity.getString(R.string.copernicus_calendar_month)
-            adapter = ArrayAdapter(activity, android.R.layout.simple_spinner_dropdown_item,
-                DateFormatSymbols(locale).months.take(12))
+            adapter = selectorAdapter(DateFormatSymbols(locale).months.take(12).map { it.take(3).uppercase(locale) })
+            setPadding(dp(2), 0, dp(20), 0)
             layoutParams = LinearLayout.LayoutParams(0, dp(48), 1f)
             setSelection(month)
         }
         val yearSpinner = Spinner(activity).apply {
             id = R.id.copernicusCalendarYear
             contentDescription = activity.getString(R.string.copernicus_calendar_year)
-            adapter = ArrayAdapter(activity, android.R.layout.simple_spinner_dropdown_item, years)
+            adapter = selectorAdapter(years)
+            setPadding(dp(2), 0, dp(20), 0)
             layoutParams = LinearLayout.LayoutParams(dp(96), dp(48))
             setSelection(years.indexOf(year))
         }
@@ -143,21 +144,27 @@ internal class CopernicusDatePickerDialog(
             for (day in 1..calendar.getActualMaximum(Calendar.DAY_OF_MONTH)) {
                 val date = CopernicusDateSettings.format(year, month, day)
                 val hasImage = availableDates?.contains(date) == true
-                val cell = TextView(activity).apply {
+                val cell = activity.layoutInflater.inflate(R.layout.item_calendar_day, grid, false).apply {
                     tag = date
-                    text = if (hasImage) SpannableString("$day\n●").apply {
-                        setSpan(ForegroundColorSpan(accent), length - 1, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-                        setSpan(RelativeSizeSpan(0.55f), length - 1, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-                    } else "$day\n "
-                    textSize = 16f
-                    gravity = Gravity.CENTER
-                    setTextColor(normalText)
+                    val label = findViewById<TextView>(R.id.dayText).apply {
+                        text = day.toString()
+                        setTextColor(normalText)
+                        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+                    }
+                    findViewById<View>(R.id.sessionIndicator).apply {
+                        background = GradientDrawable().apply {
+                            shape = GradientDrawable.OVAL
+                            setColor(accent)
+                        }
+                        visibility = if (hasImage) View.VISIBLE else View.INVISIBLE
+                        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+                    }
                     isFocusable = true
                     val background = TypedValue()
                     activity.theme.resolveAttribute(android.R.attr.selectableItemBackgroundBorderless, background, true)
                     setBackgroundResource(background.resourceId)
                     if (date == selectedDate) {
-                        setTypeface(null, Typeface.BOLD)
+                        label.setTypeface(null, Typeface.BOLD)
                         this.background = GradientDrawable().apply {
                             shape = GradientDrawable.OVAL
                             setStroke(dp(2), accent)
@@ -187,12 +194,17 @@ internal class CopernicusDatePickerDialog(
             renderDays()
             previous.isEnabled = year > firstYear || month > Calendar.JANUARY
             next.isEnabled = year < lastYear || month < Calendar.DECEMBER
-            fun showCount(dates: Set<String>) {
+            fun finishLoading() {
                 progress.visibility = View.INVISIBLE
-                status.text = activity.getString(R.string.copernicus_calendar_available_count, dates.size)
+                status.text = ""
+                status.visibility = View.GONE
             }
-            cache[key]?.let { showCount(it); return }
+            if (cache.containsKey(key)) {
+                finishLoading()
+                return
+            }
             progress.visibility = View.VISIBLE
+            status.visibility = View.VISIBLE
             status.setText(R.string.copernicus_calendar_loading)
             request = activity.lifecycleScope.launch {
                 try {
@@ -201,7 +213,7 @@ internal class CopernicusDatePickerDialog(
                     cache[key] = dates
                     availableDates = dates
                     renderDays()
-                    showCount(dates)
+                    finishLoading()
                 } catch (cancelled: CancellationException) {
                     throw cancelled
                 } catch (_: Exception) {

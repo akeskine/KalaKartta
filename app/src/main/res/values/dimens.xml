@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <dimen name="calendar_day_indicator_size">12dp</dimen>
     <dimen name="side_margin">24dp</dimen>
     <dimen name="landscape_safe_margin">24dp</dimen>
     <dimen name="button_margin_bottom">72dp</dimen>
