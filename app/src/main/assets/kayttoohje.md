@@ -4,7 +4,7 @@ KalaKartta on sovellus kalastajille, jotka haluavat pitää tarkkaa kirjaa saali
 
 KalaKartan keskeisiä periaatteita ovat:
 - **Helppous:** Kalapisteiden lisäys onnistuu parilla klikkauksella suoraan kartalta. Puhelimen näytön ollessa pois päältä sovelluksen saa auki ilman lukituksen avaamista. Säätietojen haku on automaattista.
-- **Yksityisyys:** Kaikki tiedot tallennetaan vain laitteeseesi eikä sovelluksessa ole käyttäjätilejä tai keskitettyä palvelinta. Pisteiden jakaminen on aina käyttäjän omassa kontrollissa.
+- **Yksityisyys:** Omat merkintäsi tallennetaan vain laitteeseesi eikä sovelluksessa ole käyttäjätilejä tai keskitettyä palvelinta. Pisteiden jakaminen on aina käyttäjän omassa kontrollissa.
 - **Suorituskyky:** Sovellus on optimoitu kestämään kymmeniä tuhansia pisteitä ja tuhansia tallennettuja kalastussessioita/reittejä takeltelematta. Tällainen määrä vastaa aktiivisen kalastajan kymmenien vuosien kaikkien kalareissujen tallentamista.
 - **Visualisointi:** Voit visualisoida ja tutkia saaliitasi kartalla monipuolisesti. Voit suodattaa pisteitä esimerkiksi vuodenaikojen, kellonajan tai sääolosuhteiden (kuten tuulen suunnan) mukaan. Näet myös, millä alueilla olet kalastanut eniten ja missä pyyntiponnistus on tuottanut tulosta.
 - **Monipuoliset kartat:** Voit käyttää OpenStreetMapin lisäksi Maanmittauslaitoksen (MML) tarkkoja maasto- ja ilmakuvia Suomesta, Traficomin merikartta-aineistoja, Norgeskartin maasto- ja rasterimerikarttoja Norjasta sekä Copernicus Sentinel-2 -ilmakuvia ja Sentinel-1-tutkakuvia. Karttapohjaa voi vaihtaa helposti.
@@ -12,6 +12,8 @@ KalaKartan keskeisiä periaatteita ovat:
 ## 1. Kartan käyttö
 
 Kartan keskellä on aina tähtäin. Voit liikkua kartalla raahaamalla ja zoomata nipistämällä.<br><br>
+
+**Yleiset -> Jäähavainnot** ja **Yleiset -> Virtaamat** keskittävät kartan lähimmälle suodatuksen sallimalle havaintoasemalle (luku 6).
 
 Oma sijaintisi näytetään kartalla, jos sijaintilupa ja sijaintipalvelu ovat käytössä. Voit keskittää kartan omaan sijaintiisi vasemman alakulman sijaintipainikkeesta. Painikkeella tehtävä kohdistus voi käyttää myös verkkosijaintia tai viimeisintä tunnettua sijaintia, jos GPS-sijainti ei ole saatavilla.<br><br>
 
@@ -92,6 +94,8 @@ KalaKartan **RGB ratio** -väriesityksessä ei ole yksiselitteistä väriä vede
 
 **Kuvat eivät kerro jään kantavuutta tai luotettavasti sen paksuutta, lumen määrää tai kulkukelpoisuutta.** Pienet railot ja heikot kohdat voivat jäädä näkymättä. Käytä kuvia retken ennakkosuunnitteluun ja varmista jääolosuhteet paikallisista havainnoista ja paikan päällä. Taustatietoa kuvien yhteiskäytöstä: <a href="https://land.copernicus.eu/en/products/water-bodies/water-and-ice-cover-raster-20-m-60-m-europe-daily">Copernicuksen Sentinel-1- ja Sentinel-2-havaintoihin perustuva jääpeitteen seuranta</a>.
 
+Mittausasemien jää- ja lumitiedot löydät kohdasta **Valikko -> Yleiset -> Jäähavainnot**.
+
 ## 2. Kalapisteen lisääminen
 
 Lisää kalapiste painamalla kartan oikeassa alakulmassa olevaa **+**-painiketta. Tämä avaa Lisää merkintä -ikkunan:
@@ -142,22 +146,32 @@ Suodatusmahdollisuuksia ovat mm.:
 
 Suodatus on voimassa, kunnes se nollataan (Poista suodattimet). Aktiivinen suodatus näkyy kartan yläreunassa tekstinä.
 
-## 6. Sääasetukset ja automaattinen haku
+Jäähavaintojen ja Virtaamien asemien ikärajan valitset niiden omasta **myös vanhat** -ruudusta (luku 6).
 
-Sovellus hakee oletuksena säätiedot automaattisesti lähimmiltä sääasemilta, kun lisäät kalapisteen. Tämän säädatan automaattisen haun voi kytkeä pois päältä **Valikko -> Sää -> Sääasetukset** -valikosta. Erillinen puuttuvien säätietojen päivitys täydentää jo tallennettujen pisteiden tietoja.
+## 6. Sää, jäähavainnot ja virtaamat
+
+### Sääasetukset ja automaattinen haku
+
+Sovellus hakee oletuksena säätiedot automaattisesti lähimmiltä sääasemilta, kun lisäät kalapisteen. Haun voi kytkeä pois kohdasta **Valikko -> Yleiset -> Sää -> Säädatan automaattinen haku**. Erillinen puuttuvien säätietojen päivitys täydentää jo tallennettujen pisteiden tietoja.
 - **Sääasemat:** Tiedot haetaan usein usealta lähimmältä asemalta (max. 300 km säteeltä kalapisteestä) parhaan tarkkuuden saavuttamiseksi.
 - **Sää-näkymä:** Näet sääennusteen lämpötiloineen, pilvisyys- ja sade-ennusteineen sekä tuulitietoineen. Ilmanpaineesta ja Suomen merialueille sijoittuvista pisteistä myös meriveden korkeudesta voidaan näyttää kehityskäyrä ja ennuste.
 - **Meriveden korkeus:** Sovellus tarkistaa pisteen sijainnin ja hakee korkeustiedon Suomen merialueilla sijaitseville pisteille. Sisävesille tai maalle sitä ei haeta. Arvo haetaan lähimmältä havaintoja tarjoavalta mareografiasemalta. Korkeus ilmoitetaan senttimetreinä suhteessa teoreettiseen keskiveteen (MW), joka on vertailutaso: esimerkiksi **+22 cm** tarkoittaa 22 cm keskiveden yläpuolella ja **−22 cm** sen alapuolella.
 - **Puuttuvien tietojen automaattinen päivitys:** Kun otat **Päivitä puuttuvat säätiedot automaattisesti** -asetuksen käyttöön, sovellus tarkistaa sovellukseen palattaessa, onko pisteillä puuttuvia säätietoja. Tarkistus tehdään asetetun päivitysvälin mukaan (oletus 6 tuntia). Se hakee sääarvojen lisäksi puuttuvat paine- ja meriveden korkeustiedot sekä niiden historiatiedot. Yhdellä automaattikerralla käsitellään enintään 500 pistettä.
 - **Puuttuvien tietojen haku:** Voit käynnistää saman päivityksen takautuvasti **Päivitä puuttuvat säätiedot** -toiminnolla. Päivitys hakee myös puuttuvat meriveden korkeustiedot. Automaattisen päivitysvälin voi muuttaa **Kehittäjäasetukset**-valikossa.
 
-### Jokivesien virtaamat
+### Jäähavainnot ja jokivesien virtaamat
 
-Avaa **Valikko -> Yleiset -> Virtaamat**. Näkymä valitsee kartan kohdistinta lähimmän sopivan havaintoaseman ja keskittää kartan asemalle. Otsikon alla näkyvät aseman nimi sekä viimeisin havainto kuutiometreinä sekunnissa (m³/s).
+Avaa **Valikko -> Yleiset -> Jäähavainnot** tai **Virtaamat**. Havainnot haetaan Syken avoimesta palvelusta verkkoyhteydellä; API-avainta ei tarvita.
 
-Kuvaaja näyttää kahden kuukauden aikaikkunan. Vedä kuvaajaa oikealle nähdäksesi vanhempia havaintoja ja vasemmalle palataksesi uudempiin. Vanhempaa aineistoa ladataan tarvittaessa lisää. Harmaa katkoviiva tarkoittaa lyhyen havaintokatkon yli interpoloitua osuutta; pitkien katkojen yli käyrää ei yhdistetä.
+- **Avaus:** Näkymä valitsee kartan tähtäintä lähimmän suodatuksen salliman aseman ja keskittää kartan sille. Otsikon alla näkyvät aseman nimi sekä viimeisimmän havainnon päivä ja arvo.
+- **Asemien suodatus:** Oletuksena mukana ovat asemat, joilla on alle kaksi vuotta vanhoja havaintoja. **Muut havaintopaikat (☐ myös vanhat)** -otsikon valintaruutu tuo mukaan vanhemmatkin asemat. Valinta muistetaan erikseen kummallekin näkymälle, myös seuraavalla avauskerralla.
+- **Aseman vaihto:** Valintalistassa näkyvät muut asemat 300 km:n säteellä avoimesta asemasta, lähimmät ensin. Etäisyys lasketaan avoimesta asemasta. Valinta vaihtaa kuvaajan ja keskittää kartan uudelle asemalle.
+- **Kuvaajan selaus:** Aikaikkuna on kaksi kuukautta. Vedä oikealle vanhempiin ja vasemmalle uudempiin havaintoihin; kuvaaja seuraa sormea. Vanhempia havaintoja haetaan tarvittaessa lisää. Yli sekunnin kestävässä haussa näkyy latausilmaisin.
+- **Puuttuvat arvot:** Harmaa katkoviiva tarkoittaa puuttuvan mittauksen yli arvioitua eli interpoloitua osuutta. Pitkien katkojen yli käyrää ei yhdistetä. Mitattu nolla on eri asia kuin puuttuva mittaus.
 
-**Muut havaintopaikat** -listassa näkyvät muut asemat 300 kilometrin säteellä avoimesta asemasta. Valinta vaihtaa kuvaajan ja keskittää kartan uudelle asemalle. Oletuksena mukana ovat asemat, joilla on alle kaksi vuotta vanhoja havaintoja. **Myös vanhat** tuo mukaan vanhemmat havaintosarjat. Valinta muistetaan erikseen virtaamille ja jäähavainnoille.
+**Jäähavainnot:** Aluksi ladataan enintään 10 havaintopäivää. Kuvaajassa näkyvät asemalta saatavat jää-, lumi- ja vesimittaukset senttimetreinä, esimerkiksi kokonaispaksuus ja teräsjään paksuus. Värien selitteet ovat kuvaajan alla; kokonaispaksuuden viiva on muita paksumpi. Vedenpinnan lukeman nollataso on jään alapinta. Heikko jää näkyy kolmiona.
+
+**Virtaamat:** Aluksi ladataan 60 uusinta havaintoa. Virtaaman yksikkö on m³/s (kuutiometriä sekunnissa), ja pystyakseli skaalautuu havaintojen mukaan.
 
 ## 7. Kalalajien hallinta
 
@@ -172,6 +186,7 @@ Voit muokata kalalajeja kohdasta **Valikko -> Kalalajit**.
 Voit viedä ja tuoda pisteitä, reittejä, mediaa ja kalapäiväkirjasivuja JSON-muodossa (**Valikko -> Tiedonsiirto**).
 - **Vie kaikki tiedot:** Tallentaa sovelluksen kaiken datan (pisteet, reitit, kalapäiväkirjasivut, mediatiedostojen linkitykset ja asetukset) yhteen tiedostoon.
 - **Karttapohjat:** Karttapalvelujen karttakuvat eivät sisälly vientiin. Norjan kartat ladataan Kartverketin palvelusta käytön aikana.
+- **Jää- ja virtaamahavainnot:** Syken palvelusta haettavat havainnot eivät sisälly vientiin.
 - **Tuo kaikki tiedot:** Palauttaa kaikki sovelluksen tiedot, myös kalapäiväkirjasivut, tiedostosta.
 - **Poista kaikki tiedot:** Tyhjentää kaikki sovelluksen tiedot, mukaan lukien pisteet, reitit, mediat, kalapäiväkirjan ja asetukset.
 - **Vie kalapisteet ja muut pisteet:** Tallentaa kaikki kalapisteet ja muut merkit tiedostoon.
@@ -192,6 +207,8 @@ Voit viedä ja tuoda pisteitä, reittejä, mediaa ja kalapäiväkirjasivuja JSON
 ## 10. Yleiset asetukset
 
 Yleisistä asetuksista voit:
+
+- Avata **Sään**, **Jäähavainnot** ja **Virtaamat** (luku 6).
 - Määrittää **oletuskalastajan**, joka asetetaan automaattisesti uusiin saaliisiin. Kalastajatietoa voidaan käytää myöhemmin suodatus- ja yhteenveto-toimintojen rajaamiseen.
 - Kytkeä päälle/pois **mittaustyökalut**. Tämän valinnan alta voit valita näytetäänkö kartalla mittakaavajana ja/tai mittaustyökalu-painike.
 - Kytkeä päälle/pois **oletuskalastaja** kartan oikeassa alareunassa.
