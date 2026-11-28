@@ -170,7 +170,7 @@ class IceObservationDialog(
                     return@runRequest
                 }
                 if (current?.id != selected.id || loaded.isEmpty()) {
-                    selectStation(selected, centerMap = current != null)
+                    selectStation(selected)
                 } else {
                     refreshStationSelector()
                     message(null)
@@ -202,19 +202,19 @@ class IceObservationDialog(
                 override fun onNothingSelected(parent: AdapterView<*>?) = Unit
                 override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
                     val selected = near.getOrNull(position - 1)?.first ?: return
-                    selectStation(selected, centerMap = true)
+                    selectStation(selected)
                 }
             }
         }
 
-        private fun selectStation(selected: IceStation, centerMap: Boolean) {
+        private fun selectStation(selected: IceStation) {
             station = selected
             refreshStationSelector()
             stationInfo.text = "Havaintoasema: ${displayName(selected)}."
             stationInfo.visibility = View.VISIBLE
             latestObservation.text = ""
             latestObservation.visibility = View.GONE
-            if (centerMap) onCenterMap(selected.latitude, selected.longitude)
+            onCenterMap(selected.latitude, selected.longitude)
             loaded.clear()
             exhausted = false
             historyRequested = false
