@@ -41,6 +41,8 @@ Molemmat Copernicus-karttapohjat vaativat ilmaisen Copernicus Data Space Ecosyst
 
 Kummallekin kartalle etsitään kartan keskikohdan alueelta valitun päivän uusinta sopivaa kuvaa tai sitä edeltävää kuvaa. Jos päivää ei valita, käytetään uusinta saatavilla olevaa kuvaa. Kartalla näkyvä kuvauspäivä kertoo satelliittikuvan ajankohdan, ei kartan käyttöpäivää. Kuva-asetukset voi avata myös painamalla kartalla näkyvää kuvauspäivää.
 
+**Valitse kuvauspäivä** -kalenterissa piste merkitsee päivää, jolta löytyy satelliittikuva kartan keskikohdan alueelta. Sentinel-2:n merkinnät huomioivat valitun enimmäispilvisyyden. Saatavuus haetaan kuukausi kerrallaan Copernicuksen metatiedoista lataamatta kuvia. Kuukautta ja vuotta voi vaihtaa kalenterin yläreunasta. Voit valita myös päivän, jolla ei ole merkintää: silloin etsitään aiempaa sopivaa kuvaa. Jos saatavuushaku epäonnistuu, kalenteri kertoo siitä ja tarjoaa uuden yrityksen; päivämäärän voi silti valita.
+
 Satelliittikuvan haun ja latauksen aikana kuvauspäivän paikalla näkyy matala, liikkuva latauspalkki. Kuvauspäivä palaa näkyviin latauksen valmistuttua. Myös latauspalkkia painamalla voit avata kuva-asetukset.
 
 Voit vaihtaa karttapohjan lennossa suoraan karttanäkymästä, jos olet valinnut vähintään kaksi käytettävissä olevaa karttapohjaa **Pikavalinta**-sarakkeesta.

@@ -93,6 +93,7 @@ class SettingsManager(
             activity = activity,
             settingsStore = settingsStore,
             onMapSettingsChanged = onMapSettingsChanged,
+            locationProvider = { (activity as? MainActivity)?.getCurrentMapCenterCoordinates() },
             onShowDialog = ::showDialog
         )
     }

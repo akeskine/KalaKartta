@@ -1,5 +1,6 @@
 package fi.anssi.kalakartta.utils
 
+import org.json.JSONArray
 import org.json.JSONObject
 import java.io.IOException
 import java.net.HttpURLConnection
@@ -64,22 +65,8 @@ class CopernicusCatalogClient(
         maxCloudCoveragePercent: Int = CopernicusCloudCoverage.DEFAULT_PERCENT,
         dataset: CopernicusDataset = CopernicusDataset.SENTINEL_2
     ): URL {
-        if (dataset == CopernicusDataset.SENTINEL_2) require(tileId.matches(MGRS_TILE_ID_PATTERN)) { "Invalid Sentinel MGRS tileId" }
-        CopernicusCloudCoverage.requireValid(maxCloudCoveragePercent)
-        val exclusiveEnd = followingDate(targetDate)
-        val filter = if (dataset == CopernicusDataset.SENTINEL_1) {
-            "Collection/Name eq 'SENTINEL-1'" +
-                " and contains(Name,'_IW_GRDH_1SDV_')" +
-                " and OData.CSC.Intersects(area=geography'SRID=4326;${CopernicusRadarLocation.point(tileId)}')" +
-                " and ContentDate/Start lt $exclusiveEnd"
-        } else "Collection/Name eq 'SENTINEL-2'" +
-                " and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType'" +
-                " and att/OData.CSC.StringAttribute/Value eq 'S2MSI2A')" +
-                " and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'tileId'" +
-                " and att/OData.CSC.StringAttribute/Value eq '$tileId')" +
-                " and Attributes/OData.CSC.DoubleAttribute/any(att:att/Name eq 'cloudCover'" +
-                " and att/OData.CSC.DoubleAttribute/Value le $maxCloudCoveragePercent)" +
-                " and ContentDate/Start lt $exclusiveEnd"
+        val filter = collectionFilter(tileId, maxCloudCoveragePercent, dataset) +
+                " and ContentDate/Start lt ${followingDate(targetDate)}"
         val query = listOf(
             "\$filter=${encode(filter)}",
             "\$orderby=${encode("ContentDate/Start desc")}",
@@ -87,6 +74,104 @@ class CopernicusCatalogClient(
             "\$select=${encode("Name,ContentDate")}"
         ).joinToString("&")
         return URL("$CATALOG_ENDPOINT?$query")
+    }
+
+    /** Fetch acquisition dates only, without downloading or processing imagery. Month is zero-based. */
+    fun findSceneDates(
+        tileId: String,
+        year: Int,
+        month: Int,
+        maxCloudCoveragePercent: Int = CopernicusCloudCoverage.DEFAULT_PERCENT,
+        dataset: CopernicusDataset = CopernicusDataset.SENTINEL_2
+    ): Set<String> {
+        val monthStart = monthStart(year, month)
+        val monthEnd = nextMonthStart(year, month)
+        val dates = sortedSetOf<String>()
+        var skip = 0
+        while (true) {
+            val products = readProducts(buildMonthUrl(tileId, year, month, maxCloudCoveragePercent, dataset, skip))
+            for (index in 0 until products.length()) {
+                val start = products.getJSONObject(index).getJSONObject("ContentDate").getString("Start")
+                val date = start.substringBefore('T')
+                validateDate(date)
+                if (date >= monthStart && date < monthEnd) dates += date
+            }
+            if (products.length() < MONTH_PAGE_SIZE) return dates
+            skip += MONTH_PAGE_SIZE
+        }
+    }
+
+    fun buildMonthUrl(
+        tileId: String,
+        year: Int,
+        month: Int,
+        maxCloudCoveragePercent: Int = CopernicusCloudCoverage.DEFAULT_PERCENT,
+        dataset: CopernicusDataset = CopernicusDataset.SENTINEL_2,
+        skip: Int = 0
+    ): URL {
+        require(skip >= 0)
+        val start = monthStart(year, month)
+        val end = nextMonthStart(year, month)
+        val filter = collectionFilter(tileId, maxCloudCoveragePercent, dataset) +
+                " and ContentDate/Start ge ${start}T00:00:00.000Z" +
+                " and ContentDate/Start lt ${end}T00:00:00.000Z"
+        val query = listOf(
+            "\$filter=${encode(filter)}",
+            "\$orderby=${encode("ContentDate/Start asc")}",
+            "\$top=$MONTH_PAGE_SIZE",
+            "\$skip=$skip",
+            "\$select=ContentDate"
+        ).joinToString("&")
+        return URL("$CATALOG_ENDPOINT?$query")
+    }
+
+    private fun readProducts(url: URL): JSONArray {
+        val connection = connectionFactory.open(url)
+        try {
+            connection.requestMethod = "GET"
+            connection.connectTimeout = CONNECTION_TIMEOUT_MILLIS
+            connection.readTimeout = CONNECTION_TIMEOUT_MILLIS
+            connection.useCaches = false
+            connection.setRequestProperty("Accept", "application/json")
+            val code = connection.responseCode
+            if (code !in 200..299) throw IOException("Copernicus catalog returned HTTP $code")
+            val response = connection.inputStream.bufferedReader(StandardCharsets.UTF_8).use { it.readText() }
+            return JSONObject(response).optJSONArray("value")
+                ?: throw IOException("Copernicus catalog returned no product list")
+        } finally {
+            connection.disconnect()
+        }
+    }
+
+    private fun monthStart(year: Int, month: Int): String {
+        require(year in 1900..9998 && month in Calendar.JANUARY..Calendar.DECEMBER)
+        return String.format(Locale.US, "%04d-%02d-01", year, month + 1)
+    }
+
+    private fun nextMonthStart(year: Int, month: Int): String {
+        monthStart(year, month)
+        return if (month == Calendar.DECEMBER) String.format(Locale.US, "%04d-01-01", year + 1)
+        else monthStart(year, month + 1)
+    }
+
+    private fun collectionFilter(
+        tileId: String,
+        maxCloudCoveragePercent: Int,
+        dataset: CopernicusDataset
+    ): String {
+        if (dataset == CopernicusDataset.SENTINEL_2) require(tileId.matches(MGRS_TILE_ID_PATTERN)) { "Invalid Sentinel MGRS tileId" }
+        CopernicusCloudCoverage.requireValid(maxCloudCoveragePercent)
+        return if (dataset == CopernicusDataset.SENTINEL_1) {
+            "Collection/Name eq 'SENTINEL-1'" +
+                " and contains(Name,'_IW_GRDH_1SDV_')" +
+                " and OData.CSC.Intersects(area=geography'SRID=4326;${CopernicusRadarLocation.point(tileId)}')"
+        } else "Collection/Name eq 'SENTINEL-2'" +
+                " and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType'" +
+                " and att/OData.CSC.StringAttribute/Value eq 'S2MSI2A')" +
+                " and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'tileId'" +
+                " and att/OData.CSC.StringAttribute/Value eq '$tileId')" +
+                " and Attributes/OData.CSC.DoubleAttribute/any(att:att/Name eq 'cloudCover'" +
+                " and att/OData.CSC.DoubleAttribute/Value le $maxCloudCoveragePercent)"
     }
 
     private fun encode(value: String): String =
@@ -119,6 +204,7 @@ class CopernicusCatalogClient(
         const val CATALOG_ENDPOINT = "https://catalogue.dataspace.copernicus.eu/odata/v1/Products"
         const val FILTER_VERSION = "sentinel2-l2a-cloud-v3"
         private const val CONNECTION_TIMEOUT_MILLIS = 20_000
+        private const val MONTH_PAGE_SIZE = 1000
         private const val DATE_FORMAT = "yyyy-MM-dd"
         private val MGRS_TILE_ID_PATTERN = Regex("(?:[1-9]|[1-5][0-9]|60)[C-HJ-NP-X][A-HJ-NP-Z]{2}")
     }

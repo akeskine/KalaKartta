@@ -1,6 +1,5 @@
 package fi.anssi.kalakartta.ui
 
-import android.app.DatePickerDialog
 import android.text.InputFilter
 import android.text.InputType
 import android.text.method.DigitsKeyListener
@@ -13,11 +12,18 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import fi.anssi.kalakartta.R
 import fi.anssi.kalakartta.utils.CopernicusCloudCoverage
+import fi.anssi.kalakartta.utils.CopernicusCatalogClient
+import fi.anssi.kalakartta.utils.CopernicusDataset
+import fi.anssi.kalakartta.utils.CopernicusRadarLocation
+import fi.anssi.kalakartta.utils.MgrsTileIdResolver
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 class CopernicusImageSettingsDialog(
     private val activity: AppCompatActivity,
     private val settingsStore: SettingsStore,
     private val onMapSettingsChanged: () -> Unit,
+    private val locationProvider: () -> Pair<Double, Double>? = { null },
     private val onShowDialog: (AlertDialog) -> Unit
 ) {
     fun show(onReturnToMapSettings: (() -> Unit)? = null) {
@@ -80,19 +86,25 @@ class CopernicusImageSettingsDialog(
             text = CopernicusDateSettings.display(settingsStore.copernicusTargetDate)
             visibility = if (settingsStore.copernicusCustomDateEnabled) android.view.View.VISIBLE else android.view.View.GONE
             setOnClickListener {
-                val calendar = CopernicusDateSettings.calendarFor(settingsStore.copernicusTargetDate)
-                DatePickerDialog(
-                    activity,
-                    { _, year, month, day ->
-                        val selectedDate = CopernicusDateSettings.format(year, month, day)
+                val location = locationProvider()
+                val dataset = if (radar) CopernicusDataset.SENTINEL_1 else CopernicusDataset.SENTINEL_2
+                val cloudLimit = settingsStore.copernicusMaxCloudCoveragePercent
+                val catalog = CopernicusCatalogClient()
+                CopernicusDatePickerDialog(activity, loadDates = { year, month ->
+                    withContext(Dispatchers.IO) {
+                        requireNotNull(location) { "Map location is unavailable" }
+                        val locationKey = if (radar) CopernicusRadarLocation.key(location.first, location.second)
+                            else MgrsTileIdResolver().resolve(location.first, location.second)
+                        catalog.findSceneDates(locationKey, year, month, cloudLimit, dataset)
+                    }
+                }, onShowDialog = onShowDialog).show(
+                    selectedDate = settingsStore.copernicusTargetDate,
+                    onDateSelected = { selectedDate ->
                         settingsStore.copernicusTargetDate = selectedDate
-                        text = CopernicusDateSettings.display(selectedDate)
                         onMapSettingsChanged()
                     },
-                    calendar.get(java.util.Calendar.YEAR),
-                    calendar.get(java.util.Calendar.MONTH),
-                    calendar.get(java.util.Calendar.DAY_OF_MONTH)
-                ).show()
+                    onReturn = { show(onReturnToMapSettings) }
+                )
             }
         }
 
