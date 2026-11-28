@@ -166,6 +166,13 @@
     <string name="unsaved_species_changes">Kalalajin tietoja on muokattu. Hylätäänkö muutokset?</string>
     <string name="quick_map_source">Karttapohjan pikavalinta</string>
     <string name="set_api_key">Aseta API-avain</string>
+    <string name="set_mml_api_key">Aseta MML API-avain</string>
+    <string name="mml_api_key_hint">Syötä API-avain</string>
+    <string name="mml_api_key_valid">API-avain OK</string>
+    <string name="mml_api_key_invalid">API-avain ei kelpaa (HTTP %1$d).</string>
+    <string name="mml_api_key_validation_failed">API-avaimen tarkistus epäonnistui. Tarkista verkkoyhteys ja yritä uudelleen.</string>
+    <string name="set_copernicus_credentials">Aseta Copernicus Client ID ja secret</string>
+    <string name="map_source_quick_select">%1$s: pikavalinta</string>
     <string name="map_source_traficom">Traficom merikartta</string>
     <string name="map_source_traficom_boating">Traficom veneilykartta</string>
     <string name="map_source_copernicus_s2">Copernicus Sentinel-2</string>

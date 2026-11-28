@@ -360,7 +360,7 @@ class SettingsStore(private val preferences: SharedPreferences) {
     fun hasHeatmapShortcutModeSetting(): Boolean =
         preferences.contains(SettingsKeys.HEATMAP_SHORTCUT_MODE)
 
-    fun isQuickMapSourceEnabled(mapSourceId: String, default: Boolean): Boolean =
+    fun isQuickMapSourceEnabled(mapSourceId: String, default: Boolean = SettingsDefaults.QUICK_MAP_SOURCE_ENABLED): Boolean =
         preferences.getBoolean(SettingsKeys.quickSelect(mapSourceId), default)
 
     fun setQuickMapSourceEnabled(mapSourceId: String, enabled: Boolean) {

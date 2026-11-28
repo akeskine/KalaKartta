@@ -1,11 +1,13 @@
 package fi.anssi.kalakartta.ui
 
 import android.text.InputType
+import android.view.Gravity
 import android.view.View
-import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.CheckBox
 import android.widget.EditText
+import android.widget.FrameLayout
+import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.RadioButton
 import android.widget.ScrollView
@@ -29,101 +31,60 @@ class MapSettingsDialog(
     private val onShowDialog: (AlertDialog) -> Unit
 ) {
 
-    fun show() {
-        val currentSource = settingsStore.mapSource
-        val currentApiKey = settingsStore.mmlApiKey
-        var mmlApiKeyInvalid = settingsStore.mmlApiKeyInvalid
-        val copernicusCredentialStore = CopernicusCredentialStore(activity)
-        var copernicusCredentialsAvailable = settingsStore.copernicusClientId.isNotBlank() &&
-                copernicusCredentialStore.hasClientSecret()
-
-        val sources = arrayOf(
-            "OpenStreetMap",
-            "MML Maastokartta",
-            "MML Ilmakuva",
-            activity.getString(R.string.map_source_traficom),
-            activity.getString(R.string.map_source_traficom_boating),
-            activity.getString(R.string.map_source_copernicus_s2)
+    fun show(requestedSourceId: String = settingsStore.mapSource) {
+        val copernicusCredentialsAvailable = settingsStore.copernicusClientId.isNotBlank() &&
+                CopernicusCredentialStore(activity).hasClientSecret()
+        val sources = linkedMapOf(
+            "OSM" to "OpenStreetMap",
+            "MML_MAASTO" to "MML Maastokartta",
+            "MML_ILMA" to "MML Ilmakuva",
+            "TRAFICOM_SEA" to activity.getString(R.string.map_source_traficom),
+            "TRAFICOM_BOATING" to activity.getString(R.string.map_source_traficom_boating),
+            MapSourceIds.COPERNICUS_S2 to activity.getString(R.string.map_source_copernicus_s2)
         )
-        val internalIds = arrayOf(
-            "OSM", "MML_MAASTO", "MML_ILMA", "TRAFICOM_SEA", "TRAFICOM_BOATING", MapSourceIds.COPERNICUS_S2
-        )
-        val radioButtons = mutableListOf<RadioButton>()
-        val checkBoxes = mutableMapOf<String, CheckBox>()
-        var selectedSourceId = currentSource
-        val quickSelectEnabled = internalIds.associateWith { id ->
-            val default = MapSourceQuickSelectPolicy.defaultEnabled(
-                id,
-                currentApiKey,
-                mmlApiKeyInvalid,
-                copernicusCredentialsAvailable
-            )
-            MapSourceQuickSelectPolicy.isAvailable(
-                id,
-                currentApiKey,
-                mmlApiKeyInvalid,
-                copernicusCredentialsAvailable
-            ) &&
-                    settingsStore.isQuickMapSourceEnabled(id, default)
-        }.toMutableMap()
-
         fun isSourceAvailable(sourceId: String): Boolean = MapSourceQuickSelectPolicy.isAvailable(
             sourceId,
             settingsStore.mmlApiKey,
-            mmlApiKeyInvalid,
+            settingsStore.mmlApiKeyInvalid,
             copernicusCredentialsAvailable
         )
 
-        fun activateSelectedSourceIfAvailable(sourceId: String) {
-            if (selectedSourceId != sourceId || !isSourceAvailable(sourceId)) return
-            if (settingsStore.mapSource != sourceId) {
-                settingsStore.mapSource = sourceId
-                onMapSettingsChanged()
-            }
+        sources.keys.filterNot(::isSourceAvailable).forEach { sourceId ->
+            settingsStore.setQuickMapSourceEnabled(sourceId, false)
+        }
+        val availableSource = MapSourceQuickSelectPolicy.selectedSourceAfterAvailabilityChange(
+            settingsStore.mapSource,
+            sources.keys.toList(),
+            ::isSourceAvailable,
+            { settingsStore.isQuickMapSourceEnabled(it) }
+        )
+        if (availableSource != settingsStore.mapSource) {
+            settingsStore.mapSource = availableSource
+            onMapSettingsChanged()
         }
 
-        fun refreshSourceAvailability(sourceId: String) {
-            val available = isSourceAvailable(sourceId)
-            checkBoxes[sourceId]?.isEnabled = available
-            if (!available) {
-                quickSelectEnabled[sourceId] = false
-                settingsStore.setQuickMapSourceEnabled(sourceId, false)
-                checkBoxes[sourceId]?.isChecked = false
-            }
-        }
-
-        fun ensureSelectedSourceAvailable() {
-            val selectedSource = settingsStore.mapSource
-            val fallbackSource = MapSourceQuickSelectPolicy.selectedSourceAfterAvailabilityChange(
-                selectedSource,
-                internalIds.toList(),
-                ::isSourceAvailable,
-                { sourceId ->
-                    val default = MapSourceQuickSelectPolicy.defaultEnabled(
-                        sourceId,
-                        settingsStore.mmlApiKey,
-                        mmlApiKeyInvalid,
-                        copernicusCredentialsAvailable
-                    )
-                    isSourceAvailable(sourceId) && settingsStore.isQuickMapSourceEnabled(sourceId, default)
-                }
-            )
-            if (fallbackSource != selectedSource) {
-                settingsStore.mapSource = fallbackSource
-                onMapSettingsChanged()
-            }
-        }
-
+        var selectedSourceId = requestedSourceId.takeIf(::isSourceAvailable) ?: availableSource
+        val radioButtons = mutableListOf<RadioButton>()
         val contentLayout = LinearLayout(activity).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(60, 40, 60, 40)
         }
         val scrollView = ScrollView(activity).apply { addView(contentLayout) }
+        val attributionText = TextView(activity).apply {
+            text = attribution(selectedSourceId)
+            textSize = 12f
+            setPadding(0, 40, 0, 0)
+            alpha = 0.7f
+        }
+        val copernicusImageSettingsButton = Button(activity).apply {
+            text = activity.getString(R.string.copernicus_image_settings)
+            visibility = if (selectedSourceId == MapSourceIds.COPERNICUS_S2) View.VISIBLE else View.GONE
+            setOnClickListener { onOpenCopernicusImageSettings() }
+        }
 
         val headerLayout = LinearLayout(activity).apply {
             orientation = LinearLayout.HORIZONTAL
             setPadding(0, 0, 0, 20)
-            weightSum = 1f
         }
         headerLayout.addView(TextView(activity).apply {
             text = activity.getString(R.string.map_background)
@@ -135,32 +96,33 @@ class MapSettingsDialog(
             text = activity.getString(R.string.quick_select)
             textSize = 16f
             setTypeface(null, android.graphics.Typeface.BOLD)
-            gravity = android.view.Gravity.CENTER
+            gravity = Gravity.CENTER
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 0.3f)
         })
         contentLayout.addView(headerLayout)
 
-        for (i in sources.indices) {
-            val id = internalIds[i]
+        for ((id, name) in sources) {
             val row = LinearLayout(activity).apply {
                 orientation = LinearLayout.HORIZONTAL
-                gravity = android.view.Gravity.CENTER_VERTICAL
-                weightSum = 1f
+                gravity = Gravity.CENTER_VERTICAL
                 setPadding(0, 10, 0, 10)
             }
-            val rb = RadioButton(activity).apply {
-                text = sources[i]
+            val radioButton = RadioButton(activity).apply {
+                text = name
                 textSize = 18f
-                isChecked = currentSource == id
+                isChecked = selectedSourceId == id
+                isEnabled = isSourceAvailable(id)
+                if (!isEnabled) setTextColor(android.graphics.Color.GRAY)
                 layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 0.7f)
                 setOnClickListener {
                     radioButtons.forEach { it.isChecked = false }
                     isChecked = true
                     selectedSourceId = id
+                    attributionText.text = attribution(id)
+                    copernicusImageSettingsButton.visibility =
+                        if (id == MapSourceIds.COPERNICUS_S2) View.VISIBLE else View.GONE
                     val sourceToDisplay = MapSourceQuickSelectPolicy.sourceToDisplayAfterSelection(
-                        id,
-                        settingsStore.mapSource,
-                        ::isSourceAvailable
+                        id, settingsStore.mapSource, ::isSourceAvailable
                     )
                     if (sourceToDisplay != settingsStore.mapSource) {
                         settingsStore.mapSource = sourceToDisplay
@@ -168,265 +130,194 @@ class MapSettingsDialog(
                     }
                 }
             }
-            radioButtons.add(rb)
-            row.addView(rb)
+            radioButtons.add(radioButton)
+            row.addView(radioButton)
 
-            val cb = CheckBox(activity).apply {
-                isChecked = quickSelectEnabled[id] ?: true
-                isEnabled = isSourceAvailable(id)
+            val actionContainer = FrameLayout(activity).apply {
                 layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 0.3f)
-                gravity = android.view.Gravity.CENTER
-                setOnCheckedChangeListener { _, isChecked ->
-                    quickSelectEnabled[id] = isChecked
-                    settingsStore.setQuickMapSourceEnabled(id, isChecked)
-                    onMapSettingsChanged()
-                }
             }
-            checkBoxes[id] = cb
-            row.addView(cb)
-            contentLayout.addView(row)
-        }
-
-        arrayOf("MML_MAASTO", "MML_ILMA", MapSourceIds.COPERNICUS_S2).forEach(::refreshSourceAvailability)
-
-        val apiKeyLabel = TextView(activity).apply {
-            text = "MML API-avain:"
-            textSize = 16f
-            setPadding(0, 30, 0, 0)
-            visibility = if (internalIds.indexOf(currentSource) in 1..2) View.VISIBLE else View.GONE
-        }
-        contentLayout.addView(apiKeyLabel)
-
-        val apiKeyInput = EditText(activity).apply {
-            setText(currentApiKey)
-            hint = "Syötä API-avain"
-            visibility = if (internalIds.indexOf(currentSource) in 1..2) View.VISIBLE else View.GONE
-            addTextChangedListener(object : android.text.TextWatcher {
-                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
-                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = Unit
-                override fun afterTextChanged(s: android.text.Editable?) {
-                    val mmlApiKey = s?.toString().orEmpty()
-                    val wasMmlAvailable = isSourceAvailable("MML_MAASTO")
-                    val sourceBeforeAvailabilityCheck = settingsStore.mapSource
-                    if (mmlApiKey != settingsStore.mmlApiKey) {
-                        settingsStore.mmlApiKeyInvalid = true
-                    }
-                    settingsStore.mmlApiKey = mmlApiKey
-                    mmlApiKeyInvalid = settingsStore.mmlApiKeyInvalid
-                    arrayOf("MML_MAASTO", "MML_ILMA").forEach { sourceId ->
-                        refreshSourceAvailability(sourceId)
-                    }
-                    ensureSelectedSourceAvailable()
-                    if (wasMmlAvailable != isSourceAvailable("MML_MAASTO") &&
-                        settingsStore.mapSource == sourceBeforeAvailabilityCheck
-                    ) {
+            val action = if (isSourceAvailable(id)) {
+                CheckBox(activity).apply {
+                    contentDescription = activity.getString(R.string.map_source_quick_select, name)
+                    isChecked = settingsStore.isQuickMapSourceEnabled(id)
+                    setOnCheckedChangeListener { _, checked ->
+                        settingsStore.setQuickMapSourceEnabled(id, checked)
                         onMapSettingsChanged()
                     }
                 }
-            })
-        }
-        contentLayout.addView(apiKeyInput)
-
-        val setApiKeyButton = Button(activity).apply {
-            text = activity.getString(R.string.set_api_key)
-            visibility = if (internalIds.indexOf(currentSource) in 1..2) View.VISIBLE else View.GONE
-        }
-        contentLayout.addView(setApiKeyButton)
-
-        val copernicusVisible = currentSource == MapSourceIds.COPERNICUS_S2
-        val copernicusClientIdLabel = TextView(activity).apply {
-            text = activity.getString(R.string.copernicus_client_id)
-            textSize = 16f
-            setPadding(0, 30, 0, 0)
-            visibility = if (copernicusVisible) View.VISIBLE else View.GONE
-        }
-        contentLayout.addView(copernicusClientIdLabel)
-
-        val copernicusClientIdInput = EditText(activity).apply {
-            setText(settingsStore.copernicusClientId)
-            hint = activity.getString(R.string.copernicus_client_id_hint)
-            visibility = if (copernicusVisible) View.VISIBLE else View.GONE
-            addTextChangedListener(object : android.text.TextWatcher {
-                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
-                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = Unit
-                override fun afterTextChanged(s: android.text.Editable?) {
-                    settingsStore.copernicusClientId = s.toString().trim()
-                    copernicusCredentialsAvailable = settingsStore.copernicusClientId.isNotBlank() &&
-                            copernicusCredentialStore.hasClientSecret()
-                    refreshSourceAvailability(MapSourceIds.COPERNICUS_S2)
-                    ensureSelectedSourceAvailable()
-                    activateSelectedSourceIfAvailable(MapSourceIds.COPERNICUS_S2)
-                }
-            })
-        }
-        contentLayout.addView(copernicusClientIdInput)
-
-        val copernicusSecretLabel = TextView(activity).apply {
-            text = activity.getString(R.string.copernicus_client_secret)
-            textSize = 16f
-            setPadding(0, 12, 0, 0)
-            visibility = if (copernicusVisible) View.VISIBLE else View.GONE
-        }
-        contentLayout.addView(copernicusSecretLabel)
-
-        val copernicusSecretInput = EditText(activity).apply {
-            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
-            hint = activity.getString(
-                if (copernicusCredentialStore.hasClientSecret()) {
-                    R.string.copernicus_secret_stored_hint
-                } else {
-                    R.string.copernicus_secret_hint
-                }
-            )
-            isSaveEnabled = false
-            visibility = if (copernicusVisible) View.VISIBLE else View.GONE
-        }
-        contentLayout.addView(copernicusSecretInput)
-
-        val copernicusSaveButton = Button(activity).apply {
-            text = activity.getString(R.string.save_copernicus_credentials)
-            visibility = if (copernicusVisible) View.VISIBLE else View.GONE
-            setOnClickListener {
-                settingsStore.copernicusClientId = copernicusClientIdInput.text.toString().trim()
-                if (copernicusSecretInput.text.isNotEmpty()) {
-                    copernicusCredentialStore.saveClientSecret(copernicusSecretInput.text.toString())
-                    copernicusSecretInput.text?.clear()
-                }
-                copernicusCredentialsAvailable = settingsStore.copernicusClientId.isNotBlank() &&
-                        copernicusCredentialStore.hasClientSecret()
-                refreshSourceAvailability(MapSourceIds.COPERNICUS_S2)
-                if (copernicusCredentialsAvailable && !settingsStore.hasQuickMapSourceSetting(MapSourceIds.COPERNICUS_S2)) {
-                    checkBoxes[MapSourceIds.COPERNICUS_S2]?.isChecked = true
-                }
-                ensureSelectedSourceAvailable()
-                activateSelectedSourceIfAvailable(MapSourceIds.COPERNICUS_S2)
-                val message = if (copernicusCredentialsAvailable) {
-                    R.string.copernicus_credentials_saved
-                } else {
-                    R.string.copernicus_credentials_incomplete
-                }
-                Toast.makeText(activity, message, Toast.LENGTH_SHORT).show()
-                onMapSettingsChanged()
-            }
-        }
-        contentLayout.addView(copernicusSaveButton)
-
-        val copernicusClearButton = Button(activity).apply {
-            text = activity.getString(R.string.clear_copernicus_credentials)
-            visibility = if (copernicusVisible) View.VISIBLE else View.GONE
-            setOnClickListener {
-                copernicusClientIdInput.setText("")
-                copernicusCredentialStore.clearClientSecret()
-                copernicusSecretInput.text?.clear()
-                copernicusCredentialsAvailable = false
-                refreshSourceAvailability(MapSourceIds.COPERNICUS_S2)
-                ensureSelectedSourceAvailable()
-                onMapSettingsChanged()
-            }
-        }
-        contentLayout.addView(copernicusClearButton)
-
-        val copernicusImageSettingsButton = Button(activity).apply {
-            text = activity.getString(R.string.copernicus_image_settings)
-            visibility = if (copernicusVisible) View.VISIBLE else View.GONE
-            setOnClickListener { onOpenCopernicusImageSettings() }
-        }
-        contentLayout.addView(copernicusImageSettingsButton)
-
-        fun selectedId(): Int = radioButtons.indexOfFirst { it.isChecked }
-
-        fun validateApiKey(apiKey: String, showSuccessToast: Boolean = false) {
-            if (apiKey.isBlank()) return
-            val selectedLayer = if (selectedId() == 2) "ortokuva" else "maastokartta"
-            val validatedSourceId = if (selectedLayer == "ortokuva") "MML_ILMA" else "MML_MAASTO"
-            activity.lifecycleScope.launch(Dispatchers.IO) {
-                try {
-                    val urlString = "https://avoin-karttakuva.maanmittauslaitos.fi/avoin/wmts/1.0.0/$selectedLayer/default/WGS84_Pseudo-Mercator/0/0/0.png?api-key=$apiKey"
-                    val connection = java.net.URL(urlString).openConnection() as java.net.HttpURLConnection
-                    connection.requestMethod = "GET"
-                    connection.connectTimeout = 5000
-                    connection.readTimeout = 5000
-                    val responseCode = connection.responseCode
-                    withContext(Dispatchers.Main) {
-                        if (settingsStore.mmlApiKey != apiKey) return@withContext
-                        if (responseCode == 200) {
-                            settingsStore.mmlApiKeyInvalid = false
-                            mmlApiKeyInvalid = false
-                            arrayOf("MML_MAASTO", "MML_ILMA").forEach(::refreshSourceAvailability)
-                            if (showSuccessToast) {
-                                Toast.makeText(activity, "API-avain OK", Toast.LENGTH_SHORT).show()
-                            }
-                            activateSelectedSourceIfAvailable(validatedSourceId)
-                            if (!settingsStore.hasQuickMapSourceSetting("MML_MAASTO") && checkBoxes["MML_MAASTO"]?.isChecked == false) {
-                                checkBoxes["MML_MAASTO"]?.isChecked = true
-                            }
-                            if (!settingsStore.hasQuickMapSourceSetting("MML_ILMA") && checkBoxes["MML_ILMA"]?.isChecked == false) {
-                                checkBoxes["MML_ILMA"]?.isChecked = true
-                            }
-                            ensureSelectedSourceAvailable()
-                            onMapSettingsChanged()
+            } else {
+                ImageButton(activity).apply {
+                    setImageResource(R.drawable.ic_key)
+                    contentDescription = activity.getString(
+                        if (id == MapSourceIds.COPERNICUS_S2) {
+                            R.string.set_copernicus_credentials
                         } else {
-                            settingsStore.mmlApiKeyInvalid = true
-                            mmlApiKeyInvalid = true
-                            arrayOf("MML_MAASTO", "MML_ILMA").forEach(::refreshSourceAvailability)
-                            ensureSelectedSourceAvailable()
-                            onMapSettingsChanged()
-                            Toast.makeText(activity, "API-avain ei kelpaa (HTTP $responseCode).", Toast.LENGTH_SHORT).show()
+                            R.string.set_mml_api_key
+                        }
+                    )
+                    val touchSize = (48 * resources.displayMetrics.density).toInt()
+                    minimumWidth = touchSize
+                    minimumHeight = touchSize
+                    val background = android.util.TypedValue()
+                    activity.theme.resolveAttribute(android.R.attr.selectableItemBackgroundBorderless, background, true)
+                    setBackgroundResource(background.resourceId)
+                    setOnClickListener {
+                        val onReturn = { show(selectedSourceId) }
+                        if (id == MapSourceIds.COPERNICUS_S2) {
+                            showCopernicusCredentialsDialog(onReturn)
+                        } else {
+                            showMmlApiKeyDialog(id, onReturn)
                         }
                     }
-                } catch (e: Exception) {
-                    withContext(Dispatchers.Main) {
-                        Toast.makeText(activity, "Virhe testatessa: ${e.message}", Toast.LENGTH_SHORT).show()
-                    }
                 }
             }
+            actionContainer.addView(action, FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                Gravity.CENTER
+            ))
+            row.addView(actionContainer)
+            contentLayout.addView(row)
         }
 
-        setApiKeyButton.setOnClickListener {
-            validateApiKey(apiKeyInput.text.toString(), showSuccessToast = true)
-        }
-
-        if (currentApiKey.isNotBlank()) validateApiKey(currentApiKey)
-
-        val attributionText = TextView(activity).apply {
-            text = attribution(currentSource)
-            textSize = 12f
-            setPadding(0, 40, 0, 0)
-            alpha = 0.7f
-        }
+        contentLayout.addView(copernicusImageSettingsButton)
         contentLayout.addView(attributionText)
-
-        radioButtons.forEachIndexed { index, radioButton ->
-            radioButton.setOnCheckedChangeListener { _, isChecked ->
-                if (!isChecked) return@setOnCheckedChangeListener
-                val id = internalIds[index]
-                val mmlVisible = if (index in 1..2) View.VISIBLE else View.GONE
-                val copernicusVisibility = if (id == MapSourceIds.COPERNICUS_S2) View.VISIBLE else View.GONE
-                apiKeyLabel.visibility = mmlVisible
-                apiKeyInput.visibility = mmlVisible
-                setApiKeyButton.visibility = mmlVisible
-                copernicusClientIdLabel.visibility = copernicusVisibility
-                copernicusClientIdInput.visibility = copernicusVisibility
-                copernicusSecretLabel.visibility = copernicusVisibility
-                copernicusSecretInput.visibility = copernicusVisibility
-                copernicusSaveButton.visibility = copernicusVisibility
-                copernicusClearButton.visibility = copernicusVisibility
-                copernicusImageSettingsButton.visibility = copernicusVisibility
-                attributionText.text = attribution(id)
-                if (index in 1..2 && apiKeyInput.text.isNotEmpty()) {
-                    validateApiKey(apiKeyInput.text.toString())
-                }
-            }
-        }
-
-        ensureSelectedSourceAvailable()
-
         val dialog = AlertDialog.Builder(activity)
             .setTitle("Taustakartta")
             .setView(scrollView)
             .setPositiveButton("Takaisin") { _, _ -> onOpenSettings() }
             .create()
         onShowDialog(dialog)
+    }
+
+    private fun showMmlApiKeyDialog(sourceId: String, onReturn: () -> Unit) {
+        val apiKeyInput = EditText(activity).apply {
+            setText(settingsStore.mmlApiKey)
+            hint = activity.getString(R.string.mml_api_key_hint)
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+            setSingleLine()
+            isSaveEnabled = false
+        }
+        val content = credentialLayout().apply { addView(apiKeyInput) }
+        val dialog = AlertDialog.Builder(activity)
+            .setTitle(R.string.set_mml_api_key)
+            .setView(content)
+            .setPositiveButton(R.string.set_api_key, null)
+            .setNegativeButton(android.R.string.cancel) { _, _ -> onReturn() }
+            .setOnCancelListener { onReturn() }
+            .create()
+        onShowDialog(dialog)
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+            val apiKey = apiKeyInput.text.toString().trim()
+            if (apiKey.isBlank()) {
+                apiKeyInput.error = activity.getString(R.string.mml_api_key_hint)
+                return@setOnClickListener
+            }
+            apiKeyInput.error = null
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).isEnabled = false
+            apiKeyInput.isEnabled = false
+            val layer = if (sourceId == "MML_ILMA") "ortokuva" else "maastokartta"
+            activity.lifecycleScope.launch {
+                val responseCode = withContext(Dispatchers.IO) {
+                    try {
+                        val encodedKey = java.net.URLEncoder.encode(apiKey, "UTF-8")
+                        val url = java.net.URL(
+                            "https://avoin-karttakuva.maanmittauslaitos.fi/avoin/wmts/1.0.0/$layer/default/WGS84_Pseudo-Mercator/0/0/0.png?api-key=$encodedKey"
+                        )
+                        val connection = url.openConnection() as java.net.HttpURLConnection
+                        try {
+                            connection.connectTimeout = 5000
+                            connection.readTimeout = 5000
+                            connection.responseCode
+                        } finally {
+                            connection.disconnect()
+                        }
+                    } catch (_: java.io.IOException) {
+                        null
+                    }
+                }
+                if (!dialog.isShowing) return@launch
+                if (responseCode == 200) {
+                    settingsStore.mmlApiKey = apiKey
+                    settingsStore.mmlApiKeyInvalid = false
+                    onMapSettingsChanged()
+                    Toast.makeText(activity, R.string.mml_api_key_valid, Toast.LENGTH_SHORT).show()
+                    dialog.dismiss()
+                    onReturn()
+                } else {
+                    apiKeyInput.isEnabled = true
+                    dialog.getButton(AlertDialog.BUTTON_POSITIVE).isEnabled = true
+                    apiKeyInput.error = if (responseCode == null) {
+                        activity.getString(R.string.mml_api_key_validation_failed)
+                    } else {
+                        activity.getString(R.string.mml_api_key_invalid, responseCode)
+                    }
+                }
+            }
+        }
+    }
+
+    private fun showCopernicusCredentialsDialog(onReturn: () -> Unit) {
+        val credentialStore = CopernicusCredentialStore(activity)
+        val clientIdInput = EditText(activity).apply {
+            setText(settingsStore.copernicusClientId)
+            hint = activity.getString(R.string.copernicus_client_id_hint)
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+            setSingleLine()
+        }
+        val secretInput = EditText(activity).apply {
+            hint = activity.getString(
+                if (credentialStore.hasClientSecret()) R.string.copernicus_secret_stored_hint
+                else R.string.copernicus_secret_hint
+            )
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+            setSingleLine()
+            isSaveEnabled = false
+        }
+        val content = credentialLayout().apply {
+            addView(TextView(activity).apply { setText(R.string.copernicus_client_id) })
+            addView(clientIdInput)
+            addView(TextView(activity).apply { setText(R.string.copernicus_client_secret) })
+            addView(secretInput)
+        }
+        val dialog = AlertDialog.Builder(activity)
+            .setTitle(R.string.set_copernicus_credentials)
+            .setView(ScrollView(activity).apply { addView(content) })
+            .setPositiveButton(R.string.save_copernicus_credentials, null)
+            .setNegativeButton(android.R.string.cancel) { _, _ -> onReturn() }
+            .setNeutralButton(R.string.clear_copernicus_credentials) { _, _ ->
+                settingsStore.copernicusClientId = ""
+                credentialStore.clearClientSecret()
+                onMapSettingsChanged()
+                onReturn()
+            }
+            .setOnCancelListener { onReturn() }
+            .create()
+        onShowDialog(dialog)
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+            val clientId = clientIdInput.text.toString().trim()
+            val secret = secretInput.text.toString().trim()
+            if (clientId.isBlank()) {
+                clientIdInput.error = activity.getString(R.string.copernicus_client_id_hint)
+                return@setOnClickListener
+            }
+            if (secret.isBlank() && !credentialStore.hasClientSecret()) {
+                secretInput.error = activity.getString(R.string.copernicus_secret_hint)
+                return@setOnClickListener
+            }
+            if (secret.isNotBlank()) credentialStore.saveClientSecret(secret)
+            settingsStore.copernicusClientId = clientId
+            secretInput.text?.clear()
+            onMapSettingsChanged()
+            Toast.makeText(activity, R.string.copernicus_credentials_saved, Toast.LENGTH_SHORT).show()
+            dialog.dismiss()
+            onReturn()
+        }
+    }
+
+    private fun credentialLayout() = LinearLayout(activity).apply {
+        orientation = LinearLayout.VERTICAL
+        setPadding(60, 40, 60, 40)
     }
 
     private fun attribution(source: String): String = when (source) {

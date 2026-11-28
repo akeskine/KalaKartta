@@ -28,6 +28,7 @@ class SettingsPreferencesTest {
         assertEquals(512, SettingsDefaults.COPERNICUS_TILE_IMAGE_SIZE_PIXELS)
         assertEquals(listOf(256, 512, 1024, 2048), CopernicusTileImageSize.OPTIONS_PIXELS)
         assertEquals(false, SettingsDefaults.SHOW_QUICK_MAP_SOURCE)
+        assertEquals(false, SettingsDefaults.QUICK_MAP_SOURCE_ENABLED)
         assertEquals(true, SettingsDefaults.SHOW_LIVE_SESSION_ROUTE)
         assertEquals(10, SettingsDefaults.LOCATION_CHECK_INTERVAL)
         assertEquals(30, SettingsDefaults.MIN_TRACK_POINT_INTERVAL)
@@ -162,13 +163,27 @@ class SettingsPreferencesTest {
         assertEquals(false, MapSourceQuickSelectPolicy.isAvailable("MML_MAASTO", "bad-key", true, false))
         assertEquals(true, MapSourceQuickSelectPolicy.isAvailable("MML_MAASTO", "key", false, false))
         assertEquals(true, MapSourceQuickSelectPolicy.isAvailable("OSM", "", false, false))
-        assertEquals(false, MapSourceQuickSelectPolicy.defaultEnabled(MapSourceIds.COPERNICUS_S2, "", false, false))
-        assertEquals(true, MapSourceQuickSelectPolicy.defaultEnabled(MapSourceIds.COPERNICUS_S2, "", false, true))
-        assertEquals(false, MapSourceQuickSelectPolicy.defaultEnabled("MML_MAASTO", "", false, false))
-        assertEquals(false, MapSourceQuickSelectPolicy.defaultEnabled("MML_MAASTO", "  ", false, false))
-        assertEquals(false, MapSourceQuickSelectPolicy.defaultEnabled("MML_MAASTO", "bad-key", true, false))
-        assertEquals(true, MapSourceQuickSelectPolicy.defaultEnabled("MML_MAASTO", "key", false, false))
-        assertEquals(true, MapSourceQuickSelectPolicy.defaultEnabled("OSM", "", false, false))
+    }
+
+    @Test
+    fun addingCredentialsDoesNotEnableQuickSelectionsByDefault() {
+        val sources = listOf("OSM", "MML_MAASTO", "MML_ILMA", "TRAFICOM_SEA", "TRAFICOM_BOATING", MapSourceIds.COPERNICUS_S2)
+        for (credentialsAvailable in listOf(false, true)) {
+            val enabled = MapSourceQuickSelectPolicy.enabledQuickSelectSources(
+                sources,
+                if (credentialsAvailable) "valid-key" else "",
+                false,
+                credentialsAvailable
+            ) { _, default -> default }
+            assertEquals(emptyList<String>(), enabled)
+        }
+        val savedSelections = setOf("MML_ILMA", MapSourceIds.COPERNICUS_S2)
+        assertEquals(
+            listOf("MML_ILMA", MapSourceIds.COPERNICUS_S2),
+            MapSourceQuickSelectPolicy.enabledQuickSelectSources(sources, "valid-key", false, true) { id, default ->
+                if (id in savedSelections) true else default
+            }
+        )
     }
 
     @Test

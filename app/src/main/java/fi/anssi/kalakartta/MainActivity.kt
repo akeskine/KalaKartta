@@ -750,13 +750,7 @@ class MainActivity : AppCompatActivity() {
                 )
             },
             { id ->
-                val default = MapSourceQuickSelectPolicy.defaultEnabled(
-                    id,
-                    currentApiKey,
-                    settingsStore.mmlApiKeyInvalid,
-                    copernicusCredentialsAvailable
-                )
-                settingsStore.isQuickMapSourceEnabled(id, default)
+                settingsStore.isQuickMapSourceEnabled(id)
             }
         )
         if (selectedSource != settingsStore.mapSource) {

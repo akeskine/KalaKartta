@@ -104,6 +104,7 @@ object SettingsDefaults {
     const val MAX_COPERNICUS_TILE_CACHE_LIMIT_MB = 4096
     const val COPERNICUS_TILE_IMAGE_SIZE_PIXELS = CopernicusTileImageSize.DEFAULT_IMAGE_SIZE_PIXELS
     const val SHOW_QUICK_MAP_SOURCE = false
+    const val QUICK_MAP_SOURCE_ENABLED = false
     const val SHOW_LIVE_SESSION_ROUTE = true
     const val LOCATION_CHECK_INTERVAL = 10
     const val MIN_TRACK_POINT_INTERVAL = 30
@@ -181,17 +182,6 @@ object MapSourceQuickSelectPolicy {
         else -> true
     }
 
-    fun defaultEnabled(
-        sourceId: String,
-        mmlApiKey: String,
-        mmlApiKeyInvalid: Boolean,
-        copernicusCredentialsAvailable: Boolean
-    ): Boolean = when {
-        sourceId.startsWith("MML_") -> mmlApiKey.isNotBlank() && !mmlApiKeyInvalid
-        sourceId == MapSourceIds.COPERNICUS_S2 -> copernicusCredentialsAvailable
-        else -> true
-    }
-
     fun enabledQuickSelectSources(
         sourceIds: List<String>,
         mmlApiKey: String,
@@ -199,9 +189,8 @@ object MapSourceQuickSelectPolicy {
         copernicusCredentialsAvailable: Boolean,
         isQuickSelectEnabled: (String, Boolean) -> Boolean
     ): List<String> = sourceIds.filter { sourceId ->
-        val default = defaultEnabled(sourceId, mmlApiKey, mmlApiKeyInvalid, copernicusCredentialsAvailable)
         isAvailable(sourceId, mmlApiKey, mmlApiKeyInvalid, copernicusCredentialsAvailable) &&
-                isQuickSelectEnabled(sourceId, default)
+                isQuickSelectEnabled(sourceId, SettingsDefaults.QUICK_MAP_SOURCE_ENABLED)
     }
 
     fun shouldShowQuickSelect(enabledSourceIds: List<String>): Boolean = enabledSourceIds.size >= 2
