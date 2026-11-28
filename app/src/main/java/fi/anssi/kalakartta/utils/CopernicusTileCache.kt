@@ -23,26 +23,27 @@ class CopernicusTileCache(
         y: Int,
         imageSizePixels: Int = CopernicusTileImageSize.DEFAULT_IMAGE_SIZE_PIXELS,
         maxCloudCoveragePercent: Int = CopernicusCloudCoverage.DEFAULT_PERCENT,
+        dataset: CopernicusDataset = CopernicusDataset.SENTINEL_2,
         loader: (CopernicusTileGroup) -> ByteArray,
         splitter: (ByteArray, CopernicusTileGroup) -> Map<CopernicusTileCoordinate, ByteArray>
     ): ByteArray {
-        getCached(imageDate, zoom, x, y, maxCloudCoveragePercent)?.let { return it }
+        getCached(imageDate, zoom, x, y, maxCloudCoveragePercent, dataset)?.let { return it }
         val group = CopernicusTileGroup.fromTile(zoom, x, y, imageSizePixels)
         val coordinate = CopernicusTileCoordinate(x, y)
-        val groupKey = "${cacheFile(imageDate, zoom, group.firstX, group.firstY, maxCloudCoveragePercent).absolutePath}/" +
+        val groupKey = "${cacheFile(imageDate, zoom, group.firstX, group.firstY, maxCloudCoveragePercent, dataset).absolutePath}/" +
                 group.imageSizePixels
         val newLoad = CompletableFuture<Map<CopernicusTileCoordinate, ByteArray>>()
         val activeLoad = IN_FLIGHT_GROUP_LOADS.putIfAbsent(groupKey, newLoad)
         if (activeLoad != null) {
             return await(activeLoad)[coordinate]
-                ?: getCached(imageDate, zoom, x, y, maxCloudCoveragePercent)
+                ?: getCached(imageDate, zoom, x, y, maxCloudCoveragePercent, dataset)
                 ?: throw IOException("Copernicus image group did not contain the requested tile")
         }
 
         try {
             val expectedCoordinates = group.coordinates().toSet()
             val cachedGroup = expectedCoordinates.mapNotNull { cachedCoordinate ->
-                getCached(imageDate, zoom, cachedCoordinate.x, cachedCoordinate.y, maxCloudCoveragePercent)
+                getCached(imageDate, zoom, cachedCoordinate.x, cachedCoordinate.y, maxCloudCoveragePercent, dataset)
                     ?.let { cachedCoordinate to it }
             }.toMap()
             if (cachedGroup.keys == expectedCoordinates) {
@@ -60,7 +61,8 @@ class CopernicusTileCache(
                     zoom,
                     tileCoordinate.x,
                     tileCoordinate.y,
-                    maxCloudCoveragePercent
+                    maxCloudCoveragePercent,
+                    dataset
                 )
                 if (readCache(tileFile) == null) writeCache(tileFile, jpeg)
             }
@@ -80,8 +82,9 @@ class CopernicusTileCache(
         zoom: Int,
         x: Int,
         y: Int,
-        maxCloudCoveragePercent: Int = CopernicusCloudCoverage.DEFAULT_PERCENT
-    ): ByteArray? = readCache(cacheFile(imageDate, zoom, x, y, maxCloudCoveragePercent))
+        maxCloudCoveragePercent: Int = CopernicusCloudCoverage.DEFAULT_PERCENT,
+        dataset: CopernicusDataset = CopernicusDataset.SENTINEL_2
+    ): ByteArray? = readCache(cacheFile(imageDate, zoom, x, y, maxCloudCoveragePercent, dataset))
 
     fun putCached(
         imageDate: String,
@@ -89,10 +92,11 @@ class CopernicusTileCache(
         x: Int,
         y: Int,
         jpeg: ByteArray,
-        maxCloudCoveragePercent: Int = CopernicusCloudCoverage.DEFAULT_PERCENT
+        maxCloudCoveragePercent: Int = CopernicusCloudCoverage.DEFAULT_PERCENT,
+        dataset: CopernicusDataset = CopernicusDataset.SENTINEL_2
     ) {
         if (!isJpeg(jpeg)) throw IOException("Copernicus tile cache accepts JPEG images only")
-        writeCache(cacheFile(imageDate, zoom, x, y, maxCloudCoveragePercent), jpeg, replaceExisting = true)
+        writeCache(cacheFile(imageDate, zoom, x, y, maxCloudCoveragePercent, dataset), jpeg, replaceExisting = true)
         enforceSizeLimitAsync()
     }
 
@@ -109,7 +113,8 @@ class CopernicusTileCache(
         zoom: Int,
         x: Int,
         y: Int,
-        maxCloudCoveragePercent: Int = CopernicusCloudCoverage.DEFAULT_PERCENT
+        maxCloudCoveragePercent: Int = CopernicusCloudCoverage.DEFAULT_PERCENT,
+        dataset: CopernicusDataset = CopernicusDataset.SENTINEL_2
     ): File {
         require(imageDate.matches(Regex("\\d{4}-\\d{2}-\\d{2}"))) { "Invalid Copernicus image date" }
         CopernicusCloudCoverage.requireValid(maxCloudCoveragePercent)
@@ -118,7 +123,9 @@ class CopernicusTileCache(
         require(x >= 0 && x.toLong() < tileCount && y >= 0 && y.toLong() < tileCount) {
             "Tile coordinates are outside the zoom level"
         }
-        return File(rootDirectory, "satellite/$imageDate/$maxCloudCoveragePercent/$zoom/$x/$y.jpg")
+        val directory = if (dataset == CopernicusDataset.SENTINEL_1) "sentinel1-iw-dv-rgb-v1" else ""
+        val cloudKey = if (dataset.supportsCloudCoverage) maxCloudCoveragePercent else 0
+        return File(rootDirectory, "satellite/$directory/$imageDate/$cloudKey/$zoom/$x/$y.jpg")
     }
 
     fun remove(
@@ -126,10 +133,11 @@ class CopernicusTileCache(
         zoom: Int,
         x: Int,
         y: Int,
-        maxCloudCoveragePercent: Int = CopernicusCloudCoverage.DEFAULT_PERCENT
+        maxCloudCoveragePercent: Int = CopernicusCloudCoverage.DEFAULT_PERCENT,
+        dataset: CopernicusDataset = CopernicusDataset.SENTINEL_2
     ) {
         synchronized(fileLock) {
-            cacheFile(imageDate, zoom, x, y, maxCloudCoveragePercent).delete()
+            cacheFile(imageDate, zoom, x, y, maxCloudCoveragePercent, dataset).delete()
         }
     }
 

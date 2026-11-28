@@ -167,13 +167,16 @@ object SettingsDefaults {
 }
 
 object MapSourceIds {
+    fun isCopernicus(sourceId: String): Boolean = sourceId == COPERNICUS_S1 || sourceId == COPERNICUS_S2
+
+    const val COPERNICUS_S1 = "COPERNICUS_S1"
     const val COPERNICUS_S2 = "COPERNICUS_S2"
     const val NORGESKART_TOPO = "NORGESKART_TOPO"
     const val NORGESKART_SEA_RASTER = "NORGESKART_SEA_RASTER"
 
     val ordered = listOf(
         "OSM", "MML_MAASTO", "MML_ILMA", "TRAFICOM_SEA", "TRAFICOM_BOATING",
-        NORGESKART_TOPO, NORGESKART_SEA_RASTER, COPERNICUS_S2
+        NORGESKART_TOPO, NORGESKART_SEA_RASTER, COPERNICUS_S2, COPERNICUS_S1
     )
 }
 
@@ -185,7 +188,7 @@ object MapSourceQuickSelectPolicy {
         copernicusCredentialsAvailable: Boolean
     ): Boolean = when {
         sourceId.startsWith("MML_") -> mmlApiKey.isNotBlank() && !mmlApiKeyInvalid
-        sourceId == MapSourceIds.COPERNICUS_S2 -> copernicusCredentialsAvailable
+        MapSourceIds.isCopernicus(sourceId) -> copernicusCredentialsAvailable
         else -> true
     }
 

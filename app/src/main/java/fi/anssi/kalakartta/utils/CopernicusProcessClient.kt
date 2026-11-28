@@ -139,27 +139,55 @@ function evaluatePixel(s) {
     ];
 }"""
 
+    // Copernicus Browser Default / IW VV+VH / 8_RGB-RATIO.
+    // https://github.com/eu-cdse/copernicus-browser/blob/main/src/assets/cache/configuration.json
+    private const val RADAR_EVALSCRIPT = """//VERSION=3
+function setup() {
+    return { input: ["VV", "VH", "dataMask"], output: { bands: 3, sampleType: "AUTO" } };
+}
+function evaluatePixel(s) {
+    if (s.dataMask == 0 || s.VV <= 0) return [0, 0, 0];
+    return [s.VV / 0.28, s.VH / 0.06, s.VH / s.VV / 0.49];
+}"""
+
     fun body(
         zoom: Int,
         x: Int,
         y: Int,
         imageDate: String,
         imageSizePixels: Int = CopernicusTileImageSize.DEFAULT_IMAGE_SIZE_PIXELS,
-        maxCloudCoveragePercent: Int = CopernicusCloudCoverage.DEFAULT_PERCENT
+        maxCloudCoveragePercent: Int = CopernicusCloudCoverage.DEFAULT_PERCENT,
+        dataset: CopernicusDataset = CopernicusDataset.SENTINEL_2
     ): String {
         CopernicusCloudCoverage.requireValid(maxCloudCoveragePercent)
         val group = CopernicusTileGroup.fromTile(zoom, x, y, imageSizePixels)
         val bbox = CopernicusTileBoundsCalculator.fromGroup(group)
-        val dateRange = dateRange(imageDate)
+        val dateRange = dateRange(imageDate, dataset)
         val bounds = JSONObject()
             .put("bbox", JSONArray().put(bbox.minX).put(bbox.minY).put(bbox.maxX).put(bbox.maxY))
             .put("properties", JSONObject().put("crs", CRS_EPSG_3857))
         val dataFilter = JSONObject()
             .put("timeRange", JSONObject().put("from", dateRange.first).put("to", dateRange.second))
-            .put("maxCloudCoverage", maxCloudCoveragePercent)
+        if (dataset.supportsCloudCoverage) {
+            dataFilter.put("maxCloudCoverage", maxCloudCoveragePercent)
+        } else {
+            dataFilter.put("acquisitionMode", "IW")
+                .put("polarization", "DV")
+                .put("resolution", "HIGH")
+                .put("mosaickingOrder", "mostRecent")
+            // No orbitDirection filter includes both ascending and descending passes.
+        }
+        val data = JSONObject().put("type", dataset.processType).put("dataFilter", dataFilter)
+        if (dataset == CopernicusDataset.SENTINEL_1) {
+            data.put("processing", JSONObject()
+                .put("backCoeff", "GAMMA0_ELLIPSOID")
+                .put("orthorectify", true)
+                .put("demInstance", "COPERNICUS")
+                .put("speckleFilter", JSONObject().put("type", "NONE")))
+        }
         val input = JSONObject()
             .put("bounds", bounds)
-            .put("data", JSONArray().put(JSONObject().put("type", "sentinel-2-l2a").put("dataFilter", dataFilter)))
+            .put("data", JSONArray().put(data))
         val output = JSONObject()
             .put("width", group.pixelWidth)
             .put("height", group.pixelHeight)
@@ -174,11 +202,11 @@ function evaluatePixel(s) {
         return JSONObject()
             .put("input", input)
             .put("output", output)
-            .put("evalscript", EVALSCRIPT)
+            .put("evalscript", if (dataset == CopernicusDataset.SENTINEL_1) RADAR_EVALSCRIPT else EVALSCRIPT)
             .toString()
     }
 
-    private fun dateRange(imageDate: String): Pair<String, String> {
+    private fun dateRange(imageDate: String, dataset: CopernicusDataset): Pair<String, String> {
         val formatter = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply {
             isLenient = false
             timeZone = TimeZone.getTimeZone("UTC")
@@ -190,7 +218,9 @@ function evaluatePixel(s) {
             time = parsedDate
             add(Calendar.DAY_OF_MONTH, 1)
         }
-        return "${imageDate}T00:00:00Z" to "${formatter.format(calendar.time)}T00:00:00Z"
+        val end = if (dataset == CopernicusDataset.SENTINEL_1) "${imageDate}T23:59:59.999Z"
+            else "${formatter.format(calendar.time)}T00:00:00Z"
+        return "${imageDate}T00:00:00Z" to end
     }
 }
 
@@ -206,7 +236,8 @@ class CopernicusProcessClient(
         y: Int,
         imageDate: String,
         imageSizePixels: Int = CopernicusTileImageSize.DEFAULT_IMAGE_SIZE_PIXELS,
-        maxCloudCoveragePercent: Int = CopernicusCloudCoverage.DEFAULT_PERCENT
+        maxCloudCoveragePercent: Int = CopernicusCloudCoverage.DEFAULT_PERCENT,
+        dataset: CopernicusDataset = CopernicusDataset.SENTINEL_2
     ): ByteArray {
         val requestBody = CopernicusProcessRequest.body(
             zoom,
@@ -214,7 +245,8 @@ class CopernicusProcessClient(
             y,
             imageDate,
             imageSizePixels,
-            maxCloudCoveragePercent
+            maxCloudCoveragePercent,
+            dataset
         )
             .toByteArray(StandardCharsets.UTF_8)
         var token = tokenManager.getAccessToken()

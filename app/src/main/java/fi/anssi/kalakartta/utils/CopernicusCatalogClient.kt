@@ -31,9 +31,10 @@ class CopernicusCatalogClient(
     fun findLatestSceneDate(
         tileId: String,
         targetDate: String,
-        maxCloudCoveragePercent: Int = CopernicusCloudCoverage.DEFAULT_PERCENT
+        maxCloudCoveragePercent: Int = CopernicusCloudCoverage.DEFAULT_PERCENT,
+        dataset: CopernicusDataset = CopernicusDataset.SENTINEL_2
     ): String? {
-        val connection = connectionFactory.open(buildUrl(tileId, targetDate, maxCloudCoveragePercent))
+        val connection = connectionFactory.open(buildUrl(tileId, targetDate, maxCloudCoveragePercent, dataset))
         try {
             connection.requestMethod = "GET"
             connection.connectTimeout = CONNECTION_TIMEOUT_MILLIS
@@ -60,12 +61,18 @@ class CopernicusCatalogClient(
     fun buildUrl(
         tileId: String,
         targetDate: String,
-        maxCloudCoveragePercent: Int = CopernicusCloudCoverage.DEFAULT_PERCENT
+        maxCloudCoveragePercent: Int = CopernicusCloudCoverage.DEFAULT_PERCENT,
+        dataset: CopernicusDataset = CopernicusDataset.SENTINEL_2
     ): URL {
-        require(tileId.matches(MGRS_TILE_ID_PATTERN)) { "Invalid Sentinel MGRS tileId" }
+        if (dataset == CopernicusDataset.SENTINEL_2) require(tileId.matches(MGRS_TILE_ID_PATTERN)) { "Invalid Sentinel MGRS tileId" }
         CopernicusCloudCoverage.requireValid(maxCloudCoveragePercent)
         val exclusiveEnd = followingDate(targetDate)
-        val filter = "Collection/Name eq 'SENTINEL-2'" +
+        val filter = if (dataset == CopernicusDataset.SENTINEL_1) {
+            "Collection/Name eq 'SENTINEL-1'" +
+                " and contains(Name,'_IW_GRDH_1SDV_')" +
+                " and OData.CSC.Intersects(area=geography'SRID=4326;${CopernicusRadarLocation.point(tileId)}')" +
+                " and ContentDate/Start lt $exclusiveEnd"
+        } else "Collection/Name eq 'SENTINEL-2'" +
                 " and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType'" +
                 " and att/OData.CSC.StringAttribute/Value eq 'S2MSI2A')" +
                 " and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'tileId'" +

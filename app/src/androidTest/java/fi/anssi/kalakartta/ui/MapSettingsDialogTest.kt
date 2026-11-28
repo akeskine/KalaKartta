@@ -58,15 +58,16 @@ class MapSettingsDialogTest {
             onMain {
                 show()
                 val initial = current()
-                assertEquals(3, initial.views<ImageButton>().size)
+                assertEquals(4, initial.views<ImageButton>().size)
                 assertEquals(5, initial.views<CheckBox>().size)
                 assertTrue(initial.views<CheckBox>().none { it.isChecked })
                 assertTrue(initial.views<EditText>().isEmpty())
 
                 val unavailableSources = initial.views<RadioButton>().filter {
-                    it.text.startsWith("MML") || it.text == activity.getString(R.string.map_source_copernicus_s2)
+                    it.text.startsWith("MML") || it.text == activity.getString(R.string.map_source_copernicus_s2) ||
+                            it.text == activity.getString(R.string.map_source_copernicus_s1)
                 }
-                assertEquals(3, unavailableSources.size)
+                assertEquals(4, unavailableSources.size)
                 unavailableSources.forEach {
                     assertFalse(it.isEnabled)
                     assertFalse(it.isChecked)
@@ -105,7 +106,7 @@ class MapSettingsDialogTest {
             onMain {
                 settings.mmlApiKey = "configured-key"
                 show()
-                assertEquals(1, current().views<ImageButton>().size)
+                assertEquals(2, current().views<ImageButton>().size)
                 assertEquals(7, current().views<CheckBox>().size)
                 assertTrue(current().views<CheckBox>().none { it.isChecked })
                 assertTrue(current().views<RadioButton>().filter { it.text.startsWith("MML") }.all { it.isEnabled })
@@ -133,7 +134,7 @@ class MapSettingsDialogTest {
                     assertFalse(current().views<RadioButton>().single {
                         it.text == activity.getString(R.string.map_source_copernicus_s2)
                     }.isEnabled)
-                    current().views<ImageButton>().single {
+                    current().views<ImageButton>().last {
                         it.contentDescription == activity.getString(R.string.set_copernicus_credentials)
                     }.performClick()
                     val inputs = current().views<EditText>()
@@ -146,7 +147,7 @@ class MapSettingsDialogTest {
 
                     assertTrue(current().views<EditText>().isEmpty())
                     assertEquals(2, current().views<ImageButton>().size)
-                    assertEquals(6, current().views<CheckBox>().size)
+                    assertEquals(7, current().views<CheckBox>().size)
                     assertFalse(current().views<CheckBox>().single {
                         it.contentDescription.toString().startsWith(activity.getString(R.string.map_source_copernicus_s2))
                     }.isChecked)
@@ -161,11 +162,64 @@ class MapSettingsDialogTest {
                     assertTrue(current().views<TextView>().any {
                         it.text == activity.getString(R.string.copernicus_attribution)
                     })
+                    val radarRadio = current().views<RadioButton>().single {
+                        it.text == activity.getString(R.string.map_source_copernicus_s1)
+                    }
+                    assertTrue(radarRadio.isEnabled)
+                    radarRadio.performClick()
+                    assertEquals(MapSourceIds.COPERNICUS_S1, settings.mapSource)
+                    assertTrue(current().views<TextView>().any {
+                        it.text == activity.getString(R.string.copernicus_radar_attribution)
+                    })
+                    assertFalse(settings.isQuickMapSourceEnabled(MapSourceIds.COPERNICUS_S1))
+                    current().views<CheckBox>().single {
+                        it.contentDescription == activity.getString(R.string.map_source_quick_select, radarRadio.text)
+                    }.performClick()
+                    show()
+                    assertTrue(settings.isQuickMapSourceEnabled(MapSourceIds.COPERNICUS_S1))
+                    assertTrue(current().views<RadioButton>().single {
+                        it.text == activity.getString(R.string.map_source_copernicus_s1)
+                    }.isChecked)
                     assertEquals("test-client", settings.copernicusClientId)
                     assertEquals("test-secret", credentials.getClientSecret())
                 } finally {
                     if (originalSecret == null) credentials.clearClientSecret()
                     else credentials.saveClientSecret(originalSecret)
+                }
+            }
+        }
+    }
+
+    @Test
+    fun radarSettingsOfferDateWithoutCloudLimitAndShareTheSelectedDateWithOptical() {
+        withDialog { activity, settings, _, _ ->
+            onMain {
+                settings.mapSource = MapSourceIds.COPERNICUS_S1
+                settings.copernicusMaxCloudCoveragePercent = 37
+                settings.copernicusTargetDate = "2026-11-26"
+                var imageDialog: AlertDialog? = null
+                val images = CopernicusImageSettingsDialog(activity, settings, {}) { next ->
+                    imageDialog?.dismiss()
+                    imageDialog = next
+                    next.show()
+                }
+                try {
+                    images.show()
+                    assertTrue(imageDialog!!.views<EditText>().none { it.visibility == View.VISIBLE })
+                    assertFalse(imageDialog!!.views<TextView>().any {
+                        it.text == activity.getString(R.string.copernicus_max_cloud_coverage) && it.visibility == View.VISIBLE
+                    })
+                    imageDialog!!.views<CheckBox>().single().performClick()
+                    assertTrue(settings.copernicusCustomDateEnabled)
+                    assertEquals(37, settings.copernicusMaxCloudCoveragePercent)
+                    settings.mapSource = MapSourceIds.COPERNICUS_S2
+                    images.show()
+                    assertEquals("37", imageDialog!!.views<EditText>().single { it.visibility == View.VISIBLE }.text.toString())
+                    assertTrue(imageDialog!!.views<CheckBox>().single().isChecked)
+                    assertTrue(imageDialog!!.views<TextView>().any { it.text == "26.11.2026" })
+                    assertEquals("2026-11-26", settings.copernicusTargetDate)
+                } finally {
+                    imageDialog?.dismiss()
                 }
             }
         }

@@ -7,7 +7,7 @@ KalaKartan keskeisiä periaatteita ovat:
 - **Yksityisyys:** Kaikki tiedot tallennetaan vain laitteeseesi eikä sovelluksessa ole käyttäjätilejä tai keskitettyä palvelinta. Pisteiden jakaminen on aina käyttäjän omassa kontrollissa.
 - **Suorituskyky:** Sovellus on optimoitu kestämään kymmeniä tuhansia pisteitä ja tuhansia tallennettuja kalastussessioita/reittejä takeltelematta. Tällainen määrä vastaa aktiivisen kalastajan kymmenien vuosien kaikkien kalareissujen tallentamista.
 - **Visualisointi:** Voit visualisoida ja tutkia saaliitasi kartalla monipuolisesti. Voit suodattaa pisteitä esimerkiksi vuodenaikojen, kellonajan tai sääolosuhteiden (kuten tuulen suunnan) mukaan. Näet myös, millä alueilla olet kalastanut eniten ja missä pyyntiponnistus on tuottanut tulosta.
-- **Monipuoliset kartat:** Voit käyttää OpenStreetMapin lisäksi Maanmittauslaitoksen (MML) tarkkoja maasto- ja ilmakuvia Suomesta, Traficomin merikartta-aineistoja, Norgeskartin maasto- ja rasterimerikarttoja Norjasta sekä Copernicus Sentinel-2 -satelliittikuvia. Karttapohjaa voi vaihtaa helposti.
+- **Monipuoliset kartat:** Voit käyttää OpenStreetMapin lisäksi Maanmittauslaitoksen (MML) tarkkoja maasto- ja ilmakuvia Suomesta, Traficomin merikartta-aineistoja, Norgeskartin maasto- ja rasterimerikarttoja Norjasta sekä Copernicus Sentinel-2 -ilmakuvia ja Sentinel-1-tutkakuvia. Karttapohjaa voi vaihtaa helposti.
 
 ## 1. Kartan käyttö
 
@@ -24,7 +24,8 @@ KalaKartassa on käytettävissä seuraavat karttapohjat:
 - **Traficom veneilykartta:** Traficomin virallinen veneilykartta-aineisto eräiltä järvialueilta, mm. Puula ja Inari. *Huom: Sisältää Liikenne- ja viestintävirasto Traficomin merikartta-aineistoa. Ei navigointikäyttöön.*
 - **Norgeskart.no maastokartta:** Kartverketin Norjan maastokartta (topo). Ei vaadi API-avainta tai käyttäjätunnuksia.
 - **Norgeskart.no merikartta (rasteri):** Kartverketin Norjan rasterimerikartta (Sjøkart / sjokartraster). Ei vaadi API-avainta tai käyttäjätunnuksia. Tämä on Norgeskartissa saatavilla oleva rasterikartta; erillinen **Nautisk bakgrunnskart** (nautical-background) ei ole mukana. *Ei navigointikäyttöön.* Rasterituotteiden jatkosaatavuus on epävarma.
-- **Copernicus Sentinel-2:** Copernicus-ohjelman satelliittikuvia. Kuvasta näytetään kartalla myös kuvauspäivä. Satelliittikuvat voivat auttaa esimerkiksi jäätilanteen tai merialueen veden värin seuraamisessa, mutta pilvisyys, aallokko ja kuvan ajankohta vaikuttavat tulkintaan.
+- **Sentinel-2 ilmakuva:** Copernicus-ohjelman satelliittikuvia. Kuvasta näytetään kartalla myös kuvauspäivä. Satelliittikuvat voivat auttaa esimerkiksi jäätilanteen tai merialueen veden värin seuraamisessa, mutta pilvisyys, aallokko ja kuvan ajankohta vaikuttavat tulkintaan.
+- **Sentinel-1 tutkakuva:** Copernicuksen satelliittitutkakuva, joka muodostuu myös pilvien läpi ja pimeällä. Käytössä on Copernicus Browserin Default-asetusten **RGB ratio** -väriesitys: Sentinel-1 GRD, IW-kuvaustila, 10 × 10 metrin pikselikoko, VV+VH-polarisaatio sekä nousevat että laskevat ratakulkusuunnat. Värit kuvaavat tutkan takaisinsirontaa eivätkä luonnollisia värejä. Kuva voi auttaa veden pinnan ja jäätilanteen tarkastelussa; aallokko ja pinnan ominaisuudet vaikuttavat tulkintaan. Kartalla näkyy myös kuvauspäivä.
 
 Norjan karttoja käyttäessäsi siirrä kartta haluamallesi alueelle Norjaan. Karttapohjan vaihtaminen säilyttää kartan sijainnin sekä omat pisteesi ja reittisi. Karttojen lataaminen vaatii verkkoyhteyden, ja kattavuus sekä tarkkuus vaihtelevat alueittain. Muualla maailmassa voit käyttää maailmanlaajuista OpenStreetMapia tai saatavilla olevia Copernicus-kuvia.
 
@@ -34,9 +35,13 @@ Norjan karttoja käyttäessäsi siirrä kartta haluamallesi alueelle Norjaan. Ka
 
 Tunnuksia vaativan karttapohjan rivillä näkyy aluksi avainkuvake. MML-kartan avainkuvakkeesta avautuu **Aseta MML API-avain** -ikkuna. Sama API-avain käy molempiin MML-karttoihin. Kun tunnukset on asetettu, avainkuvakkeen tilalle tulee pikavalintaruutu. Pikavalinnat ovat oletuksena pois päältä.
 
-Copernicus-karttapohja vaatii ilmaisen Copernicus Data Space Ecosystem -tilin sekä siellä luodun OAuth-asiakkaan. Luo tilin asetuksissa **Client Credentials** -tyyppinen asiakas ja talleta näytettävä **Client ID** ja **Client Secret**. Avaa sitten **Valikko -> Taustakartta** ja paina **Copernicus Sentinel-2** -rivin avainkuvaketta. Syötä tunnukset **Aseta Copernicus Client ID ja secret** -ikkunaan ja paina **Tallenna Copernicus-tunnukset**. Client Secret näytetään vain luomisen yhteydessä, joten tallenna se turvallisesti. Tunnukset säilytetään laitteessa.
+Molemmat Copernicus-karttapohjat vaativat ilmaisen Copernicus Data Space Ecosystem -tilin sekä siellä luodun OAuth-asiakkaan. Luo tilin asetuksissa **Client Credentials** -tyyppinen asiakas ja talleta näytettävä **Client ID** ja **Client Secret**. Avaa sitten **Valikko -> Taustakartta** ja paina **Sentinel-2 ilmakuva**- tai **Sentinel-1 tutkakuva** -rivin avainkuvaketta. Syötä tunnukset **Aseta Copernicus Client ID ja secret** -ikkunaan ja paina **Tallenna Copernicus-tunnukset**. Client Secret näytetään vain luomisen yhteydessä, joten tallenna se turvallisesti. Tunnukset säilytetään laitteessa. Riittää, että asetat tunnukset kumman tahansa Copernicus-kartan kautta: sama Client ID ja Client Secret avaa molemmat karttapohjat.
 
-Copernicus-kartan **Kuvauspäivä ja pilvisyys** -asetuksissa voit valita päivämäärän, jota vastaavaa tai sitä edeltävää sopivaa kuvaa etsitään, sekä suurimman hyväksyttävän pilvisyyden. Jos päivää ei valita, käytetään uusinta saatavilla olevaa kuvaa. Jos valitulle päivälle ei löydy pilvisyysrajan täyttävää kuvaa, sovellus voi käyttää aiempaa kuvaa. Kartalla näkyvä kuvauspäivä kertoo satelliittikuvan ajankohdan, ei kartan käyttöpäivää.
+**Sentinel-2 ilmakuva** -kartan **Kuvauspäivä ja pilvisyys** -asetuksissa voit valita päivämäärän sekä suurimman hyväksyttävän pilvisyyden. **Sentinel-1 tutkakuva** -kartan **Kuvauspäivä**-asetuksessa valitaan vain päivämäärä; pilvisyys ei rajoita tutkakuvien hakua. Päivämäärävalinta on yhteinen molemmille Copernicus-kartoille, ja pilvisyysraja koskee vain Sentinel-2-kuvia.
+
+Kummallekin kartalle etsitään kartan keskikohdan alueelta valitun päivän uusinta sopivaa kuvaa tai sitä edeltävää kuvaa. Jos päivää ei valita, käytetään uusinta saatavilla olevaa kuvaa. Kartalla näkyvä kuvauspäivä kertoo satelliittikuvan ajankohdan, ei kartan käyttöpäivää. Kuva-asetukset voi avata myös painamalla kartalla näkyvää kuvauspäivää.
+
+Satelliittikuvan haun ja latauksen aikana kuvauspäivän paikalla näkyy matala, liikkuva latauspalkki. Kuvauspäivä palaa näkyviin latauksen valmistuttua. Myös latauspalkkia painamalla voit avata kuva-asetukset.
 
 Voit vaihtaa karttapohjan lennossa suoraan karttanäkymästä, jos olet valinnut vähintään kaksi käytettävissä olevaa karttapohjaa **Pikavalinta**-sarakkeesta.
 
@@ -145,7 +150,7 @@ Pikavalinnan avulla voit vaihtaa karttapohjaa nopeasti suoraan karttanäkymäst�
 - Mene kohtaan **Valikko -> Taustakartta** ja valitse haluamasi karttapohjat **Pikavalinta**-sarakkeesta.
 - Norgeskartin maasto- ja rasterimerikartan voi valita pikavalintaan heti ilman tunnuksia, esimerkiksi Norjan kalareissua varten. Pikavalinnat ovat aluksi pois päältä. Vaihtaminen säilyttää kartan sijainnin.
 - Kun pikavalintaan on valittu vähintään kaksi käytettävissä olevaa karttapohjaa, kartan vasempaan yläreunaan ilmestyy karttavalinnan pikakuvake. Painiketta klikkaamalla karttapohja vaihtuu seuraavaan valittuun vaihtoehtoon.
-- Pikavalinta poistuu näkyvistä, jos käytettävissä olevia valittuja karttapohjia on vähemmän kuin kaksi. MML:n kartat ovat mukana vain, jos olet asettanut toimivan API-avaimen, ja Copernicus vain, jos tunnukset on asetettu.
+- Pikavalinta poistuu näkyvistä, jos käytettävissä olevia valittuja karttapohjia on vähemmän kuin kaksi. MML:n kartat ovat mukana vain, jos olet asettanut toimivan API-avaimen, ja molemmat Copernicus-kartat vain, jos yhteiset tunnukset on asetettu.
 
 ## 12. Mittaustyökalu
 

@@ -175,7 +175,11 @@
     <string name="map_source_quick_select">%1$s: pikavalinta</string>
     <string name="map_source_traficom">Traficom merikartta</string>
     <string name="map_source_traficom_boating">Traficom veneilykartta</string>
-    <string name="map_source_copernicus_s2">Copernicus Sentinel-2</string>
+    <string name="map_source_copernicus_s1">Sentinel-1 tutkakuva</string>
+    <string name="copernicus_radar_image_settings">Kuvauspäivä</string>
+    <string name="copernicus_radar_attribution">Kuva: Copernicus Sentinel-1, Euroopan unionin ohjelma.</string>
+    <string name="copernicus_radar_scene_not_found">Valitulle päivälle tai sitä ennen ei löytynyt tutkakuvaa tältä alueelta.</string>
+    <string name="map_source_copernicus_s2">Sentinel-2 ilmakuva</string>
     <string name="map_source_norgeskart_topo">Norgeskart.no maastokartta</string>
     <string name="map_source_norgeskart_sea_raster">Norgeskart.no merikartta (rasteri)</string>
     <string name="norgeskart_topo_attribution">© Kartverket. Norjan maastokartta, ei API-avainta. Avoimet aineistot: CC BY 4.0. Tarkimpien tasojen Geovekst-aineistoa saa näyttää palvelusta sellaisenaan; kopiointi ja muu käyttö vaativat erillisen luvan.</string>
@@ -197,6 +201,7 @@
     <string name="copernicus_settings_done">Valmis</string>
     <string name="copernicus_latest_image_note">Kun kuvauspäivää ei valita, käytetään uusinta saatavilla olevaa kuvaa.</string>
     <string name="copernicus_image_date">Kuvattu %1$s</string>
+    <string name="copernicus_image_loading">Satelliittikuvaa ladataan. Avaa kuva-asetukset.</string>
     <string name="copernicus_image_date_content_description">Kuvattu %1$s. Avaa kuva-asetukset.</string>
     <string name="copernicus_attribution">Kuva: Copernicus Sentinel-2, Euroopan unionin ohjelma.</string>
     <string name="copernicus_scene_not_found">Tälle päivälle ei löytynyt kuvaa, jonka pilvisyys olisi enintään %1$d %%.</string>

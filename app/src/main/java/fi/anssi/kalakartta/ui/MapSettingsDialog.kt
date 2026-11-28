@@ -42,7 +42,8 @@ class MapSettingsDialog(
             "TRAFICOM_BOATING" to activity.getString(R.string.map_source_traficom_boating),
             MapSourceIds.NORGESKART_TOPO to activity.getString(R.string.map_source_norgeskart_topo),
             MapSourceIds.NORGESKART_SEA_RASTER to activity.getString(R.string.map_source_norgeskart_sea_raster),
-            MapSourceIds.COPERNICUS_S2 to activity.getString(R.string.map_source_copernicus_s2)
+            MapSourceIds.COPERNICUS_S2 to activity.getString(R.string.map_source_copernicus_s2),
+            MapSourceIds.COPERNICUS_S1 to activity.getString(R.string.map_source_copernicus_s1)
         )
         fun isSourceAvailable(sourceId: String): Boolean = MapSourceQuickSelectPolicy.isAvailable(
             sourceId,
@@ -79,8 +80,9 @@ class MapSettingsDialog(
             alpha = 0.7f
         }
         val copernicusImageSettingsButton = Button(activity).apply {
-            text = activity.getString(R.string.copernicus_image_settings)
-            visibility = if (selectedSourceId == MapSourceIds.COPERNICUS_S2) View.VISIBLE else View.GONE
+            text = activity.getString(if (selectedSourceId == MapSourceIds.COPERNICUS_S1)
+                R.string.copernicus_radar_image_settings else R.string.copernicus_image_settings)
+            visibility = if (MapSourceIds.isCopernicus(selectedSourceId)) View.VISIBLE else View.GONE
             setOnClickListener { onOpenCopernicusImageSettings() }
         }
 
@@ -121,8 +123,10 @@ class MapSettingsDialog(
                     isChecked = true
                     selectedSourceId = id
                     attributionText.text = attribution(id)
+                    copernicusImageSettingsButton.setText(if (id == MapSourceIds.COPERNICUS_S1)
+                        R.string.copernicus_radar_image_settings else R.string.copernicus_image_settings)
                     copernicusImageSettingsButton.visibility =
-                        if (id == MapSourceIds.COPERNICUS_S2) View.VISIBLE else View.GONE
+                        if (MapSourceIds.isCopernicus(id)) View.VISIBLE else View.GONE
                     val sourceToDisplay = MapSourceQuickSelectPolicy.sourceToDisplayAfterSelection(
                         id, settingsStore.mapSource, ::isSourceAvailable
                     )
@@ -151,7 +155,7 @@ class MapSettingsDialog(
                 ImageButton(activity).apply {
                     setImageResource(R.drawable.ic_key)
                     contentDescription = activity.getString(
-                        if (id == MapSourceIds.COPERNICUS_S2) {
+                        if (MapSourceIds.isCopernicus(id)) {
                             R.string.set_copernicus_credentials
                         } else {
                             R.string.set_mml_api_key
@@ -165,7 +169,7 @@ class MapSettingsDialog(
                     setBackgroundResource(background.resourceId)
                     setOnClickListener {
                         val onReturn = { show(selectedSourceId) }
-                        if (id == MapSourceIds.COPERNICUS_S2) {
+                        if (MapSourceIds.isCopernicus(id)) {
                             showCopernicusCredentialsDialog(onReturn)
                         } else {
                             showMmlApiKeyDialog(id, onReturn)
@@ -325,6 +329,7 @@ class MapSettingsDialog(
     private fun attribution(source: String): String = when (source) {
         "TRAFICOM_SEA", "TRAFICOM_BOATING" -> activity.getString(R.string.traficom_attribution)
         MapSourceIds.COPERNICUS_S2 -> activity.getString(R.string.copernicus_attribution)
+        MapSourceIds.COPERNICUS_S1 -> activity.getString(R.string.copernicus_radar_attribution)
         MapSourceIds.NORGESKART_TOPO -> activity.getString(R.string.norgeskart_topo_attribution)
         MapSourceIds.NORGESKART_SEA_RASTER -> activity.getString(R.string.norgeskart_sea_attribution)
         "OSM" -> "Lähde: OpenStreetMap-yhteisö. Lisenssi: ODbL."

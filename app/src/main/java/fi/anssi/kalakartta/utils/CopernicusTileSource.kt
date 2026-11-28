@@ -6,15 +6,19 @@ class CopernicusTileSource(
     val imageDate: String = INITIAL_IMAGE_DATE,
     val sceneAvailable: Boolean = true,
     val maxCloudCoveragePercent: Int = CopernicusCloudCoverage.DEFAULT_PERCENT,
+    val dataset: CopernicusDataset = CopernicusDataset.SENTINEL_2,
+    onLoadingChanged: ((Boolean) -> Unit)? = null,
     val onBlackTile: ((String) -> Unit)? = null
 ) : XYTileSource(
-    "Copernicus Sentinel-2",
+    dataset.title,
     0,
     18,
     256,
     ".jpg",
     arrayOf(PROCESS_API_URL)
 ) {
+    internal val loadingState = CopernicusTileLoadingState { onLoadingChanged?.invoke(it) }
+
     init {
         CopernicusCloudCoverage.requireValid(maxCloudCoveragePercent)
     }

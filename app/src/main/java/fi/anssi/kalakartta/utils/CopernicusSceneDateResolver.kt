@@ -54,10 +54,12 @@ class CopernicusSceneDateResolver(
     fun resolveSceneDate(
         tileId: String,
         targetDate: String,
-        maxCloudCoveragePercent: Int = CopernicusCloudCoverage.DEFAULT_PERCENT
+        maxCloudCoveragePercent: Int = CopernicusCloudCoverage.DEFAULT_PERCENT,
+        dataset: CopernicusDataset = CopernicusDataset.SENTINEL_2
     ): String? {
         CopernicusCloudCoverage.requireValid(maxCloudCoveragePercent)
-        val key = "$tileId|$targetDate|$maxCloudCoveragePercent|${CopernicusCatalogClient.FILTER_VERSION}"
+        val cloudKey = if (dataset.supportsCloudCoverage) maxCloudCoveragePercent else 0
+        val key = "$dataset|$tileId|$targetDate|$cloudKey|${CopernicusCatalogClient.FILTER_VERSION}"
         readFreshEntry(key)?.let { return it.sceneDate }
 
         val newLookup = CompletableFuture<CopernicusSceneDateCacheEntry>()
@@ -70,7 +72,7 @@ class CopernicusSceneDateResolver(
                 return it.sceneDate
             }
             val entry = CopernicusSceneDateCacheEntry(
-                catalogClient.findLatestSceneDate(tileId, targetDate, maxCloudCoveragePercent),
+                catalogClient.findLatestSceneDate(tileId, targetDate, maxCloudCoveragePercent, dataset),
                 currentTimeMillis()
             )
             if (entry.sceneDate != null) cacheStore.put(key, entry)
@@ -87,10 +89,11 @@ class CopernicusSceneDateResolver(
     fun resolvePreviousSceneDate(
         tileId: String,
         currentSceneDate: String,
-        maxCloudCoveragePercent: Int = CopernicusCloudCoverage.DEFAULT_PERCENT
+        maxCloudCoveragePercent: Int = CopernicusCloudCoverage.DEFAULT_PERCENT,
+        dataset: CopernicusDataset = CopernicusDataset.SENTINEL_2
     ): String? {
         val previousDate = previousDate(currentSceneDate)
-        return resolveSceneDate(tileId, previousDate, maxCloudCoveragePercent)?.takeIf { it < currentSceneDate }
+        return resolveSceneDate(tileId, previousDate, maxCloudCoveragePercent, dataset)?.takeIf { it < currentSceneDate }
     }
 
     private fun readFreshEntry(key: String): CopernicusSceneDateCacheEntry? {

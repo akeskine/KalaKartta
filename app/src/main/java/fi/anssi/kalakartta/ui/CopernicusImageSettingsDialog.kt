@@ -21,6 +21,7 @@ class CopernicusImageSettingsDialog(
     private val onShowDialog: (AlertDialog) -> Unit
 ) {
     fun show(onReturnToMapSettings: (() -> Unit)? = null) {
+        val radar = settingsStore.mapSource == MapSourceIds.COPERNICUS_S1
         val density = activity.resources.displayMetrics.density
         val contentLayout = LinearLayout(activity).apply {
             orientation = LinearLayout.VERTICAL
@@ -70,6 +71,10 @@ class CopernicusImageSettingsDialog(
             })
         }
         contentLayout.addView(maxCloudCoverageInput)
+        if (radar) {
+            maxCloudCoverageLabel.visibility = android.view.View.GONE
+            maxCloudCoverageInput.visibility = android.view.View.GONE
+        }
 
         val dateButton = Button(activity).apply {
             text = CopernicusDateSettings.display(settingsStore.copernicusTargetDate)
@@ -109,7 +114,7 @@ class CopernicusImageSettingsDialog(
         })
 
         val dialog = AlertDialog.Builder(activity)
-            .setTitle(R.string.copernicus_image_settings_title)
+            .setTitle(if (radar) R.string.map_source_copernicus_s1 else R.string.map_source_copernicus_s2)
             .setView(contentLayout)
             .setPositiveButton(
                 if (onReturnToMapSettings != null) R.string.back else R.string.copernicus_settings_done

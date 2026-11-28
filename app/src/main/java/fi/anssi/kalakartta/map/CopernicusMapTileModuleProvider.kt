@@ -9,6 +9,7 @@ import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import fi.anssi.kalakartta.ui.CopernicusCredentialStore
 import fi.anssi.kalakartta.ui.SettingsStore
+import fi.anssi.kalakartta.utils.CopernicusDataset
 import fi.anssi.kalakartta.utils.CopernicusClientCredentials
 import fi.anssi.kalakartta.utils.CopernicusProcessClient
 import fi.anssi.kalakartta.utils.CopernicusTileCache
@@ -66,7 +67,8 @@ class CopernicusTilesOverlay private constructor(
     fun setCopernicusTileSource(tileSource: CopernicusTileSource) {
         val previousSource = copernicusTileProvider.tileSource as? CopernicusTileSource
         if (previousSource?.imageDate != tileSource.imageDate ||
-            previousSource.maxCloudCoveragePercent != tileSource.maxCloudCoveragePercent
+            previousSource.maxCloudCoveragePercent != tileSource.maxCloudCoveragePercent ||
+            previousSource.dataset != tileSource.dataset
         ) {
             copernicusTileProvider.tileCache.clear()
         }
@@ -121,13 +123,13 @@ private class CopernicusMapTileModuleProvider(
             val y = MapTileIndex.getY(pMapTileIndex)
             val maxCloudCoveragePercent = source.maxCloudCoveragePercent
             return try {
-                val jpeg = loadTileBytes(source.imageDate, zoom, x, y, maxCloudCoveragePercent) ?: return null
+                val jpeg = loadTileBytes(source, zoom, x, y) ?: return null
                 if (!isCurrentSource(sourceSnapshot)) return null
                 val bitmap = BitmapFactory.decodeByteArray(jpeg, 0, jpeg.size) ?: run {
-                    tileCache.remove(source.imageDate, zoom, x, y, maxCloudCoveragePercent)
+                    tileCache.remove(source.imageDate, zoom, x, y, maxCloudCoveragePercent, source.dataset)
                     return null
                 }
-                if (CopernicusTileFallback.isMostlyBlack(bitmap.pixels())) {
+                if (source.dataset.supportsCloudCoverage && CopernicusTileFallback.isMostlyBlack(bitmap.pixels())) {
                     bitmap.recycle()
                     if (!isCurrentSource(sourceSnapshot)) return null
                     source.onBlackTile?.invoke(source.imageDate)
@@ -151,15 +153,16 @@ private class CopernicusMapTileModuleProvider(
     }
 
     private fun loadTileBytes(
-        imageDate: String,
+        source: CopernicusTileSource,
         zoom: Int,
         x: Int,
-        y: Int,
-        maxCloudCoveragePercent: Int
+        y: Int
     ): ByteArray? {
-        tileCache.getCached(imageDate, zoom, x, y, maxCloudCoveragePercent)?.let { return it }
+        tileCache.getCached(source.imageDate, zoom, x, y, source.maxCloudCoveragePercent, source.dataset)?.let { return it }
         if (!hasInternetNetwork()) return null
-        return loadTileGroup(imageDate, zoom, x, y, maxCloudCoveragePercent)
+        return source.loadingState.track {
+            loadTileGroup(source.imageDate, zoom, x, y, source.maxCloudCoveragePercent, source.dataset)
+        }
     }
 
     private fun loadTileGroup(
@@ -167,7 +170,8 @@ private class CopernicusMapTileModuleProvider(
         zoom: Int,
         x: Int,
         y: Int,
-        maxCloudCoveragePercent: Int
+        maxCloudCoveragePercent: Int,
+        dataset: CopernicusDataset
     ): ByteArray =
         tileCache.getOrLoadGroup(
             imageDate,
@@ -176,6 +180,7 @@ private class CopernicusMapTileModuleProvider(
             y,
             imageSizePixels = settingsStore.copernicusTileImageSizePixels,
             maxCloudCoveragePercent = maxCloudCoveragePercent,
+            dataset = dataset,
             loader = { group ->
                 processClient.getTile(
                     group.zoom,
@@ -183,7 +188,8 @@ private class CopernicusMapTileModuleProvider(
                     group.firstY,
                     imageDate,
                     group.imageSizePixels,
-                    maxCloudCoveragePercent
+                    maxCloudCoveragePercent,
+                    dataset
                 )
             },
             splitter = CopernicusTileImageSplitter::split

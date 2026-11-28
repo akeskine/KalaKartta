@@ -24,6 +24,8 @@ import fi.anssi.kalakartta.R
 import fi.anssi.kalakartta.map.CopernicusTilesOverlay
 import fi.anssi.kalakartta.map.mapBaseTileSource
 import androidx.lifecycle.lifecycleScope
+import fi.anssi.kalakartta.utils.CopernicusDataset
+import fi.anssi.kalakartta.utils.CopernicusRadarLocation
 import fi.anssi.kalakartta.utils.CopernicusCatalogClient
 import fi.anssi.kalakartta.utils.CopernicusSceneDateResolver
 import fi.anssi.kalakartta.utils.MgrsTileIdResolver
@@ -67,14 +69,36 @@ class MapDisplayController(
     private var resolvedCopernicusSceneKey: String? = null
     private var copernicusSceneResolutionJob: Job? = null
     private var pendingCopernicusFallbackKey: String? = null
+    private var copernicusFallbackLoading = false
     private var attemptedCopernicusFallbackKey: String? = null
     private var copernicusFallbackJob: Job? = null
     private var lastCopernicusCatalogFailureKey: String? = null
     private var copernicusTilesOverlay: CopernicusTilesOverlay? = null
+    private var copernicusTilesLoading = false
+    private var copernicusLoadingGeneration = 0L
+    private val copernicusImageStatus by lazy {
+        CopernicusImageStatus(activity.findViewById(R.id.copernicusImageStatus)) {
+            onOpenCopernicusImageSettings()
+        }
+    }
     private val heatmapUpdateHandler = Handler(Looper.getMainLooper())
     private val heatmapUpdateRunnable = Runnable {
         heatmapOverlay?.refreshData(map.boundingBox)
     }
+
+    private val copernicusDataset: CopernicusDataset
+        get() = if (settingsStore.mapSource == MapSourceIds.COPERNICUS_S1)
+            CopernicusDataset.SENTINEL_1 else CopernicusDataset.SENTINEL_2
+
+    private val copernicusCloudLimit: Int
+        get() = if (copernicusDataset.supportsCloudCoverage) settingsStore.copernicusMaxCloudCoveragePercent else 0
+
+    private fun copernicusLocation(latitude: Double, longitude: Double): String =
+        if (copernicusDataset == CopernicusDataset.SENTINEL_1) CopernicusRadarLocation.key(latitude, longitude)
+        else mgrsTileIdResolver.resolve(latitude, longitude)
+
+    private fun sceneRequestKey(location: String, targetDate: String, cloudLimit: Int): String =
+        "$copernicusDataset|$location|$targetDate|$cloudLimit"
 
     fun updateMapTileSource() {
         when (settingsStore.mapSource) {
@@ -102,8 +126,9 @@ class MapDisplayController(
                 setMapTileSource(MMLTileSource("MML Ilmakuva", "ortokuva", settingsStore.mmlApiKey))
                 updateUIColors(useBlack = true)
             }
-            MapSourceIds.COPERNICUS_S2 -> {
-                setMapTileSource(createCopernicusTileSource(copernicusSceneDate, copernicusSceneAvailable))
+            MapSourceIds.COPERNICUS_S2, MapSourceIds.COPERNICUS_S1 -> {
+                setMapTileSource(createCopernicusTileSource(copernicusSceneDate,
+                    copernicusSceneAvailable && copernicusSceneKey?.startsWith("$copernicusDataset|") == true))
                 updateUIColors(useBlack = false)
             }
             else -> {
@@ -113,7 +138,7 @@ class MapDisplayController(
         }
         updateCopernicusDateOverlay()
         updateScaleBar()
-        if (settingsStore.mapSource == MapSourceIds.COPERNICUS_S2) {
+        if (MapSourceIds.isCopernicus(settingsStore.mapSource)) {
             updateCopernicusSceneDateForCenter()
         } else {
             copernicusSceneResolutionJob?.cancel()
@@ -152,6 +177,8 @@ class MapDisplayController(
     }
 
     private fun removeCopernicusTileOverlay() {
+        copernicusLoadingGeneration++
+        copernicusTilesLoading = false
         copernicusTilesOverlay?.let { overlay ->
             map.overlays.remove(overlay)
             overlay.onDetach(map)
@@ -160,15 +187,15 @@ class MapDisplayController(
     }
 
     private fun updateCopernicusSceneDateForCenter() {
-        if (settingsStore.mapSource != MapSourceIds.COPERNICUS_S2) return
-        val maxCloudCoveragePercent = settingsStore.copernicusMaxCloudCoveragePercent
+        if (!MapSourceIds.isCopernicus(settingsStore.mapSource)) return
+        val maxCloudCoveragePercent = copernicusCloudLimit
         val targetDate = if (settingsStore.copernicusCustomDateEnabled) {
             settingsStore.copernicusTargetDate
         } else {
             CopernicusDateSettings.today()
         }
         if (settingsStore.copernicusClientId.isBlank() || !CopernicusCredentialStore(activity).hasClientSecret()) {
-            val missingCredentialsKey = "credentials|$targetDate|$maxCloudCoveragePercent"
+            val missingCredentialsKey = sceneRequestKey("credentials", targetDate, maxCloudCoveragePercent)
             cancelCopernicusFallback()
             copernicusSceneResolutionJob?.cancel()
             copernicusSceneResolutionJob = null
@@ -181,9 +208,9 @@ class MapDisplayController(
         }
         val center = map.mapCenter
         val tileId = try {
-            mgrsTileIdResolver.resolve(center.latitude, center.longitude)
+            copernicusLocation(center.latitude, center.longitude)
         } catch (_: IllegalArgumentException) {
-            val unsupportedCenterKey = "unsupported|$targetDate|$maxCloudCoveragePercent"
+            val unsupportedCenterKey = sceneRequestKey("unsupported", targetDate, maxCloudCoveragePercent)
             cancelCopernicusFallback()
             copernicusSceneResolutionJob?.cancel()
             copernicusSceneResolutionJob = null
@@ -195,7 +222,8 @@ class MapDisplayController(
             }
             return
         }
-        val requestKey = "$tileId|$targetDate|$maxCloudCoveragePercent"
+        val dataset = copernicusDataset
+        val requestKey = sceneRequestKey(tileId, targetDate, maxCloudCoveragePercent)
         if (requestKey == pendingCopernicusSceneKey || requestKey == resolvedCopernicusSceneKey) return
 
         if (requestKey != copernicusSceneKey) cancelCopernicusFallback()
@@ -204,20 +232,21 @@ class MapDisplayController(
         if (copernicusSceneKey != requestKey || !copernicusSceneAvailable) {
             setCopernicusScene(targetDate, sceneAvailable = false, sceneKey = requestKey)
         }
+        updateCopernicusDateOverlay()
 
         copernicusSceneResolutionJob = activity.lifecycleScope.launch {
             delay(SCENE_DATE_LOOKUP_DEBOUNCE_MILLIS)
             try {
                 val sceneDate = withContext(Dispatchers.IO) {
-                    copernicusSceneDateResolver.resolveSceneDate(tileId, targetDate, maxCloudCoveragePercent)
+                    copernicusSceneDateResolver.resolveSceneDate(tileId, targetDate, maxCloudCoveragePercent, dataset)
                 }
-                if (settingsStore.mapSource != MapSourceIds.COPERNICUS_S2 || pendingCopernicusSceneKey != requestKey) {
+                if (!MapSourceIds.isCopernicus(settingsStore.mapSource) || pendingCopernicusSceneKey != requestKey) {
                     return@launch
                 }
 
                 val latestCenter = map.mapCenter
                 val latestTileId = try {
-                    mgrsTileIdResolver.resolve(latestCenter.latitude, latestCenter.longitude)
+                    copernicusLocation(latestCenter.latitude, latestCenter.longitude)
                 } catch (_: IllegalArgumentException) {
                     return@launch
                 }
@@ -226,7 +255,7 @@ class MapDisplayController(
                 } else {
                     CopernicusDateSettings.today()
                 }
-                val latestKey = "$latestTileId|$latestTargetDate|${settingsStore.copernicusMaxCloudCoveragePercent}"
+                val latestKey = sceneRequestKey(latestTileId, latestTargetDate, copernicusCloudLimit)
                 if (latestKey != requestKey) {
                     pendingCopernicusSceneKey = null
                     updateCopernicusSceneDateForCenter()
@@ -241,12 +270,13 @@ class MapDisplayController(
                         lastCopernicusCatalogFailureKey = requestKey
                         Toast.makeText(
                             activity,
-                            activity.getString(R.string.copernicus_scene_not_found, maxCloudCoveragePercent),
+                            if (dataset.supportsCloudCoverage) activity.getString(R.string.copernicus_scene_not_found, maxCloudCoveragePercent)
+                            else activity.getString(R.string.copernicus_radar_scene_not_found),
                             Toast.LENGTH_LONG
                         ).show()
                     }
                     delay(SCENE_DATE_NO_SCENE_RETRY_MILLIS)
-                    if (settingsStore.mapSource == MapSourceIds.COPERNICUS_S2 &&
+                    if (MapSourceIds.isCopernicus(settingsStore.mapSource) &&
                         pendingCopernicusSceneKey == null && resolvedCopernicusSceneKey == requestKey
                     ) {
                         resolvedCopernicusSceneKey = null
@@ -272,7 +302,7 @@ class MapDisplayController(
                         Toast.makeText(activity, R.string.copernicus_catalog_unavailable, Toast.LENGTH_LONG).show()
                     }
                     delay(SCENE_DATE_LOOKUP_RETRY_MILLIS)
-                    if (settingsStore.mapSource == MapSourceIds.COPERNICUS_S2 &&
+                    if (MapSourceIds.isCopernicus(settingsStore.mapSource) &&
                         pendingCopernicusSceneKey == null
                     ) {
                         updateCopernicusSceneDateForCenter()
@@ -284,36 +314,50 @@ class MapDisplayController(
 
     private fun setCopernicusScene(imageDate: String, sceneAvailable: Boolean, sceneKey: String) {
         if (copernicusSceneDate == imageDate && copernicusSceneAvailable == sceneAvailable && copernicusSceneKey == sceneKey) {
+            updateCopernicusDateOverlay()
             return
         }
         copernicusSceneDate = imageDate
         copernicusSceneAvailable = sceneAvailable
         copernicusSceneKey = sceneKey
-        if (settingsStore.mapSource == MapSourceIds.COPERNICUS_S2) {
+        if (MapSourceIds.isCopernicus(settingsStore.mapSource)) {
             setMapTileSource(createCopernicusTileSource(imageDate, sceneAvailable))
         }
         updateCopernicusDateOverlay()
     }
 
-    private fun createCopernicusTileSource(imageDate: String, sceneAvailable: Boolean) =
-        CopernicusTileSource(
+    private fun createCopernicusTileSource(imageDate: String, sceneAvailable: Boolean): CopernicusTileSource {
+        val generation = ++copernicusLoadingGeneration
+        copernicusTilesLoading = false
+        return CopernicusTileSource(
             imageDate = imageDate,
             sceneAvailable = sceneAvailable,
-            maxCloudCoveragePercent = settingsStore.copernicusMaxCloudCoveragePercent
+            dataset = copernicusDataset,
+            maxCloudCoveragePercent = copernicusCloudLimit,
+            onLoadingChanged = { loading ->
+                activity.runOnUiThread {
+                    if (generation == copernicusLoadingGeneration && !activity.isDestroyed) {
+                        copernicusTilesLoading = loading
+                        updateCopernicusDateOverlay()
+                    }
+                }
+            }
         ) { blackSceneDate ->
             activity.runOnUiThread { requestOlderSceneForBlackTile(blackSceneDate) }
         }
+    }
 
     private fun requestOlderSceneForBlackTile(blackSceneDate: String) {
-        if (settingsStore.mapSource != MapSourceIds.COPERNICUS_S2 ||
+        if (!copernicusDataset.supportsCloudCoverage) return
+        if (!MapSourceIds.isCopernicus(settingsStore.mapSource) ||
             !copernicusSceneAvailable || copernicusSceneDate != blackSceneDate
         ) return
 
         val sceneKey = copernicusSceneKey ?: return
-        val maxCloudCoveragePercent = settingsStore.copernicusMaxCloudCoveragePercent
+        val maxCloudCoveragePercent = copernicusCloudLimit
         val center = map.mapCenter
         val tileId = try {
-            mgrsTileIdResolver.resolve(center.latitude, center.longitude)
+            copernicusLocation(center.latitude, center.longitude)
         } catch (_: IllegalArgumentException) {
             return
         }
@@ -322,12 +366,14 @@ class MapDisplayController(
         } else {
             CopernicusDateSettings.today()
         }
-        if (sceneKey != "$tileId|$targetDate|$maxCloudCoveragePercent") return
+        if (sceneKey != sceneRequestKey(tileId, targetDate, maxCloudCoveragePercent)) return
 
         val fallbackKey = "$sceneKey|$blackSceneDate"
         if (pendingCopernicusFallbackKey == fallbackKey || attemptedCopernicusFallbackKey == fallbackKey) return
 
         pendingCopernicusFallbackKey = fallbackKey
+        copernicusFallbackLoading = true
+        updateCopernicusDateOverlay()
         copernicusFallbackJob?.cancel()
         copernicusFallbackJob = activity.lifecycleScope.launch {
             try {
@@ -341,18 +387,24 @@ class MapDisplayController(
                 if (pendingCopernicusFallbackKey != fallbackKey) return@launch
                 if (!isCurrentCopernicusFallback(tileId, sceneKey, blackSceneDate)) {
                     pendingCopernicusFallbackKey = null
+                    copernicusFallbackLoading = false
+                    updateCopernicusDateOverlay()
                     return@launch
                 }
 
                 pendingCopernicusFallbackKey = null
+                copernicusFallbackLoading = false
                 attemptedCopernicusFallbackKey = fallbackKey
                 if (previousSceneDate != null) {
                     setCopernicusScene(previousSceneDate, sceneAvailable = true, sceneKey = sceneKey)
                 }
+                updateCopernicusDateOverlay()
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (failure: Exception) {
                 if (pendingCopernicusFallbackKey == fallbackKey) {
+                    copernicusFallbackLoading = false
+                    updateCopernicusDateOverlay()
                     android.util.Log.w(
                         "CopernicusCatalog",
                         "Previous-scene lookup failed for $tileId before $blackSceneDate: " +
@@ -373,13 +425,13 @@ class MapDisplayController(
     }
 
     private fun isCurrentCopernicusFallback(tileId: String, sceneKey: String, imageDate: String): Boolean {
-        if (settingsStore.mapSource != MapSourceIds.COPERNICUS_S2 ||
+        if (!MapSourceIds.isCopernicus(settingsStore.mapSource) ||
             copernicusSceneKey != sceneKey || copernicusSceneDate != imageDate || !copernicusSceneAvailable
         ) return false
 
         val center = map.mapCenter
         val currentTileId = try {
-            mgrsTileIdResolver.resolve(center.latitude, center.longitude)
+            copernicusLocation(center.latitude, center.longitude)
         } catch (_: IllegalArgumentException) {
             return false
         }
@@ -388,34 +440,30 @@ class MapDisplayController(
         } else {
             CopernicusDateSettings.today()
         }
-        val maxCloudCoveragePercent = settingsStore.copernicusMaxCloudCoveragePercent
-        return currentTileId == tileId && sceneKey == "$tileId|$targetDate|$maxCloudCoveragePercent"
+        val maxCloudCoveragePercent = copernicusCloudLimit
+        return currentTileId == tileId && sceneKey == sceneRequestKey(tileId, targetDate, maxCloudCoveragePercent)
     }
 
     private fun cancelCopernicusFallback() {
         copernicusFallbackJob?.cancel()
         copernicusFallbackJob = null
         pendingCopernicusFallbackKey = null
+        copernicusFallbackLoading = false
         attemptedCopernicusFallbackKey = null
     }
 
     private fun updateCopernicusDateOverlay() {
-        val dateText = activity.findViewById<TextView>(R.id.copernicusDateText) ?: return
-        dateText.setOnClickListener { onOpenCopernicusImageSettings() }
-        if (settingsStore.mapSource != MapSourceIds.COPERNICUS_S2 || !copernicusSceneAvailable || copernicusSceneKey == null) {
-            dateText.visibility = View.GONE
+        if (!MapSourceIds.isCopernicus(settingsStore.mapSource)) {
+            copernicusImageStatus.hide()
             return
         }
-
-        dateText.text = activity.getString(
-            R.string.copernicus_image_date,
-            CopernicusDateSettings.display(copernicusSceneDate)
-        )
-        dateText.contentDescription = activity.getString(
-            R.string.copernicus_image_date_content_description,
-            CopernicusDateSettings.display(copernicusSceneDate)
-        )
-        dateText.visibility = View.VISIBLE
+        val sceneIsCurrent = copernicusSceneKey?.startsWith("$copernicusDataset|") == true
+        val loading = pendingCopernicusSceneKey != null || copernicusFallbackLoading || copernicusTilesLoading
+        if (loading || (sceneIsCurrent && copernicusSceneAvailable)) {
+            copernicusImageStatus.show(copernicusSceneDate, loading)
+        } else {
+            copernicusImageStatus.hide()
+        }
     }
 
     fun updateScaleBar() {
@@ -598,6 +646,10 @@ class MapDisplayController(
         copernicusSceneResolutionJob?.cancel()
         copernicusSceneResolutionJob = null
         pendingCopernicusSceneKey = null
+        cancelCopernicusFallback()
+        copernicusLoadingGeneration++
+        copernicusTilesLoading = false
+        copernicusImageStatus.hide()
     }
 
     private fun usesBlackMapControls(mapSource: String): Boolean =
