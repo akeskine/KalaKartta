@@ -19,7 +19,7 @@ Kartan taustakartan voit vaihtaa valikosta (**Valikko -> Taustakartta**).<br><br
 
 KalaKartassa on käytettävissä seuraavat karttapohjat:
 - **OpenStreetMap:** Maailmanlaajuinen avoin kartta-aineisto.
-- **MML Maastokartta ja Ilmakuva:** Maanmittauslaitoksen tarkat aineistot Suomesta. Käyttö vaatii ilmaisen API-avaimen, jonka voit hankkia Maanmittauslaitoksen asiointipalvelusta.
+- **MML Maastokartta ja Ilmakuva:** Maanmittauslaitoksen tarkat aineistot Suomesta. Käyttö vaatii ilmaisen API-avaimen, jonka voit hankkia Maanmittauslaitoksen OmaTili-palvelusta alla olevan ohjeen mukaan.
 - **Traficom merikartta:** Traficomin virallinen merikartta-aineisto (Merikarttasarjat). *Huom: Sisältää Liikenne- ja viestintävirasto Traficomin merikartta-aineistoa. Ei navigointikäyttöön.*
 - **Traficom veneilykartta:** Traficomin virallinen veneilykartta-aineisto eräiltä järvialueilta, mm. Puula ja Inari. *Huom: Sisältää Liikenne- ja viestintävirasto Traficomin merikartta-aineistoa. Ei navigointikäyttöön.*
 - **Norgeskart.no maastokartta:** Kartverketin Norjan maastokartta (topo). Ei vaadi API-avainta tai käyttäjätunnuksia.
@@ -35,7 +35,33 @@ Norjan karttoja käyttäessäsi siirrä kartta haluamallesi alueelle Norjaan. Ka
 
 Tunnuksia vaativan karttapohjan rivillä näkyy aluksi avainkuvake. MML-kartan avainkuvakkeesta avautuu **Aseta MML API-avain** -ikkuna. Sama API-avain käy molempiin MML-karttoihin. Kun tunnukset on asetettu, avainkuvakkeen tilalle tulee pikavalintaruutu. Pikavalinnat ovat oletuksena pois päältä.
 
-Molemmat Copernicus-karttapohjat vaativat ilmaisen Copernicus Data Space Ecosystem -tilin sekä siellä luodun OAuth-asiakkaan. Luo tilin asetuksissa **Client Credentials** -tyyppinen asiakas ja talleta näytettävä **Client ID** ja **Client Secret**. Avaa sitten **Valikko -> Taustakartta** ja paina **Sentinel-2 ilmakuva**- tai **Sentinel-1 tutkakuva** -rivin avainkuvaketta. Syötä tunnukset **Aseta Copernicus Client ID ja secret** -ikkunaan ja paina **Tallenna Copernicus-tunnukset**. Client Secret näytetään vain luomisen yhteydessä, joten tallenna se turvallisesti. Tunnukset säilytetään laitteessa. Riittää, että asetat tunnukset kumman tahansa Copernicus-kartan kautta: sama Client ID ja Client Secret avaa molemmat karttapohjat.
+### MML:n API-avaimen hankkiminen
+
+MML:n maastokartta ja ilmakuva käyttävät maksutonta **Karttakuvapalvelun (WMTS) avointa rajapintaa**. Avaimen saat Maanmittauslaitoksen **OmaTili**-palvelusta:
+
+1. **Avaa oikea palvelu:** Siirry selaimessa Maanmittauslaitoksen <a href="https://www.maanmittauslaitos.fi/rajapinnat/api-avaimen-ohje">API-avaimen käyttöohjeeseen</a>. Kohdassa **API-avaimien luominen ja hallinta** on linkit rekisteröitymiseen ja kirjautumiseen.<br><br>
+2. **Rekisteröidy OmaTiliin:** Valitse **Rekisteröidy OmaTili-palveluun**. Voit avata myös suoraan <a href="https://omatili.maanmittauslaitos.fi/user/new/avoimet-rajapintapalvelut">avoimien rajapintapalveluiden rekisteröintilomakkeen</a>. Täytä pyydetyt tiedot, määritä salasana ja seuraa palvelun rekisteröintiohjeita. Hyväksy avoimen rajapintapalvelun käyttöehdot käyttöönoton yhteydessä. Jos sinulla on jo OmaTili-tunnus, siirry kirjautumiseen.<br><br>
+3. **Luo API-avain:** Avaa <a href="https://omatili.maanmittauslaitos.fi/user/profile">OmaTili-palvelun kirjautumissivu</a> ja kirjaudu rekisteröinnissä käyttämälläsi **sähköpostiosoitteella ja salasanalla**. Luo kirjautumisen jälkeen uusi API-avain ja kopioi sen koko merkkijono talteen.<br><br>
+4. **Syötä avain KalaKarttaan:** Avaa **Valikko -> Taustakartta** ja paina **MML Maastokartta**- tai **MML Ilmakuva** -rivin avainkuvaketta. Liitä kopioitu avain **Aseta MML API-avain** -ikkunaan ja paina **Aseta API-avain**. Sovellus tarkistaa avaimen verkkoyhteyden avulla; onnistumisesta näkyy ilmoitus **API-avain OK**.
+
+Sama avain avaa molemmat MML-karttapohjat, ja se tallennetaan laitteeseen. Syötä KalaKarttaan pelkkä API-avaimen merkkijono. Jos poistat avaimen OmaTilistä, luo uusi ja vaihda se myös KalaKarttaan. Maanmittauslaitoksen <a href="https://www.maanmittauslaitos.fi/rajapinnat/api-avaimen-ohje">API-avainohjeesta</a> löydät myös ohjevideon ja linkin unohtuneen salasanan uusimiseen.
+
+### Copernicus-tilin ja karttatunnusten luominen
+
+Molemmat Copernicus-karttapohjat tarvitsevat ilmaisen **Copernicus Data Space Ecosystem (CDSE)** -tilin ja sille luodut **Client ID**- ja **Client Secret** -tunnukset. <a href="https://browser.dataspace.copernicus.eu/">browser.dataspace.copernicus.eu</a> on oikea palvelu: jos kirjaudut sinne jo, käytä samaa tiliä. Copernicuksella on muitakin sivustoja, joten seuraa alla olevia Data Space -osoitteita.
+
+1. **Luo käyttäjätili:** Avaa selaimessa <a href="https://dataspace.copernicus.eu/">dataspace.copernicus.eu</a>. Avaa oikean yläkulman **Login**- tai käyttäjäkuvake ja tarvittaessa **Your profile**. Valitse kirjautumissivulta **Register**. Täytä pakolliset tiedot, luo salasana, hyväksy käyttöehdot ja tietosuojakäytäntö ja paina **Register**.<br><br>
+2. **Vahvista sähköposti:** Avaa palvelun lähettämä sähköposti ja paina **Verify email address** -linkkiä. Tarkista tarvittaessa roskaposti. Kirjaudu sitten luomallasi sähköpostiosoitteella ja salasanalla.<br><br>
+3. **Avaa tunnusten hallinta:** Siirry <a href="https://shapps.dataspace.copernicus.eu/dashboard/">shapps.dataspace.copernicus.eu/dashboard/</a>-osoitteeseen ja kirjaudu samalla CDSE-tilillä. Tämä on Data Spacen **Sentinel Hub** -hallintapaneeli; sinne pääsee myös Data Spacen **Login -> Sentinel Hub** -valinnasta.<br><br>
+4. **Luo sovellustunnukset:** Valitse **User Settings -> OAuth clients -> Create** (joissakin näkymissä **Create new**). Anna nimeksi esimerkiksi **KalaKartta**. Jos lomakkeessa on **Client grant type**, valitse **Client Credentials**. Jätä **Single-page application (SPA)** -valinta pois päältä. Valitse voimassaoloaika (**Expiry date**) tai halutessasi **Never expire** ja vahvista tällöin lomakkeen edellyttämä hyväksyntä. Paina **Create** / **Create client**.<br><br>
+5. **Kopioi molemmat arvot:** Tallenna **Client ID** ja **Client Secret** turvallisesti ennen ikkunan sulkemista. Secret näytetään vain luotaessa. Jos se katoaa, luo uusi OAuth-asiakas ja kopioi sen molemmat arvot.<br><br>
+6. **Syötä arvot KalaKarttaan:** Avaa **Valikko -> Taustakartta** ja paina **Sentinel-2 ilmakuva**- tai **Sentinel-1 tutkakuva** -rivin avainkuvaketta. Liitä arvot **Aseta Copernicus Client ID ja secret** -ikkunan vastaaviin kenttiin ja paina **Tallenna Copernicus-tunnukset**.
+
+KalaKarttaan syötetään luodut Client ID ja Client Secret, ei tilin sähköpostia ja salasanaa. Tunnukset säilytetään laitteessa, ja yksi tunnuspari avaa molemmat Copernicus-karttapohjat. Jos valitsit määräajan, uusi tunnukset sen umpeuduttua.
+
+Kuvalliset palveluntarjoajan ohjeet: <a href="https://documentation.dataspace.copernicus.eu/Registration.html">tilin rekisteröinti</a> ja <a href="https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Overview/Authentication.html#registering-oauth-client">Client ID:n ja Client Secretin luominen</a>.
+
+### Copernicus-kuvien ajankohdan valinta
 
 **Sentinel-2 ilmakuva** -kartan **Kuvauspäivä ja pilvisyys** -asetuksissa voit valita päivämäärän sekä suurimman hyväksyttävän pilvisyyden. **Sentinel-1 tutkakuva** -kartan **Kuvauspäivä**-asetuksessa valitaan vain päivämäärä; pilvisyys ei rajoita tutkakuvien hakua. Päivämäärävalinta on yhteinen molemmille Copernicus-kartoille, ja pilvisyysraja koskee vain Sentinel-2-kuvia.
 
@@ -46,6 +72,25 @@ Kummallekin kartalle etsitään kartan keskikohdan alueelta valitun päivän uus
 Satelliittikuvan haun ja latauksen aikana kuvauspäivän paikalla näkyy matala, liikkuva latauspalkki. Kuvauspäivä palaa näkyviin latauksen valmistuttua. Myös latauspalkkia painamalla voit avata kuva-asetukset.
 
 Voit vaihtaa karttapohjan lennossa suoraan karttanäkymästä, jos olet valinnut vähintään kaksi käytettävissä olevaa karttapohjaa **Pikavalinta**-sarakkeesta.
+
+### Tutkakuvan hyödyntäminen vesistöillä
+
+Sentinel-1-tutkakuva täydentää Sentinel-2-ilmakuvaa etenkin pilvisellä säällä ja pimeään vuodenaikaan. Vertaa saman alueen eri päivien kuvia ja etsi muutoksia:
+
+- **Jäätilanne ja talven kulkuolosuhteet:** Voit seurata jäätymisen ja jäiden lähdön etenemistä sekä etsiä sulapaikkoja, jäärajoja ja suuria railoja tai röykkyisiä alueita. Tasaisen ja rikkonaisen jään tutkavaste voi erota, mutta jään pinnan sileyttä voi arvioida vain suuntaa antavasti: myös jään alapinta, rakenne ja märkä lumi vaikuttavat kuvaan.
+- **Tuulen vaikutus vedenpintaan:** Tyyni, sileä vesi palauttaa yleensä vähän tutkasignaalia, tuulen karhentama pinta enemmän. Erot voivat auttaa hahmottamaan kuvaushetken tuulensuojaisia ja aallokkoisia alueita. Kuvasta ei saa suoraan tuulen nopeutta tai nykyistä tuulitilannetta.
+- **Tulvat ja vesialueen laajuus:** Eri päivien kuvista voi havaita rannoille levinnyttä tulvavettä ja rantaviivan muutoksia. Kasvillisuus ja aallokko vaikeuttavat tulkintaa.
+- **Alukset ja pintakalvot:** Suuret alukset voivat erottua voimakkaina heijastuksina. Öljy tai luonnolliset pintakalvot voivat vaimentaa vedenpinnan pieniä aaltoja ja erottua ympäristöään heikommin heijastavina alueina. Pelkkä kuva ei varmista öljypäästöä. Katso <a href="https://www.esa.int/ESA_Multimedia/Images/2002/10/Corsica_ASAR_MERIS_-_26_June_2002">ESA:n esimerkki pintakalvoista</a>.
+
+KalaKartan **RGB ratio** -väriesityksessä ei ole yksiselitteistä väriä vedelle, sileälle jäälle tai röykkyjäälle. Tutkavasteen erot näkyvät väri- ja kirkkauseroina; eri kuvaussuunnatkin voivat muuttaa niitä. Käyttökohteista lisää: <a href="https://www.esa.int/ESA_Multimedia/Videos/2014/03/Safer_seas_with_Sentinel-1">ESA: meri, tuuli ja jää</a>, <a href="https://mwbs2018.esa.int/agenda/">ESA: vesialueiden ja tulvien tutkakartoitus</a> ja <a href="https://tc.copernicus.org/articles/18/869/2024/">tutkimus järvijään tutkavasteesta</a>.
+
+**Näin vertaat jääolosuhteita kahdesta kuvasta:**
+
+1. Valitse **Sentinel-2 ilmakuva** ja etsi mahdollisimman tuore, pilvetön kuva. Tarkastele lumen ja jääpeitteen rajoja, avovettä ja näkyviä railoja. Lumeton jääkin voi näyttää tummalta.<br><br>
+2. Vaihda samasta kohdasta **Sentinel-1 tutkakuvaan** ja valitse mahdollisimman lähellä samaa ajankohtaa otettu kuva. Vertaa samoja rajoja ja poikkeavia alueita. Tarkista kummankin kartan näyttämä todellinen kuvauspäivä: yhteinen päivämäärävalinta voi tuottaa eri päivien kuvat.<br><br>
+3. Vertaa myös aiempiin kuviin ja kuvauspäivien säähän. Esimerkiksi ilmakuvassa erottuva jääraja ja samassa kohdassa muuttuva tutkavaste tukevat tulkintaa jääpeitteen muutoksesta. Tumma tai heikosti heijastava alue voi kuitenkin olla tyyntä vettä, sileää uutta jäätä tai sulavaa pintaa.
+
+**Kuvat eivät kerro jään kantavuutta tai luotettavasti sen paksuutta, lumen määrää tai kulkukelpoisuutta.** Pienet railot ja heikot kohdat voivat jäädä näkymättä. Käytä kuvia retken ennakkosuunnitteluun ja varmista jääolosuhteet paikallisista havainnoista ja paikan päällä. Taustatietoa kuvien yhteiskäytöstä: <a href="https://land.copernicus.eu/en/products/water-bodies/water-and-ice-cover-raster-20-m-60-m-europe-daily">Copernicuksen Sentinel-1- ja Sentinel-2-havaintoihin perustuva jääpeitteen seuranta</a>.
 
 ## 2. Kalapisteen lisääminen
 
