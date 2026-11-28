@@ -128,8 +128,56 @@ def check_recent():
     print(json.dumps({'recent_stations': len(latest), 'requests': requests, 'matches_full_historical_audit': True}))
 
 
+def check_flow():
+    now = datetime.now(timezone.utc)
+    try:
+        cutoff = now.replace(year=now.year - 2)
+    except ValueError:
+        cutoff = now.replace(year=now.year - 2, day=28)
+    stations = []
+    while True:
+        rows = fetch('Paikka', filter='Suure_Id eq 2', orderby='Paikka_Id', skip=len(stations), top=500)['value']
+        stations.extend(rows)
+        if len(rows) < 500:
+            break
+    latest = {}
+    requests = 0
+
+    def batch(ids=None):
+        nonlocal requests
+        condition = '' if ids is None else ' and (' + ' or '.join(f'Paikka_Id eq {sid}' for sid in ids) + ')'
+        dates = f"Aika gt datetime'{cutoff.strftime('%Y-%m-%dT%H:%M:%S')}' and Aika le datetime'{now.strftime('%Y-%m-%dT%H:%M:%S')}' and Arvo ne null"
+        rows = fetch('Virtaama', filter=dates + condition, select='Paikka_Id,Aika', orderby='Aika desc', top=500)['value']
+        requests += 1
+        for row in rows:
+            sid = row['Paikka_Id']
+            latest[sid] = max(latest.get(sid, ''), row['Aika'])
+        return len(rows)
+    if batch() == 500:
+        remaining = [row['Paikka_Id'] for row in stations if row['Paikka_Id'] not in latest]
+        for offset in range(0, len(remaining), 10):
+            pending = remaining[offset:offset + 10]
+            while pending:
+                if batch(pending) < 500:
+                    break
+                next_ids = [sid for sid in pending if sid not in latest]
+                assert len(next_ids) < len(pending)
+                pending = next_ids
+    sid = next(iter(latest))
+    first = fetch('Virtaama', filter=f'Paikka_Id eq {sid}', orderby='Aika desc', top=11)['value']
+    before = first[9]['Aika']
+    older = fetch('Virtaama', filter=f"Paikka_Id eq {sid} and Aika lt datetime'{before}'", orderby='Aika desc', top=91)['value']
+    assert all(row['Aika'] < before for row in older)
+    assert all(float(row['Arvo']) == float(row['Arvo']) for row in first if row['Arvo'] is not None)
+    print(json.dumps({'registered_flow_stations': len(stations), 'recent_flow_stations': len(latest),
+                      'recency_requests': requests, 'sample_station': sid, 'sample_latest': first[0],
+                      'older_page_rows': len(older)}, ensure_ascii=True))
+
+
 if __name__ == '__main__':
-    if '--check-recent' in sys.argv:
+    if '--check-flow' in sys.argv:
+        check_flow()
+    elif '--check-recent' in sys.argv:
         check_recent()
     else:
         main()

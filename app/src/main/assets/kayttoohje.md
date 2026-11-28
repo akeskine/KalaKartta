@@ -151,6 +151,14 @@ Sovellus hakee oletuksena säätiedot automaattisesti lähimmiltä sääasemilta
 - **Puuttuvien tietojen automaattinen päivitys:** Kun otat **Päivitä puuttuvat säätiedot automaattisesti** -asetuksen käyttöön, sovellus tarkistaa sovellukseen palattaessa, onko pisteillä puuttuvia säätietoja. Tarkistus tehdään asetetun päivitysvälin mukaan (oletus 6 tuntia). Se hakee sääarvojen lisäksi puuttuvat paine- ja meriveden korkeustiedot sekä niiden historiatiedot. Yhdellä automaattikerralla käsitellään enintään 500 pistettä.
 - **Puuttuvien tietojen haku:** Voit käynnistää saman päivityksen takautuvasti **Päivitä puuttuvat säätiedot** -toiminnolla. Päivitys hakee myös puuttuvat meriveden korkeustiedot. Automaattisen päivitysvälin voi muuttaa **Kehittäjäasetukset**-valikossa.
 
+### Jokivesien virtaamat
+
+Avaa **Valikko -> Yleiset -> Virtaamat**. Näkymä valitsee kartan kohdistinta lähimmän sopivan havaintoaseman ja keskittää kartan asemalle. Otsikon alla näkyvät aseman nimi sekä viimeisin havainto kuutiometreinä sekunnissa (m³/s).
+
+Kuvaaja näyttää kahden kuukauden aikaikkunan. Vedä kuvaajaa oikealle nähdäksesi vanhempia havaintoja ja vasemmalle palataksesi uudempiin. Vanhempaa aineistoa ladataan tarvittaessa lisää. Harmaa katkoviiva tarkoittaa lyhyen havaintokatkon yli interpoloitua osuutta; pitkien katkojen yli käyrää ei yhdistetä.
+
+**Muut havaintopaikat** -listassa näkyvät muut asemat 300 kilometrin säteellä avoimesta asemasta. Valinta vaihtaa kuvaajan ja keskittää kartan uudelle asemalle. Oletuksena mukana ovat asemat, joilla on alle kaksi vuotta vanhoja havaintoja. **Myös vanhat** tuo mukaan vanhemmat havaintosarjat. Valinta muistetaan erikseen virtaamille ja jäähavainnoille.
+
 ## 7. Kalalajien hallinta
 
 Voit muokata kalalajeja kohdasta **Valikko -> Kalalajit**.

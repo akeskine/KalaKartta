@@ -34,6 +34,7 @@ object SettingsKeys {
     const val OTHER_ICON_SCALE = "other_icon_scale"
     const val WEATHER_ENABLED = "weather_enabled"
     const val ICE_INCLUDE_OLD_STATIONS = "ice_include_old_stations"
+    const val RIVER_FLOW_INCLUDE_OLD_STATIONS = "river_flow_include_old_stations"
     const val TALKING_CLOCK_ENABLED = "talking_clock_enabled"
     const val TALKING_CLOCK_ONLY_FISHING = "talking_clock_only_fishing"
     const val TALKING_CLOCK_INTERVAL = "talking_clock_interval"

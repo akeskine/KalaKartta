@@ -147,6 +147,10 @@ class SettingsStore(private val preferences: SharedPreferences) {
         get() = preferences.getBoolean(SettingsKeys.ICE_INCLUDE_OLD_STATIONS, false)
         set(value) { preferences.edit().putBoolean(SettingsKeys.ICE_INCLUDE_OLD_STATIONS, value).apply() }
 
+    var riverFlowIncludeOldStations: Boolean
+        get() = preferences.getBoolean(SettingsKeys.RIVER_FLOW_INCLUDE_OLD_STATIONS, false)
+        set(value) { preferences.edit().putBoolean(SettingsKeys.RIVER_FLOW_INCLUDE_OLD_STATIONS, value).apply() }
+
     var automaticMissingWeatherUpdate: Boolean
         get() = preferences.getBoolean(
             SettingsKeys.AUTOMATIC_MISSING_WEATHER_UPDATE,
