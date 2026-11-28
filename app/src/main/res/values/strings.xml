@@ -201,6 +201,7 @@
     <string name="copernicus_settings_done">Valmis</string>
     <string name="copernicus_latest_image_note">Kun kuvauspäivää ei valita, käytetään uusinta saatavilla olevaa kuvaa.</string>
     <string name="copernicus_image_date">Kuvattu %1$s</string>
+    <string name="copernicus_image_status_description">%1$s. %2$s</string>
     <string name="copernicus_image_loading">Satelliittikuvaa ladataan. Avaa kuva-asetukset.</string>
     <string name="copernicus_image_date_content_description">Kuvattu %1$s. Avaa kuva-asetukset.</string>
     <string name="copernicus_attribution">Kuva: Copernicus Sentinel-2, Euroopan unionin ohjelma.</string>

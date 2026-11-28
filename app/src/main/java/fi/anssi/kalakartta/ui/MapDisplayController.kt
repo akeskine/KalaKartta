@@ -460,7 +460,7 @@ class MapDisplayController(
         val sceneIsCurrent = copernicusSceneKey?.startsWith("$copernicusDataset|") == true
         val loading = pendingCopernicusSceneKey != null || copernicusFallbackLoading || copernicusTilesLoading
         if (loading || (sceneIsCurrent && copernicusSceneAvailable)) {
-            copernicusImageStatus.show(copernicusSceneDate, loading)
+            copernicusImageStatus.show(copernicusSceneDate, loading, copernicusDataset)
         } else {
             copernicusImageStatus.hide()
         }

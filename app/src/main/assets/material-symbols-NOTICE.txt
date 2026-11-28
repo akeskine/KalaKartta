@@ -1,0 +1,5 @@
+Material Symbols: Satellite Alt and Radar
+Source: Google Material Design Icons, https://github.com/google/material-design-icons
+License: Apache License 2.0 (material-symbols-LICENSE.txt).
+
+The original SVG icons were converted to Android vector drawables with a translated viewport.
