@@ -40,6 +40,8 @@ class MapSettingsDialog(
             "MML_ILMA" to "MML Ilmakuva",
             "TRAFICOM_SEA" to activity.getString(R.string.map_source_traficom),
             "TRAFICOM_BOATING" to activity.getString(R.string.map_source_traficom_boating),
+            MapSourceIds.NORGESKART_TOPO to activity.getString(R.string.map_source_norgeskart_topo),
+            MapSourceIds.NORGESKART_SEA_RASTER to activity.getString(R.string.map_source_norgeskart_sea_raster),
             MapSourceIds.COPERNICUS_S2 to activity.getString(R.string.map_source_copernicus_s2)
         )
         fun isSourceAvailable(sourceId: String): Boolean = MapSourceQuickSelectPolicy.isAvailable(
@@ -323,6 +325,8 @@ class MapSettingsDialog(
     private fun attribution(source: String): String = when (source) {
         "TRAFICOM_SEA", "TRAFICOM_BOATING" -> activity.getString(R.string.traficom_attribution)
         MapSourceIds.COPERNICUS_S2 -> activity.getString(R.string.copernicus_attribution)
+        MapSourceIds.NORGESKART_TOPO -> activity.getString(R.string.norgeskart_topo_attribution)
+        MapSourceIds.NORGESKART_SEA_RASTER -> activity.getString(R.string.norgeskart_sea_attribution)
         "OSM" -> "Lähde: OpenStreetMap-yhteisö. Lisenssi: ODbL."
         else -> "Lähde: Maanmittauslaitos / avoin aineisto. Lisenssi: CC BY 4.0."
     }

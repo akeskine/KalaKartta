@@ -168,6 +168,13 @@ object SettingsDefaults {
 
 object MapSourceIds {
     const val COPERNICUS_S2 = "COPERNICUS_S2"
+    const val NORGESKART_TOPO = "NORGESKART_TOPO"
+    const val NORGESKART_SEA_RASTER = "NORGESKART_SEA_RASTER"
+
+    val ordered = listOf(
+        "OSM", "MML_MAASTO", "MML_ILMA", "TRAFICOM_SEA", "TRAFICOM_BOATING",
+        NORGESKART_TOPO, NORGESKART_SEA_RASTER, COPERNICUS_S2
+    )
 }
 
 object MapSourceQuickSelectPolicy {

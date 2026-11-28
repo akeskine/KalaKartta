@@ -22,13 +22,44 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class MapSettingsDialogTest {
     @Test
+    fun norwayMapsAreSelectableWithoutKeysAndKeepTheirQuickSelections() {
+        withDialog { activity, settings, show, current ->
+            onMain {
+                show()
+                val norwayMaps = listOf(
+                    Triple(MapSourceIds.NORGESKART_TOPO, R.string.map_source_norgeskart_topo, R.string.norgeskart_topo_attribution),
+                    Triple(MapSourceIds.NORGESKART_SEA_RASTER, R.string.map_source_norgeskart_sea_raster, R.string.norgeskart_sea_attribution)
+                )
+                for ((id, name, attribution) in norwayMaps) {
+                    val label = activity.getString(name)
+                    val radio = current().views<RadioButton>().single { it.text == label }
+                    assertTrue(radio.isEnabled)
+                    radio.performClick()
+                    assertEquals(id, settings.mapSource)
+                    assertTrue(current().views<TextView>().any {
+                        it.text.toString() == activity.getString(attribution)
+                    })
+                    val quick = current().views<CheckBox>().single {
+                        it.contentDescription == activity.getString(R.string.map_source_quick_select, label)
+                    }
+                    assertFalse(quick.isChecked)
+                    quick.performClick()
+                    show()
+                    assertTrue(settings.isQuickMapSourceEnabled(id))
+                    assertTrue(current().views<RadioButton>().single { it.text == label }.isChecked)
+                }
+            }
+        }
+    }
+
+    @Test
     fun missingKeysOpenSeparateDialogsAndCancelPreservesSelectionAndDetails() {
         withDialog { activity, settings, show, current ->
             onMain {
                 show()
                 val initial = current()
                 assertEquals(3, initial.views<ImageButton>().size)
-                assertEquals(3, initial.views<CheckBox>().size)
+                assertEquals(5, initial.views<CheckBox>().size)
                 assertTrue(initial.views<CheckBox>().none { it.isChecked })
                 assertTrue(initial.views<EditText>().isEmpty())
 
@@ -75,7 +106,7 @@ class MapSettingsDialogTest {
                 settings.mmlApiKey = "configured-key"
                 show()
                 assertEquals(1, current().views<ImageButton>().size)
-                assertEquals(5, current().views<CheckBox>().size)
+                assertEquals(7, current().views<CheckBox>().size)
                 assertTrue(current().views<CheckBox>().none { it.isChecked })
                 assertTrue(current().views<RadioButton>().filter { it.text.startsWith("MML") }.all { it.isEnabled })
                 current().views<CheckBox>().single {
@@ -115,7 +146,7 @@ class MapSettingsDialogTest {
 
                     assertTrue(current().views<EditText>().isEmpty())
                     assertEquals(2, current().views<ImageButton>().size)
-                    assertEquals(4, current().views<CheckBox>().size)
+                    assertEquals(6, current().views<CheckBox>().size)
                     assertFalse(current().views<CheckBox>().single {
                         it.contentDescription.toString().startsWith(activity.getString(R.string.map_source_copernicus_s2))
                     }.isChecked)

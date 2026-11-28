@@ -176,6 +176,12 @@
     <string name="map_source_traficom">Traficom merikartta</string>
     <string name="map_source_traficom_boating">Traficom veneilykartta</string>
     <string name="map_source_copernicus_s2">Copernicus Sentinel-2</string>
+    <string name="map_source_norgeskart_topo">Norgeskart.no maastokartta</string>
+    <string name="map_source_norgeskart_sea_raster">Norgeskart.no merikartta (rasteri)</string>
+    <string name="norgeskart_topo_attribution">© Kartverket. Norjan maastokartta, ei API-avainta. Avoimet aineistot: CC BY 4.0. Tarkimpien tasojen Geovekst-aineistoa saa näyttää palvelusta sellaisenaan; kopiointi ja muu käyttö vaativat erillisen luvan.</string>
+    <string name="norgeskart_map_credit">&lt;a href="https://www.kartverket.no/"&gt;© Kartverket&lt;/a&gt;</string>
+    <string name="norgeskart_sea_attribution">© Kartverket. Norjan rasterimerikartta (Sjøkart / sjokartraster). Lisenssi: CC BY 4.0, Kartverketin avoimen palvelun käyttöehdot. Ei navigointikäyttöön.</string>
+    <string name="norgeskart_sea_map_credit">&lt;a href="https://www.kartverket.no/"&gt;© Kartverket&lt;/a&gt; · Ei navigointikäyttöön</string>
     <string name="copernicus_client_id">Copernicus Client ID</string>
     <string name="copernicus_client_id_hint">Syötä Client ID</string>
     <string name="copernicus_client_secret">Copernicus Client Secret</string>

@@ -577,12 +577,10 @@ class MainActivity : AppCompatActivity() {
                 val copernicusCredentialsAvailable = settingsStore.copernicusClientId.isNotBlank() &&
                         CopernicusCredentialStore(this).hasClientSecret()
 
-                val internalIds = arrayOf(
-                    "OSM", "MML_MAASTO", "MML_ILMA", "TRAFICOM_SEA", "TRAFICOM_BOATING", MapSourceIds.COPERNICUS_S2
-                )
+                val internalIds = MapSourceIds.ordered
 
                 val enabledSources = MapSourceQuickSelectPolicy.enabledQuickSelectSources(
-                    internalIds.toList(),
+                    internalIds,
                     currentApiKey,
                     settingsStore.mmlApiKeyInvalid,
                     copernicusCredentialsAvailable
@@ -732,9 +730,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun updateMapTileSource() {
-        val sourceIds = listOf(
-            "OSM", "MML_MAASTO", "MML_ILMA", "TRAFICOM_SEA", "TRAFICOM_BOATING", MapSourceIds.COPERNICUS_S2
-        )
+        val sourceIds = MapSourceIds.ordered
         val currentApiKey = settingsStore.mmlApiKey
         val copernicusCredentialsAvailable = settingsStore.copernicusClientId.isNotBlank() &&
                 CopernicusCredentialStore(this).hasClientSecret()
@@ -858,7 +854,8 @@ class MainActivity : AppCompatActivity() {
             textView.text = fisherman
 
             val mapSource = settingsStore.mapSource
-            val useBlack = mapSource == "MML_MAASTO" || mapSource == "MML_ILMA"
+            val useBlack = mapSource == "MML_MAASTO" || mapSource == "MML_ILMA" ||
+                    mapSource == MapSourceIds.NORGESKART_TOPO || mapSource == MapSourceIds.NORGESKART_SEA_RASTER
             val color = if (useBlack) {
                 ContextCompat.getColor(this, android.R.color.black)
             } else {

@@ -5,6 +5,8 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.drawable.BitmapDrawable
+import android.text.Html
+import android.text.method.LinkMovementMethod
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.TextView
@@ -30,6 +32,7 @@ import fi.anssi.kalakartta.utils.MgrsTileIdResolver
 import fi.anssi.kalakartta.utils.SharedPreferencesCopernicusSceneDateCacheStore
 import fi.anssi.kalakartta.utils.CopernicusTileSource
 import fi.anssi.kalakartta.utils.MMLTileSource
+import fi.anssi.kalakartta.utils.NorgeskartTileSource
 import fi.anssi.kalakartta.utils.TraficomTileSource
 import fi.anssi.kalakartta.utils.VeneilykarttaTileSource
 import kotlinx.coroutines.CancellationException
@@ -77,6 +80,14 @@ class MapDisplayController(
 
     fun updateMapTileSource() {
         when (settingsStore.mapSource) {
+            MapSourceIds.NORGESKART_TOPO -> {
+                setMapTileSource(NorgeskartTileSource())
+                updateUIColors(useBlack = true)
+            }
+            MapSourceIds.NORGESKART_SEA_RASTER -> {
+                setMapTileSource(NorgeskartTileSource(NorgeskartTileSource.Layer.SEA_RASTER))
+                updateUIColors(useBlack = true)
+            }
             "TRAFICOM_SEA" -> {
                 setMapTileSource(TraficomTileSource())
                 updateUIColors(useBlack = true)
@@ -103,6 +114,15 @@ class MapDisplayController(
             }
         }
         updateCopernicusDateOverlay()
+        activity.findViewById<TextView>(R.id.norgeskartAttributionText).apply {
+            visibility = if (settingsStore.mapSource == MapSourceIds.NORGESKART_TOPO ||
+                settingsStore.mapSource == MapSourceIds.NORGESKART_SEA_RASTER) View.VISIBLE else View.GONE
+            val credit = if (settingsStore.mapSource == MapSourceIds.NORGESKART_SEA_RASTER) {
+                R.string.norgeskart_sea_map_credit
+            } else R.string.norgeskart_map_credit
+            text = Html.fromHtml(activity.getString(credit), Html.FROM_HTML_MODE_LEGACY)
+            movementMethod = LinkMovementMethod.getInstance()
+        }
         updateScaleBar()
         if (settingsStore.mapSource == MapSourceIds.COPERNICUS_S2) {
             updateCopernicusSceneDateForCenter()
@@ -415,7 +435,7 @@ class MapDisplayController(
         val copernicusCredentialsAvailable = settingsStore.copernicusClientId.isNotBlank() &&
                 CopernicusCredentialStore(activity).hasClientSecret()
         val enabledQuickMapSources = MapSourceQuickSelectPolicy.enabledQuickSelectSources(
-            listOf("OSM", "MML_MAASTO", "MML_ILMA", "TRAFICOM_SEA", "TRAFICOM_BOATING", MapSourceIds.COPERNICUS_S2),
+            MapSourceIds.ordered,
             settingsStore.mmlApiKey,
             settingsStore.mmlApiKeyInvalid,
             copernicusCredentialsAvailable
@@ -595,7 +615,9 @@ class MapDisplayController(
         mapSource == "MML_MAASTO" ||
                 mapSource == "MML_ILMA" ||
                 mapSource == "TRAFICOM_SEA" ||
-                mapSource == "TRAFICOM_BOATING"
+                mapSource == "TRAFICOM_BOATING" ||
+                mapSource == MapSourceIds.NORGESKART_TOPO ||
+                mapSource == MapSourceIds.NORGESKART_SEA_RASTER
 
     private fun controlColor(useBlack: Boolean): Int = ContextCompat.getColor(
         activity,

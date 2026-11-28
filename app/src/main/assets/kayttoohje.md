@@ -7,7 +7,7 @@ KalaKartan keskeisiä periaatteita ovat:
 - **Yksityisyys:** Kaikki tiedot tallennetaan vain laitteeseesi eikä sovelluksessa ole käyttäjätilejä tai keskitettyä palvelinta. Pisteiden jakaminen on aina käyttäjän omassa kontrollissa.
 - **Suorituskyky:** Sovellus on optimoitu kestämään kymmeniä tuhansia pisteitä ja tuhansia tallennettuja kalastussessioita/reittejä takeltelematta. Tällainen määrä vastaa aktiivisen kalastajan kymmenien vuosien kaikkien kalareissujen tallentamista.
 - **Visualisointi:** Voit visualisoida ja tutkia saaliitasi kartalla monipuolisesti. Voit suodattaa pisteitä esimerkiksi vuodenaikojen, kellonajan tai sääolosuhteiden (kuten tuulen suunnan) mukaan. Näet myös, millä alueilla olet kalastanut eniten ja missä pyyntiponnistus on tuottanut tulosta.
-- **Monipuoliset kartat:** Voit käyttää OpenStreetMapin lisäksi Maanmittauslaitoksen (MML) tarkkoja maasto- ja ilmakuvia sekä Traficomin merikartta-aineistoja ja vaihtaa näkyvää karttapohjaa helposti.
+- **Monipuoliset kartat:** Voit käyttää OpenStreetMapin lisäksi Maanmittauslaitoksen (MML) tarkkoja maasto- ja ilmakuvia Suomesta, Traficomin merikartta-aineistoja, Norgeskartin maasto- ja rasterimerikarttoja Norjasta sekä Copernicus Sentinel-2 -satelliittikuvia. Karttapohjaa voi vaihtaa helposti.
 
 ## 1. Kartan käyttö
 
@@ -22,7 +22,15 @@ KalaKartassa on käytettävissä seuraavat karttapohjat:
 - **MML Maastokartta ja Ilmakuva:** Maanmittauslaitoksen tarkat aineistot Suomesta. Käyttö vaatii ilmaisen API-avaimen, jonka voit hankkia Maanmittauslaitoksen asiointipalvelusta.
 - **Traficom merikartta:** Traficomin virallinen merikartta-aineisto (Merikarttasarjat). *Huom: Sisältää Liikenne- ja viestintävirasto Traficomin merikartta-aineistoa. Ei navigointikäyttöön.*
 - **Traficom veneilykartta:** Traficomin virallinen veneilykartta-aineisto eräiltä järvialueilta, mm. Puula ja Inari. *Huom: Sisältää Liikenne- ja viestintävirasto Traficomin merikartta-aineistoa. Ei navigointikäyttöön.*
+- **Norgeskart.no maastokartta:** Kartverketin Norjan maastokartta (topo). Ei vaadi API-avainta tai käyttäjätunnuksia.
+- **Norgeskart.no merikartta (rasteri):** Kartverketin Norjan rasterimerikartta (Sjøkart / sjokartraster). Ei vaadi API-avainta tai käyttäjätunnuksia. Tämä on Norgeskartissa saatavilla oleva rasterikartta; erillinen **Nautisk bakgrunnskart** (nautical-background) ei ole mukana. *Ei navigointikäyttöön.* Rasterituotteiden jatkosaatavuus on epävarma.
 - **Copernicus Sentinel-2:** Copernicus-ohjelman satelliittikuvia. Kuvasta näytetään kartalla myös kuvauspäivä. Satelliittikuvat voivat auttaa esimerkiksi jäätilanteen tai merialueen veden värin seuraamisessa, mutta pilvisyys, aallokko ja kuvan ajankohta vaikuttavat tulkintaan.
+
+Norjan karttoja käyttäessäsi siirrä kartta haluamallesi alueelle Norjaan. Karttapohjan vaihtaminen säilyttää kartan sijainnin sekä omat pisteesi ja reittisi. Karttojen lataaminen vaatii verkkoyhteyden, ja kattavuus sekä tarkkuus vaihtelevat alueittain. Muualla maailmassa voit käyttää maailmanlaajuista OpenStreetMapia tai saatavilla olevia Copernicus-kuvia.
+
+**Norgeskartin lähteet ja käyttöehdot:** © Kartverket. Avoimien aineistojen lisenssi on [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Tarkimpien maastokarttatasojen Geovekst-aineistoa saa näyttää Kartverketin palvelusta sellaisenaan; kopiointi ja muu käyttö vaativat erillisen luvan. Lähdemerkintä näkyy myös kartalla. Katso [Kartverketin käyttöehdot](https://www.kartverket.no/api-og-data/vilkar-for-bruk). Valitun kartan tiiviit lähde- ja käyttöehtotiedot löytyvät **Taustakartta**-sivun alareunasta.
+
+**Norgeskart.no ilmakuva ei ole käytettävissä:** Norge i bilder -ilmakuvien avoimet rajapinnat on suljettu. Nykyinen rajapinta vaatii käyttöoikeussopimuksen, GeoID-tunnukset ja määräaikaisen tokenin. Norgeskartin verkkosivun katseluoikeus ei anna oikeutta käyttää ilmakuvia toisessa sovelluksessa. Katso [Norge i bilder -palvelun pääsyehdot](https://www.geonorge.no/nib). Myöskään nautical-background-vektorimerikartan avaimetonta käyttöoikeutta KalaKarttaan ei ole varmistettu.
 
 Tunnuksia vaativan karttapohjan rivillä näkyy aluksi avainkuvake. MML-kartan avainkuvakkeesta avautuu **Aseta MML API-avain** -ikkuna. Sama API-avain käy molempiin MML-karttoihin. Kun tunnukset on asetettu, avainkuvakkeen tilalle tulee pikavalintaruutu. Pikavalinnat ovat oletuksena pois päältä.
 
@@ -103,6 +111,7 @@ Voit muokata kalalajeja kohdasta **Valikko -> Kalalajit**.
 
 Voit viedä ja tuoda pisteitä, reittejä, mediaa ja kalapäiväkirjasivuja JSON-muodossa (**Valikko -> Tiedonsiirto**).
 - **Vie kaikki tiedot:** Tallentaa sovelluksen kaiken datan (pisteet, reitit, kalapäiväkirjasivut, mediatiedostojen linkitykset ja asetukset) yhteen tiedostoon.
+- **Karttapohjat:** Karttapalvelujen karttakuvat eivät sisälly vientiin. Norjan kartat ladataan Kartverketin palvelusta käytön aikana.
 - **Tuo kaikki tiedot:** Palauttaa kaikki sovelluksen tiedot, myös kalapäiväkirjasivut, tiedostosta.
 - **Poista kaikki tiedot:** Tyhjentää kaikki sovelluksen tiedot, mukaan lukien pisteet, reitit, mediat, kalapäiväkirjan ja asetukset.
 - **Vie kalapisteet ja muut pisteet:** Tallentaa kaikki kalapisteet ja muut merkit tiedostoon.
@@ -134,6 +143,7 @@ Yleisistä asetuksista voit:
 Pikavalinnan avulla voit vaihtaa karttapohjaa nopeasti suoraan karttanäkymästä ilman asetuksiin menemistä.
 
 - Mene kohtaan **Valikko -> Taustakartta** ja valitse haluamasi karttapohjat **Pikavalinta**-sarakkeesta.
+- Norgeskartin maasto- ja rasterimerikartan voi valita pikavalintaan heti ilman tunnuksia, esimerkiksi Norjan kalareissua varten. Pikavalinnat ovat aluksi pois päältä. Vaihtaminen säilyttää kartan sijainnin.
 - Kun pikavalintaan on valittu vähintään kaksi käytettävissä olevaa karttapohjaa, kartan vasempaan yläreunaan ilmestyy karttavalinnan pikakuvake. Painiketta klikkaamalla karttapohja vaihtuu seuraavaan valittuun vaihtoehtoon.
 - Pikavalinta poistuu näkyvistä, jos käytettävissä olevia valittuja karttapohjia on vähemmän kuin kaksi. MML:n kartat ovat mukana vain, jos olet asettanut toimivan API-avaimen, ja Copernicus vain, jos tunnukset on asetettu.
 

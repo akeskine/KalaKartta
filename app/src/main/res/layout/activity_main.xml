@@ -241,6 +241,18 @@
             android:visibility="gone"
             tools:text="Sessio 8.9.2026 9:09 - 23:00"
             tools:visibility="visible" />
+        <TextView
+            android:id="@+id/norgeskartAttributionText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:background="#CCFFFFFF"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="4dp"
+            android:textColor="@android:color/black"
+            android:textColorLink="@android:color/black"
+            android:textSize="12sp"
+            android:visibility="gone" />
     </LinearLayout>
     
     <LinearLayout
