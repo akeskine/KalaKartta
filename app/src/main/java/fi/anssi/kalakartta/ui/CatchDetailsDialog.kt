@@ -238,7 +238,9 @@ class CatchDetailsDialog(
             addDetailsText(container, spannableMessage.subSequence(offset, nextMarker.first))
             fish?.let { nextMarker.third(container, it) }
             offset = nextMarker.first + nextMarker.second.length
-            while (offset < messageText.length && messageText[offset].isWhitespace()) offset++
+            while (offset < messageText.length && messageText[offset].isWhitespace() &&
+                !messageText.startsWith("\n${CatchDetailsTextBuilder.ORIGINAL_REF_PREFIX}", offset)
+            ) offset++
         }
 
         if (offset < messageText.length) {

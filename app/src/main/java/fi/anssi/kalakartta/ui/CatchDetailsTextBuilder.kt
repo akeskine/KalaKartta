@@ -135,13 +135,14 @@ class CatchDetailsTextBuilder(private val context: Context) {
                 details.append("  Asema: ${it.seaLevelStation.substringAfter(":")}\n")
             }
             if (it.additionalInfo.isNotEmpty()) details.append("\nLisätieto: ${it.additionalInfo}\n")
-            if (it.originalRef.isNotEmpty()) details.append("Alkuperäinen viite: ${it.originalRef}\n")
+            if (it.originalRef.isNotEmpty()) details.append("\n$ORIGINAL_REF_PREFIX${it.originalRef}\n")
         }
 
         return CatchDetailsContent(details.toString().trim(), hasSpecies)
     }
 
     companion object {
+        const val ORIGINAL_REF_PREFIX = "Alkuperäinen viite: "
         const val PRESSURE_GRAPH_MARKER = "\u0000PRESSURE_GRAPH\u0000"
         const val SEA_LEVEL_DETAILS_SPACER_MARKER = "\u0000SEA_LEVEL_DETAILS_SPACER\u0000"
         const val SEA_LEVEL_GRAPH_MARKER = "\u0000SEA_LEVEL_GRAPH\u0000"
