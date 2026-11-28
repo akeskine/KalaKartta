@@ -11,6 +11,7 @@ class GeneralSettingsDialog(
     private val activity: AppCompatActivity,
     private val onOpenDefaultFisherman: () -> Unit,
     private val onOpenWeather: () -> Unit,
+    private val onOpenIce: () -> Unit,
     private val onOpenScale: () -> Unit,
     private val onOpenAutoCenter: () -> Unit,
     private val onOpenTalkingClock: () -> Unit,
@@ -39,6 +40,7 @@ class GeneralSettingsDialog(
 
         addLink("Oletuskalastaja", onOpenDefaultFisherman)
         addLink("Sää", onOpenWeather)
+        addLink("Jäähavainnot", onOpenIce)
         addLink(activity.getString(R.string.scale_bar), onOpenScale)
         addLink(activity.getString(R.string.auto_center), onOpenAutoCenter)
         addLink(activity.getString(R.string.talking_clock), onOpenTalkingClock)

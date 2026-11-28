@@ -117,6 +117,11 @@ class MainActivity : AppCompatActivity() {
         return center.latitude to center.longitude
     }
 
+    fun centerMapOnCoordinates(latitude: Double, longitude: Double) {
+        if (!::map.isInitialized) return
+        map.controller.animateTo(org.osmdroid.util.GeoPoint(latitude, longitude), map.zoomLevelDouble, 500L)
+    }
+
     private lateinit var db: AppDatabase
     private lateinit var importExportManager: ImportExportManager
     private lateinit var settingsManager: SettingsManager

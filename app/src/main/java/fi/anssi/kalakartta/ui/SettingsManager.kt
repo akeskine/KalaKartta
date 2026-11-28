@@ -116,6 +116,14 @@ class SettingsManager(
             onShowDialog = ::showDialog
         )
     }
+    private val iceObservationDialog: IceObservationDialog by lazy {
+        IceObservationDialog(
+            activity = activity,
+            locationProvider = { (activity as? MainActivity)?.getCurrentMapCenterCoordinates() },
+            onCenterMap = { lat, lon -> (activity as? MainActivity)?.centerMapOnCoordinates(lat, lon) },
+            onShowDialog = ::showDialog
+        )
+    }
     private val talkingClockSettingsDialog: TalkingClockSettingsDialog by lazy {
         TalkingClockSettingsDialog(
             activity = activity,
@@ -129,6 +137,7 @@ class SettingsManager(
             activity = activity,
             onOpenDefaultFisherman = { fishermanSettingsDialog.show() },
             onOpenWeather = { weatherSettingsDialog.show() },
+            onOpenIce = { iceObservationDialog.show() },
             onOpenScale = { mapDisplaySettingsDialog.showScaleSettings() },
             onOpenAutoCenter = { mapDisplaySettingsDialog.showAutoCenterSettings() },
             onOpenTalkingClock = ::openTalkingClockSettingsIfPermissionsOk,
