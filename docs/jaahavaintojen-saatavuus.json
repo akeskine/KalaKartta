@@ -1,0 +1,6842 @@
+{
+  "retrieved_at": "2026-11-28T13:59:23.941583+00:00",
+  "source": "https://rajapinnat.ymparisto.fi/api/Hydrologiarajapinta/1.2/odata/",
+  "rows": 187727,
+  "registered_stations": 165,
+  "stations_with_rows": 165,
+  "measurement_types": [
+    {
+      "flag": 37,
+      "name": "Lumen syvyys",
+      "description": "Lumen syvyys kairausreiän päältä (cm) ",
+      "stations": 144,
+      "rows": 37578,
+      "values": 37578,
+      "negative_values": 0
+    },
+    {
+      "flag": 38,
+      "name": "Veden pinta",
+      "description": "Veden korkeus jään alareunasta veden pintaan (cm)",
+      "stations": 141,
+      "rows": 35583,
+      "values": 35583,
+      "negative_values": 0
+    },
+    {
+      "flag": 39,
+      "name": "Kohvasauva",
+      "description": "Sauvasta luetun lumen tai lumettoman jään korkeuden ja sauvan vierestä mitatun lumen syvyyden erotus (cm) ",
+      "stations": 102,
+      "rows": 16713,
+      "values": 16713,
+      "negative_values": 0
+    },
+    {
+      "flag": 40,
+      "name": "Kohva+Vesikerros",
+      "description": "Kairausreiästä mitatun kohvan paksuus (cm) + Jään välissä olevien mahdollisten vesikerrosten paksuus (cm)",
+      "stations": 138,
+      "rows": 23728,
+      "values": 23728,
+      "negative_values": 0
+    },
+    {
+      "flag": 41,
+      "name": "Jäänpaksuus",
+      "description": "Jään kokonaispaksuus alareunasta yläreunaan (cm)",
+      "stations": 165,
+      "rows": 55281,
+      "values": 55281,
+      "negative_values": 0
+    },
+    {
+      "flag": 43,
+      "name": "Heikko jää",
+      "description": "Jäätä on näköpiirissä, mutta se on liian heikkoa mitattavaksi",
+      "stations": 47,
+      "rows": 637,
+      "values": 637,
+      "negative_values": 0
+    },
+    {
+      "flag": 112,
+      "name": "Kohva",
+      "description": "Kairausreiästä mitatun kohvan paksuus (cm)",
+      "stations": 56,
+      "rows": 6129,
+      "values": 6129,
+      "negative_values": 0
+    },
+    {
+      "flag": 113,
+      "name": "Teräsjää",
+      "description": "Kairausreiästä mitatun teräsjään paksuus (cm)",
+      "stations": 56,
+      "rows": 6031,
+      "values": 6031,
+      "negative_values": 0
+    },
+    {
+      "flag": 114,
+      "name": "Vesikerros",
+      "description": "Jään välissä olevien mahdollisten vesikerrosten paksuus (cm)",
+      "stations": 56,
+      "rows": 6047,
+      "values": 6047,
+      "negative_values": 0
+    }
+  ],
+  "stations": [
+    {
+      "id": 401,
+      "name": "Simpelejärvi, Parikkala",
+      "municipality": "Parikkala",
+      "status_id": 1,
+      "measurements": {
+        "41": {
+          "rows": 812,
+          "values": 812,
+          "first": "1961-01-15T00:00:00",
+          "last": "2026-03-29T00:00:00"
+        },
+        "37": {
+          "rows": 576,
+          "values": 576,
+          "first": "1982-01-10T00:00:00",
+          "last": "2026-03-29T00:00:00"
+        },
+        "38": {
+          "rows": 594,
+          "values": 594,
+          "first": "1982-01-10T00:00:00",
+          "last": "2026-03-29T00:00:00"
+        },
+        "40": {
+          "rows": 418,
+          "values": 418,
+          "first": "1982-01-10T00:00:00",
+          "last": "2014-03-30T00:00:00"
+        },
+        "39": {
+          "rows": 443,
+          "values": 443,
+          "first": "1990-12-10T00:00:00",
+          "last": "2026-03-29T00:00:00"
+        },
+        "112": {
+          "rows": 151,
+          "values": 151,
+          "first": "2014-12-30T00:00:00",
+          "last": "2026-03-29T00:00:00"
+        },
+        "113": {
+          "rows": 151,
+          "values": 151,
+          "first": "2014-12-30T00:00:00",
+          "last": "2026-03-29T00:00:00"
+        },
+        "114": {
+          "rows": 150,
+          "values": 150,
+          "first": "2014-12-30T00:00:00",
+          "last": "2026-03-29T00:00:00"
+        },
+        "43": {
+          "rows": 10,
+          "values": 10,
+          "first": "2019-04-20T00:00:00",
+          "last": "2025-04-19T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 402,
+      "name": "Saimaa, Lauritsala",
+      "municipality": "Lappeenranta",
+      "status_id": 1,
+      "measurements": {
+        "37": {
+          "rows": 995,
+          "values": 995,
+          "first": "1917-01-15T00:00:00",
+          "last": "2026-03-09T00:00:00"
+        },
+        "41": {
+          "rows": 1307,
+          "values": 1307,
+          "first": "1917-01-15T00:00:00",
+          "last": "2026-03-09T00:00:00"
+        },
+        "38": {
+          "rows": 550,
+          "values": 550,
+          "first": "1980-11-30T00:00:00",
+          "last": "2026-03-09T00:00:00"
+        },
+        "40": {
+          "rows": 288,
+          "values": 288,
+          "first": "1980-12-30T00:00:00",
+          "last": "2014-03-20T00:00:00"
+        },
+        "39": {
+          "rows": 16,
+          "values": 16,
+          "first": "1993-11-25T00:00:00",
+          "last": "2002-02-11T00:00:00"
+        },
+        "112": {
+          "rows": 110,
+          "values": 110,
+          "first": "2015-01-01T00:00:00",
+          "last": "2026-03-09T00:00:00"
+        },
+        "113": {
+          "rows": 109,
+          "values": 109,
+          "first": "2015-01-01T00:00:00",
+          "last": "2026-03-09T00:00:00"
+        },
+        "114": {
+          "rows": 107,
+          "values": 107,
+          "first": "2015-01-01T00:00:00",
+          "last": "2026-03-09T00:00:00"
+        },
+        "43": {
+          "rows": 16,
+          "values": 16,
+          "first": "2018-12-17T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 403,
+      "name": "Pihlajavesi, Savonlinna",
+      "municipality": "Savonlinna",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 444,
+          "values": 444,
+          "first": "1961-01-15T00:00:00",
+          "last": "1999-04-10T00:00:00"
+        },
+        "37": {
+          "rows": 271,
+          "values": 271,
+          "first": "1978-01-15T00:00:00",
+          "last": "1999-03-20T00:00:00"
+        },
+        "40": {
+          "rows": 240,
+          "values": 240,
+          "first": "1979-02-28T00:00:00",
+          "last": "1999-04-10T00:00:00"
+        },
+        "38": {
+          "rows": 266,
+          "values": 266,
+          "first": "1980-01-15T00:00:00",
+          "last": "1999-04-10T00:00:00"
+        },
+        "39": {
+          "rows": 97,
+          "values": 97,
+          "first": "1990-11-20T00:00:00",
+          "last": "1999-03-20T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 404,
+      "name": "Kallavesi Päiväranta",
+      "municipality": "Kuopio",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 170,
+          "values": 170,
+          "first": "1961-01-15T00:00:00",
+          "last": "1977-04-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 405,
+      "name": "Haukivesi, Oravi",
+      "municipality": "Savonlinna",
+      "status_id": 1,
+      "measurements": {
+        "41": {
+          "rows": 593,
+          "values": 593,
+          "first": "1961-01-15T00:00:00",
+          "last": "2026-04-16T00:00:00"
+        },
+        "37": {
+          "rows": 350,
+          "values": 350,
+          "first": "1990-11-30T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "38": {
+          "rows": 393,
+          "values": 393,
+          "first": "1990-12-10T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "40": {
+          "rows": 59,
+          "values": 59,
+          "first": "1992-01-02T00:00:00",
+          "last": "2014-03-30T00:00:00"
+        },
+        "39": {
+          "rows": 19,
+          "values": 19,
+          "first": "1997-03-10T00:00:00",
+          "last": "2025-03-20T00:00:00"
+        },
+        "112": {
+          "rows": 114,
+          "values": 114,
+          "first": "2014-12-31T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "113": {
+          "rows": 117,
+          "values": 117,
+          "first": "2016-02-21T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "114": {
+          "rows": 77,
+          "values": 77,
+          "first": "2016-02-21T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 406,
+      "name": "Haukivesi Savonlinna W 4:103a",
+      "municipality": "Savonlinna",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 173,
+          "values": 173,
+          "first": "1961-01-15T00:00:00",
+          "last": "1979-03-30T00:00:00"
+        },
+        "37": {
+          "rows": 13,
+          "values": 13,
+          "first": "1978-01-15T00:00:00",
+          "last": "1979-03-15T00:00:00"
+        },
+        "40": {
+          "rows": 1,
+          "values": 1,
+          "first": "1979-02-28T00:00:00",
+          "last": "1979-02-28T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 407,
+      "name": "Osmajärvi Sorsakoski W 4:96",
+      "municipality": "Leppävirta",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 143,
+          "values": 143,
+          "first": "1961-01-15T00:00:00",
+          "last": "1975-12-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 408,
+      "name": "Konnusvesi Vääryslahti W 4:80",
+      "municipality": "Leppävirta",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 275,
+          "values": 275,
+          "first": "1961-01-15T00:00:00",
+          "last": "1987-12-20T00:00:00"
+        },
+        "38": {
+          "rows": 89,
+          "values": 89,
+          "first": "1981-01-15T00:00:00",
+          "last": "1987-12-20T00:00:00"
+        },
+        "40": {
+          "rows": 62,
+          "values": 62,
+          "first": "1981-01-30T00:00:00",
+          "last": "1987-12-20T00:00:00"
+        },
+        "37": {
+          "rows": 86,
+          "values": 86,
+          "first": "1981-02-15T00:00:00",
+          "last": "1987-12-20T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 409,
+      "name": "Kallavesi, Itkonniemi",
+      "municipality": "Kuopio",
+      "status_id": 1,
+      "measurements": {
+        "41": {
+          "rows": 838,
+          "values": 838,
+          "first": "1977-11-29T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "37": {
+          "rows": 767,
+          "values": 767,
+          "first": "1978-01-15T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "38": {
+          "rows": 708,
+          "values": 708,
+          "first": "1981-02-28T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "40": {
+          "rows": 603,
+          "values": 603,
+          "first": "1981-02-28T00:00:00",
+          "last": "2014-04-10T00:00:00"
+        },
+        "39": {
+          "rows": 351,
+          "values": 351,
+          "first": "1990-12-20T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "112": {
+          "rows": 126,
+          "values": 126,
+          "first": "2014-12-29T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "113": {
+          "rows": 122,
+          "values": 122,
+          "first": "2014-12-29T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "114": {
+          "rows": 101,
+          "values": 101,
+          "first": "2014-12-29T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "43": {
+          "rows": 13,
+          "values": 13,
+          "first": "2018-12-20T00:00:00",
+          "last": "2026-03-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 410,
+      "name": "Kallavesi Säyneensalo",
+      "municipality": "Kuopio",
+      "status_id": 2,
+      "measurements": {
+        "37": {
+          "rows": 233,
+          "values": 233,
+          "first": "1981-01-15T00:00:00",
+          "last": "1999-04-20T00:00:00"
+        },
+        "38": {
+          "rows": 229,
+          "values": 229,
+          "first": "1981-01-15T00:00:00",
+          "last": "1999-04-20T00:00:00"
+        },
+        "40": {
+          "rows": 231,
+          "values": 231,
+          "first": "1981-01-15T00:00:00",
+          "last": "1999-04-20T00:00:00"
+        },
+        "41": {
+          "rows": 233,
+          "values": 233,
+          "first": "1981-01-15T00:00:00",
+          "last": "1999-04-20T00:00:00"
+        },
+        "39": {
+          "rows": 77,
+          "values": 77,
+          "first": "1990-12-20T00:00:00",
+          "last": "1999-03-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 411,
+      "name": "Kiteen Pyhäjärvi Syrjäsalmi",
+      "municipality": "Kitee",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 108,
+          "values": 108,
+          "first": "1961-01-15T00:00:00",
+          "last": "1974-04-17T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 412,
+      "name": "Pyhäselkä, Roukalahti",
+      "municipality": "Liperi",
+      "status_id": 1,
+      "measurements": {
+        "37": {
+          "rows": 426,
+          "values": 426,
+          "first": "1992-11-22T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "38": {
+          "rows": 427,
+          "values": 427,
+          "first": "1992-11-22T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "41": {
+          "rows": 484,
+          "values": 484,
+          "first": "1992-11-22T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "39": {
+          "rows": 300,
+          "values": 300,
+          "first": "1992-11-30T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "40": {
+          "rows": 239,
+          "values": 239,
+          "first": "1992-11-30T00:00:00",
+          "last": "2013-04-20T00:00:00"
+        },
+        "112": {
+          "rows": 147,
+          "values": 147,
+          "first": "2014-12-30T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "113": {
+          "rows": 146,
+          "values": 146,
+          "first": "2014-12-30T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "114": {
+          "rows": 145,
+          "values": 145,
+          "first": "2014-12-30T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "43": {
+          "rows": 14,
+          "values": 14,
+          "first": "2018-11-30T00:00:00",
+          "last": "2026-03-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 413,
+      "name": "Pielinen, Nurmes",
+      "municipality": "Nurmes",
+      "status_id": 1,
+      "measurements": {
+        "41": {
+          "rows": 734,
+          "values": 734,
+          "first": "1963-01-30T00:00:00",
+          "last": "2026-03-08T00:00:00"
+        },
+        "37": {
+          "rows": 517,
+          "values": 517,
+          "first": "1977-11-30T00:00:00",
+          "last": "2026-03-08T00:00:00"
+        },
+        "40": {
+          "rows": 224,
+          "values": 224,
+          "first": "1979-03-15T00:00:00",
+          "last": "2014-04-11T00:00:00"
+        },
+        "38": {
+          "rows": 506,
+          "values": 506,
+          "first": "1981-01-15T00:00:00",
+          "last": "2026-03-08T00:00:00"
+        },
+        "39": {
+          "rows": 314,
+          "values": 314,
+          "first": "1990-12-17T00:00:00",
+          "last": "2026-03-08T00:00:00"
+        },
+        "112": {
+          "rows": 107,
+          "values": 107,
+          "first": "2014-12-31T00:00:00",
+          "last": "2026-03-08T00:00:00"
+        },
+        "113": {
+          "rows": 99,
+          "values": 99,
+          "first": "2016-02-01T00:00:00",
+          "last": "2026-03-08T00:00:00"
+        },
+        "114": {
+          "rows": 107,
+          "values": 107,
+          "first": "2016-02-01T00:00:00",
+          "last": "2026-03-08T00:00:00"
+        },
+        "43": {
+          "rows": 30,
+          "values": 30,
+          "first": "2018-12-01T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 414,
+      "name": "Pielinen Nurmes Kuivaniemi",
+      "municipality": "Nurmes",
+      "status_id": 2,
+      "measurements": {
+        "37": {
+          "rows": 133,
+          "values": 133,
+          "first": "1981-03-15T00:00:00",
+          "last": "1992-05-01T00:00:00"
+        },
+        "38": {
+          "rows": 139,
+          "values": 139,
+          "first": "1981-03-15T00:00:00",
+          "last": "1992-05-01T00:00:00"
+        },
+        "41": {
+          "rows": 140,
+          "values": 140,
+          "first": "1981-03-15T00:00:00",
+          "last": "1992-05-01T00:00:00"
+        },
+        "40": {
+          "rows": 90,
+          "values": 90,
+          "first": "1982-03-10T00:00:00",
+          "last": "1992-05-01T00:00:00"
+        },
+        "39": {
+          "rows": 10,
+          "values": 10,
+          "first": "1990-12-17T00:00:00",
+          "last": "1991-03-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 415,
+      "name": "Onkivesi Nerkoo W 4:63",
+      "municipality": "Lapinlahti",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 200,
+          "values": 200,
+          "first": "1961-01-30T00:00:00",
+          "last": "1984-04-20T00:00:00"
+        },
+        "37": {
+          "rows": 32,
+          "values": 32,
+          "first": "1982-03-20T00:00:00",
+          "last": "1984-04-10T00:00:00"
+        },
+        "38": {
+          "rows": 34,
+          "values": 34,
+          "first": "1982-03-20T00:00:00",
+          "last": "1984-04-20T00:00:00"
+        },
+        "40": {
+          "rows": 34,
+          "values": 34,
+          "first": "1982-03-20T00:00:00",
+          "last": "1984-04-20T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 416,
+      "name": "Nerkoonjärvi Nerkoo 4:62",
+      "municipality": "Lapinlahti",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 45,
+          "values": 45,
+          "first": "1977-11-20T00:00:00",
+          "last": "1981-04-30T00:00:00"
+        },
+        "37": {
+          "rows": 34,
+          "values": 34,
+          "first": "1978-01-15T00:00:00",
+          "last": "1981-04-30T00:00:00"
+        },
+        "40": {
+          "rows": 18,
+          "values": 18,
+          "first": "1979-02-28T00:00:00",
+          "last": "1981-04-15T00:00:00"
+        },
+        "38": {
+          "rows": 21,
+          "values": 21,
+          "first": "1979-11-30T00:00:00",
+          "last": "1981-04-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 417,
+      "name": "Juojärvi Ohtaansalmi W 4:85",
+      "municipality": "Outokumpu",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 114,
+          "values": 114,
+          "first": "1964-01-15T00:00:00",
+          "last": "1977-03-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 418,
+      "name": "Rikkavesi Ohtaansalmi W 4:85",
+      "municipality": "Outokumpu",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 137,
+          "values": 137,
+          "first": "1964-01-15T00:00:00",
+          "last": "1980-04-15T00:00:00"
+        },
+        "37": {
+          "rows": 15,
+          "values": 15,
+          "first": "1978-01-15T00:00:00",
+          "last": "1980-04-15T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 419,
+      "name": "Koitere W 4:27",
+      "municipality": "Ilomantsi",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 80,
+          "values": 80,
+          "first": "1961-01-15T00:00:00",
+          "last": "1970-12-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 420,
+      "name": "Koitere Pohatanselkä",
+      "municipality": "Ilomantsi",
+      "status_id": 2,
+      "measurements": {
+        "37": {
+          "rows": 203,
+          "values": 203,
+          "first": "1980-03-15T00:00:00",
+          "last": "1993-12-30T00:00:00"
+        },
+        "38": {
+          "rows": 202,
+          "values": 202,
+          "first": "1980-03-15T00:00:00",
+          "last": "1993-12-30T00:00:00"
+        },
+        "40": {
+          "rows": 202,
+          "values": 202,
+          "first": "1980-03-15T00:00:00",
+          "last": "1993-12-30T00:00:00"
+        },
+        "41": {
+          "rows": 202,
+          "values": 202,
+          "first": "1980-03-15T00:00:00",
+          "last": "1993-12-30T00:00:00"
+        },
+        "39": {
+          "rows": 35,
+          "values": 35,
+          "first": "1990-10-12T00:00:00",
+          "last": "1993-12-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 421,
+      "name": "Ala-Rieveli, Heinola",
+      "municipality": "Heinola",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 672,
+          "values": 672,
+          "first": "1961-01-15T00:00:00",
+          "last": "2017-02-20T00:00:00"
+        },
+        "37": {
+          "rows": 467,
+          "values": 467,
+          "first": "1977-12-30T00:00:00",
+          "last": "2017-02-20T00:00:00"
+        },
+        "38": {
+          "rows": 460,
+          "values": 460,
+          "first": "1977-12-30T00:00:00",
+          "last": "2017-02-20T00:00:00"
+        },
+        "40": {
+          "rows": 405,
+          "values": 405,
+          "first": "1980-02-29T00:00:00",
+          "last": "2014-03-30T00:00:00"
+        },
+        "39": {
+          "rows": 293,
+          "values": 293,
+          "first": "1990-11-30T00:00:00",
+          "last": "2017-02-20T00:00:00"
+        },
+        "112": {
+          "rows": 27,
+          "values": 27,
+          "first": "2014-12-30T00:00:00",
+          "last": "2017-02-20T00:00:00"
+        },
+        "113": {
+          "rows": 27,
+          "values": 27,
+          "first": "2014-12-30T00:00:00",
+          "last": "2017-02-20T00:00:00"
+        },
+        "114": {
+          "rows": 27,
+          "values": 27,
+          "first": "2014-12-30T00:00:00",
+          "last": "2017-02-20T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 422,
+      "name": "Tammijärvi Pitkälahti W 14:109",
+      "municipality": "Pyhtää",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 296,
+          "values": 296,
+          "first": "1961-01-15T00:00:00",
+          "last": "1992-03-31T00:00:00"
+        },
+        "37": {
+          "rows": 138,
+          "values": 138,
+          "first": "1977-12-30T00:00:00",
+          "last": "1992-03-31T00:00:00"
+        },
+        "38": {
+          "rows": 128,
+          "values": 128,
+          "first": "1979-12-30T00:00:00",
+          "last": "1992-03-31T00:00:00"
+        },
+        "40": {
+          "rows": 118,
+          "values": 118,
+          "first": "1979-12-30T00:00:00",
+          "last": "1992-03-31T00:00:00"
+        },
+        "39": {
+          "rows": 11,
+          "values": 11,
+          "first": "1990-12-20T00:00:00",
+          "last": "1991-03-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 423,
+      "name": "Haukkajärvi W 14:91a",
+      "municipality": "Kouvola",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 146,
+          "values": 146,
+          "first": "1961-01-15T00:00:00",
+          "last": "1977-04-15T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 424,
+      "name": "Ala-Kivijärvi Ala-Munni W-As",
+      "municipality": "Luumäki",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 349,
+          "values": 349,
+          "first": "1961-01-15T00:00:00",
+          "last": "1993-11-20T00:00:00"
+        },
+        "37": {
+          "rows": 183,
+          "values": 183,
+          "first": "1977-11-30T00:00:00",
+          "last": "1993-11-20T00:00:00"
+        },
+        "38": {
+          "rows": 190,
+          "values": 190,
+          "first": "1977-11-30T00:00:00",
+          "last": "1993-11-20T00:00:00"
+        },
+        "40": {
+          "rows": 170,
+          "values": 170,
+          "first": "1977-11-30T00:00:00",
+          "last": "1993-11-20T00:00:00"
+        },
+        "39": {
+          "rows": 23,
+          "values": 23,
+          "first": "1990-11-30T00:00:00",
+          "last": "1993-11-20T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 425,
+      "name": "Ruotsalainen Heinola W 14:67a",
+      "municipality": "Heinola",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 92,
+          "values": 92,
+          "first": "1961-01-15T00:00:00",
+          "last": "1971-04-15T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 426,
+      "name": "Iitin Kirkkojärvi Kk W 14:72",
+      "municipality": "Iitti",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 149,
+          "values": 149,
+          "first": "1977-12-23T00:00:00",
+          "last": "1992-03-20T00:00:00"
+        },
+        "37": {
+          "rows": 117,
+          "values": 117,
+          "first": "1978-02-15T00:00:00",
+          "last": "1992-03-20T00:00:00"
+        },
+        "40": {
+          "rows": 109,
+          "values": 109,
+          "first": "1980-01-15T00:00:00",
+          "last": "1992-03-20T00:00:00"
+        },
+        "38": {
+          "rows": 113,
+          "values": 113,
+          "first": "1981-12-30T00:00:00",
+          "last": "1992-03-20T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 427,
+      "name": "Kymijoki Sutela W 14:107",
+      "municipality": "Kotka",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 20,
+          "values": 20,
+          "first": "1977-12-21T00:00:00",
+          "last": "1980-03-30T00:00:00"
+        },
+        "40": {
+          "rows": 3,
+          "values": 3,
+          "first": "1980-02-15T00:00:00",
+          "last": "1980-03-15T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 428,
+      "name": "Päijänne Kalkkinen W 14:65",
+      "municipality": "Asikkala",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 295,
+          "values": 295,
+          "first": "1961-01-15T00:00:00",
+          "last": "1991-04-20T00:00:00"
+        },
+        "37": {
+          "rows": 146,
+          "values": 146,
+          "first": "1977-12-30T00:00:00",
+          "last": "1991-04-20T00:00:00"
+        },
+        "40": {
+          "rows": 122,
+          "values": 122,
+          "first": "1978-03-15T00:00:00",
+          "last": "1991-04-10T00:00:00"
+        },
+        "38": {
+          "rows": 118,
+          "values": 118,
+          "first": "1980-12-15T00:00:00",
+          "last": "1991-04-20T00:00:00"
+        },
+        "39": {
+          "rows": 1,
+          "values": 1,
+          "first": "1990-12-31T00:00:00",
+          "last": "1990-12-31T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 429,
+      "name": "Vesijärvi Lahti W 14:61",
+      "municipality": "Lahti",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 303,
+          "values": 303,
+          "first": "1961-01-15T00:00:00",
+          "last": "1993-02-02T00:00:00"
+        },
+        "37": {
+          "rows": 127,
+          "values": 127,
+          "first": "1977-12-30T00:00:00",
+          "last": "1993-02-02T00:00:00"
+        },
+        "38": {
+          "rows": 127,
+          "values": 127,
+          "first": "1978-02-15T00:00:00",
+          "last": "1993-02-02T00:00:00"
+        },
+        "40": {
+          "rows": 85,
+          "values": 85,
+          "first": "1978-02-15T00:00:00",
+          "last": "1993-02-02T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 430,
+      "name": "Päijänne, Tehin selkä",
+      "municipality": "Padasjoki",
+      "status_id": 1,
+      "measurements": {
+        "41": {
+          "rows": 537,
+          "values": 537,
+          "first": "1961-01-30T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "37": {
+          "rows": 305,
+          "values": 305,
+          "first": "1977-12-30T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "40": {
+          "rows": 119,
+          "values": 119,
+          "first": "1979-03-15T00:00:00",
+          "last": "2013-04-10T00:00:00"
+        },
+        "38": {
+          "rows": 318,
+          "values": 318,
+          "first": "1980-01-15T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "39": {
+          "rows": 1,
+          "values": 1,
+          "first": "1993-02-01T00:00:00",
+          "last": "1993-02-01T00:00:00"
+        },
+        "112": {
+          "rows": 64,
+          "values": 64,
+          "first": "2015-02-10T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "113": {
+          "rows": 57,
+          "values": 57,
+          "first": "2016-02-10T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "114": {
+          "rows": 56,
+          "values": 56,
+          "first": "2016-02-10T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "43": {
+          "rows": 23,
+          "values": 23,
+          "first": "2019-03-20T00:00:00",
+          "last": "2026-03-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 431,
+      "name": "Päijänne Haapaniemi  W 14:46a",
+      "municipality": "Jyväskylä",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 220,
+          "values": 220,
+          "first": "1961-01-15T00:00:00",
+          "last": "1986-02-25T00:00:00"
+        },
+        "37": {
+          "rows": 65,
+          "values": 65,
+          "first": "1977-12-15T00:00:00",
+          "last": "1986-02-25T00:00:00"
+        },
+        "38": {
+          "rows": 70,
+          "values": 70,
+          "first": "1977-12-15T00:00:00",
+          "last": "1986-02-25T00:00:00"
+        },
+        "40": {
+          "rows": 68,
+          "values": 68,
+          "first": "1977-12-15T00:00:00",
+          "last": "1986-02-25T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 432,
+      "name": "Päijänne, Sysmä, Verkkosaaret",
+      "municipality": "Sysmä",
+      "status_id": 1,
+      "measurements": {
+        "41": {
+          "rows": 633,
+          "values": 633,
+          "first": "1970-11-15T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "37": {
+          "rows": 470,
+          "values": 470,
+          "first": "1977-12-30T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "40": {
+          "rows": 248,
+          "values": 248,
+          "first": "1981-01-30T00:00:00",
+          "last": "2014-03-20T00:00:00"
+        },
+        "38": {
+          "rows": 499,
+          "values": 499,
+          "first": "1981-02-15T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "39": {
+          "rows": 3,
+          "values": 3,
+          "first": "2010-04-10T00:00:00",
+          "last": "2020-01-20T00:00:00"
+        },
+        "112": {
+          "rows": 133,
+          "values": 133,
+          "first": "2014-12-30T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "113": {
+          "rows": 117,
+          "values": 117,
+          "first": "2016-02-10T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "114": {
+          "rows": 114,
+          "values": 114,
+          "first": "2016-02-10T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "43": {
+          "rows": 8,
+          "values": 8,
+          "first": "2019-04-11T00:00:00",
+          "last": "2026-03-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 433,
+      "name": "Päijänne Linnasaari",
+      "municipality": "Padasjoki",
+      "status_id": 2,
+      "measurements": {
+        "37": {
+          "rows": 117,
+          "values": 117,
+          "first": "1981-12-30T00:00:00",
+          "last": "1999-03-30T00:00:00"
+        },
+        "38": {
+          "rows": 135,
+          "values": 135,
+          "first": "1981-12-30T00:00:00",
+          "last": "1999-03-30T00:00:00"
+        },
+        "41": {
+          "rows": 135,
+          "values": 135,
+          "first": "1981-12-30T00:00:00",
+          "last": "1999-03-30T00:00:00"
+        },
+        "40": {
+          "rows": 48,
+          "values": 48,
+          "first": "1982-01-20T00:00:00",
+          "last": "1998-02-28T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 434,
+      "name": "Päijänne Päijätsalo",
+      "municipality": "Sysmä",
+      "status_id": 2,
+      "measurements": {
+        "37": {
+          "rows": 131,
+          "values": 131,
+          "first": "1981-12-30T00:00:00",
+          "last": "1999-03-30T00:00:00"
+        },
+        "38": {
+          "rows": 148,
+          "values": 148,
+          "first": "1981-12-30T00:00:00",
+          "last": "1999-03-30T00:00:00"
+        },
+        "41": {
+          "rows": 148,
+          "values": 148,
+          "first": "1981-12-30T00:00:00",
+          "last": "1999-03-30T00:00:00"
+        },
+        "40": {
+          "rows": 69,
+          "values": 69,
+          "first": "1982-01-20T00:00:00",
+          "last": "1999-03-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 435,
+      "name": "Leivonvesi Simunanniska W-As",
+      "municipality": "Laukaa",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 185,
+          "values": 185,
+          "first": "1961-01-15T00:00:00",
+          "last": "1978-04-30T00:00:00"
+        },
+        "37": {
+          "rows": 10,
+          "values": 10,
+          "first": "1977-11-30T00:00:00",
+          "last": "1978-04-30T00:00:00"
+        },
+        "38": {
+          "rows": 10,
+          "values": 10,
+          "first": "1977-12-15T00:00:00",
+          "last": "1978-04-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 436,
+      "name": "Kuuhankavesi, Hankasalmi",
+      "municipality": "Hankasalmi",
+      "status_id": 1,
+      "measurements": {
+        "41": {
+          "rows": 806,
+          "values": 806,
+          "first": "1961-01-15T00:00:00",
+          "last": "2026-04-03T00:00:00"
+        },
+        "37": {
+          "rows": 561,
+          "values": 561,
+          "first": "1977-12-15T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "38": {
+          "rows": 586,
+          "values": 586,
+          "first": "1979-01-30T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "40": {
+          "rows": 355,
+          "values": 355,
+          "first": "1980-12-15T00:00:00",
+          "last": "2014-03-20T00:00:00"
+        },
+        "39": {
+          "rows": 365,
+          "values": 365,
+          "first": "1990-11-20T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "112": {
+          "rows": 113,
+          "values": 113,
+          "first": "2015-01-12T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "113": {
+          "rows": 113,
+          "values": 113,
+          "first": "2015-01-12T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "114": {
+          "rows": 119,
+          "values": 119,
+          "first": "2015-01-12T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "43": {
+          "rows": 6,
+          "values": 6,
+          "first": "2020-04-10T00:00:00",
+          "last": "2026-03-26T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 437,
+      "name": "Muurasjärvi, Pihtipudas",
+      "municipality": "Pihtipudas",
+      "status_id": 1,
+      "measurements": {
+        "41": {
+          "rows": 1031,
+          "values": 1031,
+          "first": "1910-01-15T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "37": {
+          "rows": 598,
+          "values": 598,
+          "first": "1949-01-15T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "38": {
+          "rows": 506,
+          "values": 506,
+          "first": "1951-02-15T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "40": {
+          "rows": 317,
+          "values": 317,
+          "first": "1952-04-15T00:00:00",
+          "last": "2014-04-10T00:00:00"
+        },
+        "39": {
+          "rows": 320,
+          "values": 320,
+          "first": "1990-12-12T00:00:00",
+          "last": "2026-03-14T00:00:00"
+        },
+        "112": {
+          "rows": 124,
+          "values": 124,
+          "first": "2015-01-10T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "113": {
+          "rows": 124,
+          "values": 124,
+          "first": "2015-01-10T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "114": {
+          "rows": 121,
+          "values": 121,
+          "first": "2015-01-10T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "43": {
+          "rows": 2,
+          "values": 2,
+          "first": "2020-04-20T00:00:00",
+          "last": "2026-03-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 438,
+      "name": "Saanijärvi, Pihtipudas",
+      "municipality": "Pihtipudas",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 733,
+          "values": 733,
+          "first": "1961-01-15T00:00:00",
+          "last": "2015-04-26T00:00:00"
+        },
+        "37": {
+          "rows": 485,
+          "values": 485,
+          "first": "1977-12-30T00:00:00",
+          "last": "2015-04-10T00:00:00"
+        },
+        "38": {
+          "rows": 494,
+          "values": 494,
+          "first": "1979-02-28T00:00:00",
+          "last": "2015-04-10T00:00:00"
+        },
+        "40": {
+          "rows": 416,
+          "values": 416,
+          "first": "1979-02-28T00:00:00",
+          "last": "2013-04-20T00:00:00"
+        },
+        "39": {
+          "rows": 301,
+          "values": 301,
+          "first": "1990-11-20T00:00:00",
+          "last": "2015-04-10T00:00:00"
+        },
+        "112": {
+          "rows": 10,
+          "values": 10,
+          "first": "2015-01-14T00:00:00",
+          "last": "2015-04-10T00:00:00"
+        },
+        "113": {
+          "rows": 10,
+          "values": 10,
+          "first": "2015-01-14T00:00:00",
+          "last": "2015-04-10T00:00:00"
+        },
+        "114": {
+          "rows": 10,
+          "values": 10,
+          "first": "2015-01-14T00:00:00",
+          "last": "2015-04-10T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 439,
+      "name": "Kivijärvi, Saarenkylä",
+      "municipality": "Kinnula",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 592,
+          "values": 592,
+          "first": "1961-01-15T00:00:00",
+          "last": "2012-04-30T00:00:00"
+        },
+        "37": {
+          "rows": 412,
+          "values": 412,
+          "first": "1977-12-30T00:00:00",
+          "last": "2012-04-10T00:00:00"
+        },
+        "38": {
+          "rows": 423,
+          "values": 423,
+          "first": "1979-02-28T00:00:00",
+          "last": "2012-04-20T00:00:00"
+        },
+        "40": {
+          "rows": 364,
+          "values": 364,
+          "first": "1980-12-15T00:00:00",
+          "last": "2012-04-20T00:00:00"
+        },
+        "39": {
+          "rows": 18,
+          "values": 18,
+          "first": "1993-11-20T00:00:00",
+          "last": "2002-11-10T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 440,
+      "name": "Heitjärvi Myllynperä W 14:7a",
+      "municipality": "Kivijärvi",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 478,
+          "values": 478,
+          "first": "1962-01-15T00:00:00",
+          "last": "1999-04-20T00:00:00"
+        },
+        "37": {
+          "rows": 318,
+          "values": 318,
+          "first": "1977-12-15T00:00:00",
+          "last": "1999-04-20T00:00:00"
+        },
+        "40": {
+          "rows": 293,
+          "values": 293,
+          "first": "1979-12-15T00:00:00",
+          "last": "1999-04-20T00:00:00"
+        },
+        "38": {
+          "rows": 288,
+          "values": 288,
+          "first": "1980-11-15T00:00:00",
+          "last": "1999-04-20T00:00:00"
+        },
+        "39": {
+          "rows": 31,
+          "values": 31,
+          "first": "1993-11-20T00:00:00",
+          "last": "1999-01-20T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 441,
+      "name": "Vuosjärvi Luusua W 14:9a",
+      "municipality": "Kannonkoski",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 68,
+          "values": 68,
+          "first": "1961-01-15T00:00:00",
+          "last": "1968-12-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 442,
+      "name": "Jämsänvesi Petäjävesi",
+      "municipality": "Petäjävesi",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 516,
+          "values": 516,
+          "first": "1961-01-15T00:00:00",
+          "last": "2002-04-10T00:00:00"
+        },
+        "37": {
+          "rows": 323,
+          "values": 323,
+          "first": "1977-11-30T00:00:00",
+          "last": "2002-03-20T00:00:00"
+        },
+        "38": {
+          "rows": 358,
+          "values": 358,
+          "first": "1977-11-30T00:00:00",
+          "last": "2002-04-10T00:00:00"
+        },
+        "40": {
+          "rows": 305,
+          "values": 305,
+          "first": "1977-12-15T00:00:00",
+          "last": "2002-04-10T00:00:00"
+        },
+        "39": {
+          "rows": 158,
+          "values": 158,
+          "first": "1990-12-01T00:00:00",
+          "last": "2002-04-10T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 443,
+      "name": "Kankarisvesi Vihatinsalo W-As",
+      "municipality": "Jämsä",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 53,
+          "values": 53,
+          "first": "1961-01-15T00:00:00",
+          "last": "1967-12-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 444,
+      "name": "Pääjärvi, Karstula",
+      "municipality": "Karstula",
+      "status_id": 1,
+      "measurements": {
+        "41": {
+          "rows": 1123,
+          "values": 1123,
+          "first": "1912-01-15T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "37": {
+          "rows": 648,
+          "values": 648,
+          "first": "1950-01-15T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "38": {
+          "rows": 569,
+          "values": 569,
+          "first": "1978-01-15T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "40": {
+          "rows": 436,
+          "values": 436,
+          "first": "1979-02-15T00:00:00",
+          "last": "2014-04-10T00:00:00"
+        },
+        "39": {
+          "rows": 392,
+          "values": 392,
+          "first": "1990-11-30T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "112": {
+          "rows": 95,
+          "values": 95,
+          "first": "2014-12-29T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "113": {
+          "rows": 95,
+          "values": 95,
+          "first": "2014-12-29T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "114": {
+          "rows": 95,
+          "values": 95,
+          "first": "2014-12-29T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "43": {
+          "rows": 8,
+          "values": 8,
+          "first": "2023-04-20T00:00:00",
+          "last": "2026-03-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 445,
+      "name": "Naarajärvi Naarakoski W 14:21a",
+      "municipality": "Äänekoski",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 160,
+          "values": 160,
+          "first": "1977-11-27T00:00:00",
+          "last": "1990-03-10T00:00:00"
+        },
+        "37": {
+          "rows": 126,
+          "values": 126,
+          "first": "1979-12-30T00:00:00",
+          "last": "1990-03-10T00:00:00"
+        },
+        "40": {
+          "rows": 118,
+          "values": 118,
+          "first": "1979-12-30T00:00:00",
+          "last": "1990-03-10T00:00:00"
+        },
+        "38": {
+          "rows": 119,
+          "values": 119,
+          "first": "1980-01-15T00:00:00",
+          "last": "1990-03-10T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 446,
+      "name": "Kiimasjärvi Etelälahti W 14:21",
+      "municipality": "Äänekoski",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 82,
+          "values": 82,
+          "first": "1977-11-20T00:00:00",
+          "last": "1984-04-20T00:00:00"
+        },
+        "37": {
+          "rows": 58,
+          "values": 58,
+          "first": "1977-12-15T00:00:00",
+          "last": "1984-04-10T00:00:00"
+        },
+        "38": {
+          "rows": 28,
+          "values": 28,
+          "first": "1977-12-15T00:00:00",
+          "last": "1984-04-10T00:00:00"
+        },
+        "40": {
+          "rows": 10,
+          "values": 10,
+          "first": "1984-01-20T00:00:00",
+          "last": "1984-04-20T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 447,
+      "name": "Karankajärvi Uodinsalmi W-As",
+      "municipality": "Saarijärvi",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 30,
+          "values": 30,
+          "first": "1979-12-30T00:00:00",
+          "last": "1985-02-28T00:00:00"
+        },
+        "37": {
+          "rows": 21,
+          "values": 21,
+          "first": "1980-02-29T00:00:00",
+          "last": "1985-02-28T00:00:00"
+        },
+        "40": {
+          "rows": 13,
+          "values": 13,
+          "first": "1980-02-29T00:00:00",
+          "last": "1983-12-30T00:00:00"
+        },
+        "38": {
+          "rows": 10,
+          "values": 10,
+          "first": "1981-12-30T00:00:00",
+          "last": "1985-02-28T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 448,
+      "name": "Hankavesi Pitkälahti W 14:36",
+      "municipality": "Rautalampi",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 846,
+          "values": 846,
+          "first": "1912-03-15T00:00:00",
+          "last": "1999-04-10T00:00:00"
+        },
+        "37": {
+          "rows": 289,
+          "values": 289,
+          "first": "1950-01-15T00:00:00",
+          "last": "1999-03-20T00:00:00"
+        },
+        "38": {
+          "rows": 216,
+          "values": 216,
+          "first": "1977-12-15T00:00:00",
+          "last": "1999-04-10T00:00:00"
+        },
+        "40": {
+          "rows": 143,
+          "values": 143,
+          "first": "1978-03-30T00:00:00",
+          "last": "1999-04-10T00:00:00"
+        },
+        "39": {
+          "rows": 72,
+          "values": 72,
+          "first": "1991-01-01T00:00:00",
+          "last": "1999-03-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 449,
+      "name": "Pielavesi, Säviä",
+      "municipality": "Pielavesi",
+      "status_id": 1,
+      "measurements": {
+        "41": {
+          "rows": 949,
+          "values": 949,
+          "first": "1912-03-15T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "37": {
+          "rows": 787,
+          "values": 787,
+          "first": "1912-12-15T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "38": {
+          "rows": 633,
+          "values": 633,
+          "first": "1978-01-15T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "40": {
+          "rows": 461,
+          "values": 461,
+          "first": "1979-12-30T00:00:00",
+          "last": "2014-04-10T00:00:00"
+        },
+        "39": {
+          "rows": 430,
+          "values": 430,
+          "first": "1990-11-30T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "112": {
+          "rows": 158,
+          "values": 158,
+          "first": "2015-01-10T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "113": {
+          "rows": 156,
+          "values": 156,
+          "first": "2015-01-20T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "114": {
+          "rows": 157,
+          "values": 157,
+          "first": "2015-01-20T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "43": {
+          "rows": 6,
+          "values": 6,
+          "first": "2019-11-30T00:00:00",
+          "last": "2026-03-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 450,
+      "name": "Iisvesi, Suonenjoki",
+      "municipality": "Suonenjoki",
+      "status_id": 1,
+      "measurements": {
+        "37": {
+          "rows": 949,
+          "values": 949,
+          "first": "1912-02-28T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "41": {
+          "rows": 1208,
+          "values": 1208,
+          "first": "1912-02-28T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "38": {
+          "rows": 677,
+          "values": 677,
+          "first": "1953-01-30T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "40": {
+          "rows": 461,
+          "values": 461,
+          "first": "1979-12-15T00:00:00",
+          "last": "2014-03-30T00:00:00"
+        },
+        "39": {
+          "rows": 425,
+          "values": 425,
+          "first": "1990-11-30T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "112": {
+          "rows": 143,
+          "values": 143,
+          "first": "2014-12-30T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "113": {
+          "rows": 136,
+          "values": 136,
+          "first": "2015-01-10T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "114": {
+          "rows": 122,
+          "values": 122,
+          "first": "2015-01-10T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "43": {
+          "rows": 5,
+          "values": 5,
+          "first": "2022-12-20T00:00:00",
+          "last": "2026-04-07T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 451,
+      "name": "Pieksänjärvi W 14:35",
+      "municipality": "Pieksämäki",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 40,
+          "values": 40,
+          "first": "1961-01-15T00:00:00",
+          "last": "1965-04-15T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 452,
+      "name": "Kiesimä Kiesimäntaipa W 14:34b",
+      "municipality": "Rautalampi",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 438,
+          "values": 438,
+          "first": "1961-01-15T00:00:00",
+          "last": "1999-04-20T00:00:00"
+        },
+        "37": {
+          "rows": 250,
+          "values": 250,
+          "first": "1978-02-15T00:00:00",
+          "last": "1999-03-30T00:00:00"
+        },
+        "38": {
+          "rows": 270,
+          "values": 270,
+          "first": "1979-12-15T00:00:00",
+          "last": "1999-04-20T00:00:00"
+        },
+        "40": {
+          "rows": 192,
+          "values": 192,
+          "first": "1980-01-15T00:00:00",
+          "last": "1999-03-30T00:00:00"
+        },
+        "39": {
+          "rows": 101,
+          "values": 101,
+          "first": "1990-11-30T00:00:00",
+          "last": "1999-04-10T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 453,
+      "name": "Pohjois-Konnevesi Kiesimäntaip",
+      "municipality": "Rautalampi",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 197,
+          "values": 197,
+          "first": "1961-01-30T00:00:00",
+          "last": "1992-02-20T00:00:00"
+        },
+        "37": {
+          "rows": 50,
+          "values": 50,
+          "first": "1978-02-28T00:00:00",
+          "last": "1992-02-20T00:00:00"
+        },
+        "38": {
+          "rows": 40,
+          "values": 40,
+          "first": "1979-12-15T00:00:00",
+          "last": "1992-02-20T00:00:00"
+        },
+        "40": {
+          "rows": 11,
+          "values": 11,
+          "first": "1980-04-15T00:00:00",
+          "last": "1992-02-20T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 454,
+      "name": "Rasvanki Kolu Ala W 14:30",
+      "municipality": "Tervo",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 329,
+          "values": 329,
+          "first": "1961-01-15T00:00:00",
+          "last": "1991-04-20T00:00:00"
+        },
+        "37": {
+          "rows": 169,
+          "values": 169,
+          "first": "1977-11-30T00:00:00",
+          "last": "1991-03-30T00:00:00"
+        },
+        "40": {
+          "rows": 159,
+          "values": 159,
+          "first": "1977-12-15T00:00:00",
+          "last": "1991-04-10T00:00:00"
+        },
+        "38": {
+          "rows": 159,
+          "values": 159,
+          "first": "1979-12-15T00:00:00",
+          "last": "1991-04-20T00:00:00"
+        },
+        "39": {
+          "rows": 11,
+          "values": 11,
+          "first": "1990-12-10T00:00:00",
+          "last": "1991-04-10T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 455,
+      "name": "Koivujärvi Halmeniemi W 14:25",
+      "municipality": "Pielavesi",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 96,
+          "values": 96,
+          "first": "1977-11-26T00:00:00",
+          "last": "1985-01-10T00:00:00"
+        },
+        "37": {
+          "rows": 69,
+          "values": 69,
+          "first": "1978-02-28T00:00:00",
+          "last": "1985-01-10T00:00:00"
+        },
+        "40": {
+          "rows": 38,
+          "values": 38,
+          "first": "1980-04-15T00:00:00",
+          "last": "1985-01-10T00:00:00"
+        },
+        "38": {
+          "rows": 5,
+          "values": 5,
+          "first": "1981-01-15T00:00:00",
+          "last": "1984-01-10T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 456,
+      "name": "Konnevesi, Näreselkä",
+      "municipality": "Konnevesi",
+      "status_id": 1,
+      "measurements": {
+        "37": {
+          "rows": 435,
+          "values": 435,
+          "first": "1985-01-10T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "38": {
+          "rows": 445,
+          "values": 445,
+          "first": "1985-01-10T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "40": {
+          "rows": 275,
+          "values": 275,
+          "first": "1985-01-10T00:00:00",
+          "last": "2014-04-01T00:00:00"
+        },
+        "41": {
+          "rows": 485,
+          "values": 485,
+          "first": "1985-01-10T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "39": {
+          "rows": 283,
+          "values": 283,
+          "first": "1990-12-20T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "112": {
+          "rows": 134,
+          "values": 134,
+          "first": "2015-01-09T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "113": {
+          "rows": 135,
+          "values": 135,
+          "first": "2015-01-09T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "114": {
+          "rows": 134,
+          "values": 134,
+          "first": "2015-01-09T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "43": {
+          "rows": 9,
+          "values": 9,
+          "first": "2018-11-30T00:00:00",
+          "last": "2026-03-31T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 457,
+      "name": "Jääsjärvi, Hartola",
+      "municipality": "Hartola",
+      "status_id": 1,
+      "measurements": {
+        "41": {
+          "rows": 747,
+          "values": 747,
+          "first": "1961-01-15T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "37": {
+          "rows": 562,
+          "values": 562,
+          "first": "1979-01-15T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "40": {
+          "rows": 406,
+          "values": 406,
+          "first": "1980-11-30T00:00:00",
+          "last": "2014-03-30T00:00:00"
+        },
+        "38": {
+          "rows": 586,
+          "values": 586,
+          "first": "1980-12-30T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "39": {
+          "rows": 286,
+          "values": 286,
+          "first": "1990-12-30T00:00:00",
+          "last": "2022-04-09T00:00:00"
+        },
+        "112": {
+          "rows": 120,
+          "values": 120,
+          "first": "2014-12-30T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "113": {
+          "rows": 120,
+          "values": 120,
+          "first": "2014-12-30T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "114": {
+          "rows": 122,
+          "values": 122,
+          "first": "2014-12-30T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "43": {
+          "rows": 13,
+          "values": 13,
+          "first": "2019-04-19T00:00:00",
+          "last": "2026-03-31T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 458,
+      "name": "Kyyvesi, Haukivuori",
+      "municipality": "Mikkeli",
+      "status_id": 1,
+      "measurements": {
+        "41": {
+          "rows": 862,
+          "values": 862,
+          "first": "1961-01-15T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "37": {
+          "rows": 532,
+          "values": 532,
+          "first": "1977-12-15T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "38": {
+          "rows": 535,
+          "values": 535,
+          "first": "1977-12-15T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "40": {
+          "rows": 349,
+          "values": 349,
+          "first": "1980-11-30T00:00:00",
+          "last": "2014-02-28T00:00:00"
+        },
+        "39": {
+          "rows": 337,
+          "values": 337,
+          "first": "1990-11-30T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "112": {
+          "rows": 137,
+          "values": 137,
+          "first": "2014-12-30T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "113": {
+          "rows": 137,
+          "values": 137,
+          "first": "2014-12-30T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "114": {
+          "rows": 137,
+          "values": 137,
+          "first": "2014-12-30T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "43": {
+          "rows": 19,
+          "values": 19,
+          "first": "2018-11-30T00:00:00",
+          "last": "2026-03-29T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 459,
+      "name": "Hirvensalmi W 14:78",
+      "municipality": "Hirvensalmi",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 64,
+          "values": 64,
+          "first": "1961-01-15T00:00:00",
+          "last": "1967-03-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 460,
+      "name": "Puulavesi Otava W 14:76",
+      "municipality": "Mikkeli",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 344,
+          "values": 344,
+          "first": "1961-01-15T00:00:00",
+          "last": "1990-12-30T00:00:00"
+        },
+        "37": {
+          "rows": 176,
+          "values": 176,
+          "first": "1977-12-15T00:00:00",
+          "last": "1990-12-30T00:00:00"
+        },
+        "38": {
+          "rows": 177,
+          "values": 177,
+          "first": "1977-12-15T00:00:00",
+          "last": "1990-12-30T00:00:00"
+        },
+        "40": {
+          "rows": 177,
+          "values": 177,
+          "first": "1977-12-15T00:00:00",
+          "last": "1990-12-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 461,
+      "name": "Tuusulanjärvi",
+      "municipality": "Järvenpää",
+      "status_id": 2,
+      "measurements": {
+        "37": {
+          "rows": 193,
+          "values": 193,
+          "first": "1986-01-10T00:00:00",
+          "last": "2002-03-20T00:00:00"
+        },
+        "38": {
+          "rows": 210,
+          "values": 210,
+          "first": "1986-01-10T00:00:00",
+          "last": "2002-03-20T00:00:00"
+        },
+        "40": {
+          "rows": 179,
+          "values": 179,
+          "first": "1986-01-10T00:00:00",
+          "last": "2002-03-20T00:00:00"
+        },
+        "41": {
+          "rows": 218,
+          "values": 218,
+          "first": "1986-01-10T00:00:00",
+          "last": "2002-04-10T00:00:00"
+        },
+        "39": {
+          "rows": 43,
+          "values": 43,
+          "first": "1992-11-25T00:00:00",
+          "last": "2000-04-10T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 462,
+      "name": "Palajärvi/palojärvi W 22:3",
+      "municipality": "Hollola",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 71,
+          "values": 71,
+          "first": "1961-01-15T00:00:00",
+          "last": "1968-04-15T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 463,
+      "name": "Lohjanjärvi Virkkala W 23:9",
+      "municipality": "Lohja",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 166,
+          "values": 166,
+          "first": "1971-01-15T00:00:00",
+          "last": "1989-11-20T00:00:00"
+        },
+        "40": {
+          "rows": 53,
+          "values": 53,
+          "first": "1980-12-30T00:00:00",
+          "last": "1989-11-20T00:00:00"
+        },
+        "37": {
+          "rows": 72,
+          "values": 72,
+          "first": "1981-01-15T00:00:00",
+          "last": "1989-11-20T00:00:00"
+        },
+        "38": {
+          "rows": 76,
+          "values": 76,
+          "first": "1981-01-15T00:00:00",
+          "last": "1989-11-20T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 464,
+      "name": "Sääksjärvi Observat. W 23:3a",
+      "municipality": "Nurmijärvi",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 261,
+          "values": 261,
+          "first": "1977-11-20T00:00:00",
+          "last": "1999-04-20T00:00:00"
+        },
+        "37": {
+          "rows": 210,
+          "values": 210,
+          "first": "1977-12-30T00:00:00",
+          "last": "1999-03-30T00:00:00"
+        },
+        "38": {
+          "rows": 238,
+          "values": 238,
+          "first": "1979-01-15T00:00:00",
+          "last": "1999-04-20T00:00:00"
+        },
+        "40": {
+          "rows": 141,
+          "values": 141,
+          "first": "1979-01-15T00:00:00",
+          "last": "1998-01-05T00:00:00"
+        },
+        "39": {
+          "rows": 42,
+          "values": 42,
+          "first": "1991-01-30T00:00:00",
+          "last": "1999-03-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 465,
+      "name": "Kirkkojärvi,Kiskonjoki",
+      "municipality": "Salo",
+      "status_id": 2,
+      "measurements": {
+        "37": {
+          "rows": 38,
+          "values": 38,
+          "first": "1991-01-20T00:00:00",
+          "last": "1994-12-30T00:00:00"
+        },
+        "38": {
+          "rows": 40,
+          "values": 40,
+          "first": "1991-01-20T00:00:00",
+          "last": "1994-12-30T00:00:00"
+        },
+        "39": {
+          "rows": 30,
+          "values": 30,
+          "first": "1991-01-20T00:00:00",
+          "last": "1994-12-30T00:00:00"
+        },
+        "40": {
+          "rows": 37,
+          "values": 37,
+          "first": "1991-01-20T00:00:00",
+          "last": "1994-12-30T00:00:00"
+        },
+        "41": {
+          "rows": 40,
+          "values": 40,
+          "first": "1991-01-20T00:00:00",
+          "last": "1994-12-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 466,
+      "name": "Littoistenjärvi",
+      "municipality": "Kaarina",
+      "status_id": 2,
+      "measurements": {
+        "37": {
+          "rows": 31,
+          "values": 31,
+          "first": "1991-01-20T00:00:00",
+          "last": "1994-03-30T00:00:00"
+        },
+        "38": {
+          "rows": 31,
+          "values": 31,
+          "first": "1991-01-20T00:00:00",
+          "last": "1994-03-30T00:00:00"
+        },
+        "39": {
+          "rows": 21,
+          "values": 21,
+          "first": "1991-01-20T00:00:00",
+          "last": "1994-03-30T00:00:00"
+        },
+        "40": {
+          "rows": 31,
+          "values": 31,
+          "first": "1991-01-20T00:00:00",
+          "last": "1994-03-30T00:00:00"
+        },
+        "41": {
+          "rows": 31,
+          "values": 31,
+          "first": "1991-01-20T00:00:00",
+          "last": "1994-03-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 467,
+      "name": "Aurajoki,Halinen W 28:7",
+      "municipality": "Turku",
+      "status_id": 2,
+      "measurements": {
+        "38": {
+          "rows": 26,
+          "values": 26,
+          "first": "1991-01-10T00:00:00",
+          "last": "1993-03-22T00:00:00"
+        },
+        "39": {
+          "rows": 11,
+          "values": 11,
+          "first": "1991-01-10T00:00:00",
+          "last": "1993-03-02T00:00:00"
+        },
+        "40": {
+          "rows": 20,
+          "values": 20,
+          "first": "1991-01-10T00:00:00",
+          "last": "1993-03-22T00:00:00"
+        },
+        "41": {
+          "rows": 26,
+          "values": 26,
+          "first": "1991-01-10T00:00:00",
+          "last": "1993-03-22T00:00:00"
+        },
+        "37": {
+          "rows": 16,
+          "values": 16,
+          "first": "1991-01-30T00:00:00",
+          "last": "1993-03-12T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 468,
+      "name": "Säkylän Pyhäjärvi Kauttua W-As",
+      "municipality": "Eura",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 82,
+          "values": 82,
+          "first": "1961-01-15T00:00:00",
+          "last": "1991-04-05T00:00:00"
+        },
+        "37": {
+          "rows": 13,
+          "values": 13,
+          "first": "1990-12-16T00:00:00",
+          "last": "1991-04-05T00:00:00"
+        },
+        "38": {
+          "rows": 10,
+          "values": 10,
+          "first": "1990-12-16T00:00:00",
+          "last": "1991-04-05T00:00:00"
+        },
+        "39": {
+          "rows": 1,
+          "values": 1,
+          "first": "1991-01-10T00:00:00",
+          "last": "1991-01-10T00:00:00"
+        },
+        "40": {
+          "rows": 1,
+          "values": 1,
+          "first": "1991-01-10T00:00:00",
+          "last": "1991-01-10T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 469,
+      "name": "Pyhäjärvi, Säkylä",
+      "municipality": "Eura",
+      "status_id": 1,
+      "measurements": {
+        "37": {
+          "rows": 283,
+          "values": 283,
+          "first": "1992-01-12T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "41": {
+          "rows": 367,
+          "values": 367,
+          "first": "1992-01-12T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "38": {
+          "rows": 322,
+          "values": 322,
+          "first": "1992-02-07T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "39": {
+          "rows": 15,
+          "values": 15,
+          "first": "1993-11-20T00:00:00",
+          "last": "2016-02-01T00:00:00"
+        },
+        "40": {
+          "rows": 112,
+          "values": 112,
+          "first": "1993-11-20T00:00:00",
+          "last": "2013-04-10T00:00:00"
+        },
+        "112": {
+          "rows": 102,
+          "values": 102,
+          "first": "2015-01-10T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "113": {
+          "rows": 101,
+          "values": 101,
+          "first": "2015-01-20T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "114": {
+          "rows": 100,
+          "values": 100,
+          "first": "2015-01-20T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "43": {
+          "rows": 20,
+          "values": 20,
+          "first": "2018-12-20T00:00:00",
+          "last": "2026-03-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 470,
+      "name": "Sääksjärvi, Kokemäki",
+      "municipality": "Kokemäki",
+      "status_id": 1,
+      "measurements": {
+        "37": {
+          "rows": 695,
+          "values": 695,
+          "first": "1912-01-15T00:00:00",
+          "last": "2026-03-09T00:00:00"
+        },
+        "41": {
+          "rows": 1066,
+          "values": 1066,
+          "first": "1912-01-15T00:00:00",
+          "last": "2026-03-09T00:00:00"
+        },
+        "38": {
+          "rows": 487,
+          "values": 487,
+          "first": "1980-01-30T00:00:00",
+          "last": "2026-03-09T00:00:00"
+        },
+        "40": {
+          "rows": 288,
+          "values": 288,
+          "first": "1980-12-30T00:00:00",
+          "last": "2014-03-20T00:00:00"
+        },
+        "39": {
+          "rows": 255,
+          "values": 255,
+          "first": "1991-01-10T00:00:00",
+          "last": "2026-03-09T00:00:00"
+        },
+        "112": {
+          "rows": 109,
+          "values": 109,
+          "first": "2015-01-10T00:00:00",
+          "last": "2026-03-09T00:00:00"
+        },
+        "113": {
+          "rows": 110,
+          "values": 110,
+          "first": "2015-01-10T00:00:00",
+          "last": "2026-03-09T00:00:00"
+        },
+        "114": {
+          "rows": 121,
+          "values": 121,
+          "first": "2015-01-10T00:00:00",
+          "last": "2026-03-09T00:00:00"
+        },
+        "43": {
+          "rows": 3,
+          "values": 3,
+          "first": "2020-02-07T00:00:00",
+          "last": "2026-03-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 471,
+      "name": "Pirkkalan Pyhäjärvi Pyynikki",
+      "municipality": "Tampere",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 184,
+          "values": 184,
+          "first": "1961-02-28T00:00:00",
+          "last": "1985-01-30T00:00:00"
+        },
+        "37": {
+          "rows": 52,
+          "values": 52,
+          "first": "1978-01-15T00:00:00",
+          "last": "1985-01-30T00:00:00"
+        },
+        "40": {
+          "rows": 34,
+          "values": 34,
+          "first": "1979-03-15T00:00:00",
+          "last": "1985-01-30T00:00:00"
+        },
+        "38": {
+          "rows": 42,
+          "values": 42,
+          "first": "1980-01-15T00:00:00",
+          "last": "1985-01-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 472,
+      "name": "Jalantijärvi Sotkia W 35:31",
+      "municipality": "Akaa",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 353,
+          "values": 353,
+          "first": "1961-01-15T00:00:00",
+          "last": "1999-03-30T00:00:00"
+        },
+        "37": {
+          "rows": 221,
+          "values": 221,
+          "first": "1977-12-15T00:00:00",
+          "last": "1999-03-30T00:00:00"
+        },
+        "38": {
+          "rows": 207,
+          "values": 207,
+          "first": "1980-11-30T00:00:00",
+          "last": "1999-03-30T00:00:00"
+        },
+        "40": {
+          "rows": 183,
+          "values": 183,
+          "first": "1982-01-20T00:00:00",
+          "last": "1999-02-10T00:00:00"
+        },
+        "39": {
+          "rows": 73,
+          "values": 73,
+          "first": "1991-01-10T00:00:00",
+          "last": "1999-03-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 473,
+      "name": "Näsijärvi, Naistenlahti, Tampere",
+      "municipality": "Tampere",
+      "status_id": 1,
+      "measurements": {
+        "37": {
+          "rows": 642,
+          "values": 642,
+          "first": "1912-01-15T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "41": {
+          "rows": 847,
+          "values": 847,
+          "first": "1912-01-15T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "38": {
+          "rows": 314,
+          "values": 314,
+          "first": "1951-01-15T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "40": {
+          "rows": 252,
+          "values": 252,
+          "first": "1979-12-30T00:00:00",
+          "last": "2014-03-31T00:00:00"
+        },
+        "39": {
+          "rows": 31,
+          "values": 31,
+          "first": "1991-01-30T00:00:00",
+          "last": "2021-12-30T00:00:00"
+        },
+        "112": {
+          "rows": 99,
+          "values": 99,
+          "first": "2015-01-12T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "113": {
+          "rows": 99,
+          "values": 99,
+          "first": "2015-01-12T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "114": {
+          "rows": 83,
+          "values": 83,
+          "first": "2015-01-12T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "43": {
+          "rows": 14,
+          "values": 14,
+          "first": "2019-04-10T00:00:00",
+          "last": "2026-03-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 474,
+      "name": "Palovesi, Murole",
+      "municipality": "Ruovesi",
+      "status_id": 1,
+      "measurements": {
+        "41": {
+          "rows": 737,
+          "values": 737,
+          "first": "1961-01-15T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "37": {
+          "rows": 527,
+          "values": 527,
+          "first": "1977-12-30T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "38": {
+          "rows": 529,
+          "values": 529,
+          "first": "1977-12-30T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "40": {
+          "rows": 409,
+          "values": 409,
+          "first": "1977-12-30T00:00:00",
+          "last": "2014-03-20T00:00:00"
+        },
+        "39": {
+          "rows": 330,
+          "values": 330,
+          "first": "1990-11-30T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "112": {
+          "rows": 97,
+          "values": 97,
+          "first": "2014-12-30T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "113": {
+          "rows": 97,
+          "values": 97,
+          "first": "2014-12-30T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "114": {
+          "rows": 106,
+          "values": 106,
+          "first": "2014-12-30T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "43": {
+          "rows": 21,
+          "values": 21,
+          "first": "2018-12-20T00:00:00",
+          "last": "2026-03-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 475,
+      "name": "Näsiselkä Aittolahden Suu",
+      "municipality": "Tampere",
+      "status_id": 2,
+      "measurements": {
+        "37": {
+          "rows": 42,
+          "values": 42,
+          "first": "1981-02-15T00:00:00",
+          "last": "1984-04-20T00:00:00"
+        },
+        "38": {
+          "rows": 42,
+          "values": 42,
+          "first": "1981-02-15T00:00:00",
+          "last": "1984-04-20T00:00:00"
+        },
+        "40": {
+          "rows": 37,
+          "values": 37,
+          "first": "1981-02-15T00:00:00",
+          "last": "1984-04-20T00:00:00"
+        },
+        "41": {
+          "rows": 42,
+          "values": 42,
+          "first": "1981-02-15T00:00:00",
+          "last": "1984-04-20T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 476,
+      "name": "Valkeekivenlahti Siivikkala",
+      "municipality": "Ylöjärvi",
+      "status_id": 2,
+      "measurements": {
+        "37": {
+          "rows": 68,
+          "values": 68,
+          "first": "1985-01-10T00:00:00",
+          "last": "1990-03-20T00:00:00"
+        },
+        "38": {
+          "rows": 72,
+          "values": 72,
+          "first": "1985-01-10T00:00:00",
+          "last": "1990-03-30T00:00:00"
+        },
+        "41": {
+          "rows": 72,
+          "values": 72,
+          "first": "1985-01-10T00:00:00",
+          "last": "1990-03-30T00:00:00"
+        },
+        "40": {
+          "rows": 54,
+          "values": 54,
+          "first": "1986-01-10T00:00:00",
+          "last": "1990-03-10T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 477,
+      "name": "Näsijärvi, Kyrönlahti",
+      "municipality": "Ylöjärvi",
+      "status_id": 2,
+      "measurements": {
+        "37": {
+          "rows": 180,
+          "values": 180,
+          "first": "1992-02-10T00:00:00",
+          "last": "2013-04-20T00:00:00"
+        },
+        "38": {
+          "rows": 202,
+          "values": 202,
+          "first": "1992-02-10T00:00:00",
+          "last": "2013-04-20T00:00:00"
+        },
+        "39": {
+          "rows": 158,
+          "values": 158,
+          "first": "1992-02-10T00:00:00",
+          "last": "2013-04-10T00:00:00"
+        },
+        "40": {
+          "rows": 176,
+          "values": 176,
+          "first": "1992-02-10T00:00:00",
+          "last": "2013-04-20T00:00:00"
+        },
+        "41": {
+          "rows": 215,
+          "values": 215,
+          "first": "1992-02-10T00:00:00",
+          "last": "2013-04-20T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 478,
+      "name": "Paloselkä Vilppula W 35:59",
+      "municipality": "Mänttä-Vilppula",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 304,
+          "values": 304,
+          "first": "1961-01-15T00:00:00",
+          "last": "1990-03-20T00:00:00"
+        },
+        "37": {
+          "rows": 131,
+          "values": 131,
+          "first": "1977-12-30T00:00:00",
+          "last": "1990-03-20T00:00:00"
+        },
+        "38": {
+          "rows": 132,
+          "values": 132,
+          "first": "1978-12-15T00:00:00",
+          "last": "1990-03-20T00:00:00"
+        },
+        "40": {
+          "rows": 111,
+          "values": 111,
+          "first": "1979-01-30T00:00:00",
+          "last": "1990-02-20T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 479,
+      "name": "Kitusjärvi, Virrat",
+      "municipality": "Virrat",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 708,
+          "values": 708,
+          "first": "1961-01-15T00:00:00",
+          "last": "2015-04-10T00:00:00"
+        },
+        "37": {
+          "rows": 520,
+          "values": 520,
+          "first": "1977-12-15T00:00:00",
+          "last": "2015-03-30T00:00:00"
+        },
+        "38": {
+          "rows": 515,
+          "values": 515,
+          "first": "1977-12-15T00:00:00",
+          "last": "2015-03-30T00:00:00"
+        },
+        "40": {
+          "rows": 363,
+          "values": 363,
+          "first": "1979-12-15T00:00:00",
+          "last": "2014-03-30T00:00:00"
+        },
+        "39": {
+          "rows": 276,
+          "values": 276,
+          "first": "1990-11-30T00:00:00",
+          "last": "2015-03-30T00:00:00"
+        },
+        "112": {
+          "rows": 8,
+          "values": 8,
+          "first": "2015-01-09T00:00:00",
+          "last": "2015-03-30T00:00:00"
+        },
+        "113": {
+          "rows": 8,
+          "values": 8,
+          "first": "2015-01-09T00:00:00",
+          "last": "2015-03-30T00:00:00"
+        },
+        "114": {
+          "rows": 8,
+          "values": 8,
+          "first": "2015-01-09T00:00:00",
+          "last": "2015-03-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 480,
+      "name": "Kyrösjärvi Ikaalinen W 35:82",
+      "municipality": "Ikaalinen",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 246,
+          "values": 246,
+          "first": "1961-01-15T00:00:00",
+          "last": "1993-04-10T00:00:00"
+        },
+        "37": {
+          "rows": 117,
+          "values": 117,
+          "first": "1978-01-30T00:00:00",
+          "last": "1993-03-13T00:00:00"
+        },
+        "38": {
+          "rows": 118,
+          "values": 118,
+          "first": "1980-12-30T00:00:00",
+          "last": "1993-04-10T00:00:00"
+        },
+        "40": {
+          "rows": 89,
+          "values": 89,
+          "first": "1980-12-30T00:00:00",
+          "last": "1993-01-23T00:00:00"
+        },
+        "39": {
+          "rows": 10,
+          "values": 10,
+          "first": "1990-12-30T00:00:00",
+          "last": "1993-04-10T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 481,
+      "name": "Kaijanselkä Kolho W 35:55",
+      "municipality": "Mänttä-Vilppula",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 284,
+          "values": 284,
+          "first": "1961-01-15T00:00:00",
+          "last": "1995-04-10T00:00:00"
+        },
+        "37": {
+          "rows": 171,
+          "values": 171,
+          "first": "1977-12-30T00:00:00",
+          "last": "1995-04-10T00:00:00"
+        },
+        "40": {
+          "rows": 138,
+          "values": 138,
+          "first": "1979-03-15T00:00:00",
+          "last": "1995-04-10T00:00:00"
+        },
+        "38": {
+          "rows": 168,
+          "values": 168,
+          "first": "1980-12-15T00:00:00",
+          "last": "1995-04-10T00:00:00"
+        },
+        "39": {
+          "rows": 32,
+          "values": 32,
+          "first": "1990-12-30T00:00:00",
+          "last": "1995-04-10T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 482,
+      "name": "Paloselkä,Vilppula W 35:59",
+      "municipality": "Mänttä-Vilppula",
+      "status_id": 2,
+      "measurements": {
+        "37": {
+          "rows": 27,
+          "values": 27,
+          "first": "1990-11-30T00:00:00",
+          "last": "1992-04-10T00:00:00"
+        },
+        "38": {
+          "rows": 27,
+          "values": 27,
+          "first": "1990-11-30T00:00:00",
+          "last": "1992-04-10T00:00:00"
+        },
+        "39": {
+          "rows": 13,
+          "values": 13,
+          "first": "1990-11-30T00:00:00",
+          "last": "1991-03-30T00:00:00"
+        },
+        "41": {
+          "rows": 27,
+          "values": 27,
+          "first": "1990-11-30T00:00:00",
+          "last": "1992-04-10T00:00:00"
+        },
+        "40": {
+          "rows": 20,
+          "values": 20,
+          "first": "1991-01-30T00:00:00",
+          "last": "1992-04-10T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 483,
+      "name": "Sinerväjärvi Multia W 35:52",
+      "municipality": "Multia",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 132,
+          "values": 132,
+          "first": "1977-11-27T00:00:00",
+          "last": "1988-04-20T00:00:00"
+        },
+        "38": {
+          "rows": 97,
+          "values": 97,
+          "first": "1980-11-30T00:00:00",
+          "last": "1988-04-20T00:00:00"
+        },
+        "40": {
+          "rows": 82,
+          "values": 82,
+          "first": "1980-11-30T00:00:00",
+          "last": "1988-04-20T00:00:00"
+        },
+        "37": {
+          "rows": 96,
+          "values": 96,
+          "first": "1980-12-15T00:00:00",
+          "last": "1988-04-10T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 484,
+      "name": "Kuoresalmi W 35:5a",
+      "municipality": "Orivesi",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 35,
+          "values": 35,
+          "first": "1961-01-15T00:00:00",
+          "last": "1968-12-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 485,
+      "name": "Kukkia",
+      "municipality": "Pälkäne",
+      "status_id": 2,
+      "measurements": {
+        "37": {
+          "rows": 284,
+          "values": 284,
+          "first": "1922-02-20T00:00:00",
+          "last": "1999-04-10T00:00:00"
+        },
+        "38": {
+          "rows": 269,
+          "values": 269,
+          "first": "1922-02-20T00:00:00",
+          "last": "2001-12-16T00:00:00"
+        },
+        "40": {
+          "rows": 267,
+          "values": 267,
+          "first": "1922-02-20T00:00:00",
+          "last": "1999-04-10T00:00:00"
+        },
+        "41": {
+          "rows": 467,
+          "values": 467,
+          "first": "1922-02-20T00:00:00",
+          "last": "2001-12-16T00:00:00"
+        },
+        "39": {
+          "rows": 103,
+          "values": 103,
+          "first": "1990-12-10T00:00:00",
+          "last": "1999-04-10T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 486,
+      "name": "Längelmävesi, Kaivanto",
+      "municipality": "Kangasala",
+      "status_id": 1,
+      "measurements": {
+        "41": {
+          "rows": 513,
+          "values": 513,
+          "first": "1977-12-15T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "37": {
+          "rows": 476,
+          "values": 476,
+          "first": "1978-02-15T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "38": {
+          "rows": 477,
+          "values": 477,
+          "first": "1979-02-15T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "40": {
+          "rows": 169,
+          "values": 169,
+          "first": "1979-02-15T00:00:00",
+          "last": "2014-03-10T00:00:00"
+        },
+        "39": {
+          "rows": 290,
+          "values": 290,
+          "first": "1990-11-30T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "112": {
+          "rows": 89,
+          "values": 89,
+          "first": "2015-01-10T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "113": {
+          "rows": 90,
+          "values": 90,
+          "first": "2015-01-10T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "114": {
+          "rows": 86,
+          "values": 86,
+          "first": "2015-01-10T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "43": {
+          "rows": 22,
+          "values": 22,
+          "first": "2018-12-15T00:00:00",
+          "last": "2026-03-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 487,
+      "name": "Pääjärvi, Lammi",
+      "municipality": "Hämeenlinna",
+      "status_id": 1,
+      "measurements": {
+        "37": {
+          "rows": 397,
+          "values": 397,
+          "first": "1978-01-15T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "41": {
+          "rows": 477,
+          "values": 477,
+          "first": "1978-01-15T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "38": {
+          "rows": 431,
+          "values": 431,
+          "first": "1978-12-15T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "40": {
+          "rows": 252,
+          "values": 252,
+          "first": "1979-01-30T00:00:00",
+          "last": "2014-03-28T00:00:00"
+        },
+        "39": {
+          "rows": 328,
+          "values": 328,
+          "first": "1990-01-30T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "112": {
+          "rows": 116,
+          "values": 116,
+          "first": "2014-12-30T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "113": {
+          "rows": 116,
+          "values": 116,
+          "first": "2014-12-30T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "114": {
+          "rows": 116,
+          "values": 116,
+          "first": "2014-12-30T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "43": {
+          "rows": 18,
+          "values": 18,
+          "first": "2018-12-20T00:00:00",
+          "last": "2026-03-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 488,
+      "name": "Kernaalanjärvi W 35:24",
+      "municipality": "Janakkala",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 59,
+          "values": 59,
+          "first": "1961-01-15T00:00:00",
+          "last": "1968-02-29T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 489,
+      "name": "Haapaniemenjärvi Irjala W-As",
+      "municipality": "Janakkala",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 288,
+          "values": 288,
+          "first": "1961-01-15T00:00:00",
+          "last": "1989-03-30T00:00:00"
+        },
+        "37": {
+          "rows": 123,
+          "values": 123,
+          "first": "1977-12-30T00:00:00",
+          "last": "1989-03-30T00:00:00"
+        },
+        "40": {
+          "rows": 92,
+          "values": 92,
+          "first": "1979-01-30T00:00:00",
+          "last": "1989-01-10T00:00:00"
+        },
+        "38": {
+          "rows": 117,
+          "values": 117,
+          "first": "1980-01-30T00:00:00",
+          "last": "1989-03-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 490,
+      "name": "Pääjärvi Etola W 35:18",
+      "municipality": "Hollola",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 140,
+          "values": 140,
+          "first": "1977-11-30T00:00:00",
+          "last": "1990-03-30T00:00:00"
+        },
+        "37": {
+          "rows": 119,
+          "values": 119,
+          "first": "1978-01-15T00:00:00",
+          "last": "1990-03-10T00:00:00"
+        },
+        "38": {
+          "rows": 127,
+          "values": 127,
+          "first": "1978-12-15T00:00:00",
+          "last": "1990-03-30T00:00:00"
+        },
+        "40": {
+          "rows": 101,
+          "values": 101,
+          "first": "1979-01-30T00:00:00",
+          "last": "1990-03-10T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 491,
+      "name": "Kuivajärvi, Saari, Tammela",
+      "municipality": "Tammela",
+      "status_id": 1,
+      "measurements": {
+        "41": {
+          "rows": 744,
+          "values": 744,
+          "first": "1961-01-15T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "37": {
+          "rows": 505,
+          "values": 505,
+          "first": "1978-01-15T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "38": {
+          "rows": 407,
+          "values": 407,
+          "first": "1979-01-15T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "40": {
+          "rows": 341,
+          "values": 341,
+          "first": "1982-12-09T00:00:00",
+          "last": "2014-03-20T00:00:00"
+        },
+        "39": {
+          "rows": 358,
+          "values": 358,
+          "first": "1990-12-10T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "112": {
+          "rows": 113,
+          "values": 113,
+          "first": "2014-12-30T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "113": {
+          "rows": 113,
+          "values": 113,
+          "first": "2014-12-30T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "114": {
+          "rows": 113,
+          "values": 113,
+          "first": "2014-12-30T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "43": {
+          "rows": 19,
+          "values": 19,
+          "first": "2018-11-30T00:00:00",
+          "last": "2026-03-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 492,
+      "name": "Seinäjärvi Tammenlahti W 42:4b",
+      "municipality": "Kurikka",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 40,
+          "values": 40,
+          "first": "1977-11-21T00:00:00",
+          "last": "1982-12-30T00:00:00"
+        },
+        "37": {
+          "rows": 34,
+          "values": 34,
+          "first": "1978-01-15T00:00:00",
+          "last": "1982-12-30T00:00:00"
+        },
+        "38": {
+          "rows": 25,
+          "values": 25,
+          "first": "1980-11-15T00:00:00",
+          "last": "1982-12-30T00:00:00"
+        },
+        "40": {
+          "rows": 24,
+          "values": 24,
+          "first": "1980-11-30T00:00:00",
+          "last": "1982-12-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 493,
+      "name": "Lappajärvi, Halkosaari",
+      "municipality": "Lappajärvi",
+      "status_id": 1,
+      "measurements": {
+        "41": {
+          "rows": 821,
+          "values": 821,
+          "first": "1961-01-15T00:00:00",
+          "last": "2026-03-28T00:00:00"
+        },
+        "37": {
+          "rows": 517,
+          "values": 517,
+          "first": "1977-11-30T00:00:00",
+          "last": "2026-03-28T00:00:00"
+        },
+        "40": {
+          "rows": 281,
+          "values": 281,
+          "first": "1979-02-28T00:00:00",
+          "last": "2014-03-28T00:00:00"
+        },
+        "38": {
+          "rows": 520,
+          "values": 520,
+          "first": "1979-12-30T00:00:00",
+          "last": "2026-03-28T00:00:00"
+        },
+        "39": {
+          "rows": 266,
+          "values": 266,
+          "first": "1990-12-10T00:00:00",
+          "last": "2025-03-19T00:00:00"
+        },
+        "112": {
+          "rows": 114,
+          "values": 114,
+          "first": "2015-01-09T00:00:00",
+          "last": "2026-03-28T00:00:00"
+        },
+        "113": {
+          "rows": 106,
+          "values": 106,
+          "first": "2015-01-09T00:00:00",
+          "last": "2026-03-28T00:00:00"
+        },
+        "114": {
+          "rows": 130,
+          "values": 130,
+          "first": "2015-01-09T00:00:00",
+          "last": "2026-03-28T00:00:00"
+        },
+        "43": {
+          "rows": 21,
+          "values": 21,
+          "first": "2018-11-29T00:00:00",
+          "last": "2026-11-27T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 494,
+      "name": "Ullavanjärvi",
+      "municipality": "Kokkola",
+      "status_id": 2,
+      "measurements": {
+        "37": {
+          "rows": 179,
+          "values": 179,
+          "first": "1981-03-15T00:00:00",
+          "last": "1995-04-10T00:00:00"
+        },
+        "38": {
+          "rows": 185,
+          "values": 185,
+          "first": "1981-03-15T00:00:00",
+          "last": "1995-04-10T00:00:00"
+        },
+        "40": {
+          "rows": 115,
+          "values": 115,
+          "first": "1981-03-15T00:00:00",
+          "last": "1994-04-10T00:00:00"
+        },
+        "41": {
+          "rows": 185,
+          "values": 185,
+          "first": "1981-03-15T00:00:00",
+          "last": "1995-04-10T00:00:00"
+        },
+        "39": {
+          "rows": 15,
+          "values": 15,
+          "first": "1993-11-20T00:00:00",
+          "last": "1994-04-10T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 495,
+      "name": "Lestijärvi, Niskankorpi",
+      "municipality": "Lestijärvi",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 590,
+          "values": 590,
+          "first": "1978-11-21T00:00:00",
+          "last": "2019-04-10T00:00:00"
+        },
+        "37": {
+          "rows": 564,
+          "values": 564,
+          "first": "1978-12-30T00:00:00",
+          "last": "2019-04-10T00:00:00"
+        },
+        "38": {
+          "rows": 534,
+          "values": 534,
+          "first": "1980-12-30T00:00:00",
+          "last": "2019-03-30T00:00:00"
+        },
+        "40": {
+          "rows": 458,
+          "values": 458,
+          "first": "1980-12-30T00:00:00",
+          "last": "2014-04-10T00:00:00"
+        },
+        "39": {
+          "rows": 369,
+          "values": 369,
+          "first": "1990-11-20T00:00:00",
+          "last": "2019-03-30T00:00:00"
+        },
+        "112": {
+          "rows": 55,
+          "values": 55,
+          "first": "2014-12-10T00:00:00",
+          "last": "2019-02-10T00:00:00"
+        },
+        "113": {
+          "rows": 55,
+          "values": 55,
+          "first": "2014-12-10T00:00:00",
+          "last": "2019-02-10T00:00:00"
+        },
+        "114": {
+          "rows": 56,
+          "values": 56,
+          "first": "2014-12-10T00:00:00",
+          "last": "2019-02-10T00:00:00"
+        },
+        "43": {
+          "rows": 3,
+          "values": 3,
+          "first": "2018-11-30T00:00:00",
+          "last": "2019-04-20T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 496,
+      "name": "Lestijärvi Kk",
+      "municipality": "Lestijärvi",
+      "status_id": 2,
+      "measurements": {
+        "37": {
+          "rows": 67,
+          "values": 67,
+          "first": "1986-01-30T00:00:00",
+          "last": "1990-03-30T00:00:00"
+        },
+        "38": {
+          "rows": 67,
+          "values": 67,
+          "first": "1986-01-30T00:00:00",
+          "last": "1990-03-30T00:00:00"
+        },
+        "40": {
+          "rows": 67,
+          "values": 67,
+          "first": "1986-01-30T00:00:00",
+          "last": "1990-03-30T00:00:00"
+        },
+        "41": {
+          "rows": 67,
+          "values": 67,
+          "first": "1986-01-30T00:00:00",
+          "last": "1990-03-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 497,
+      "name": "Lestijoki Jämsä",
+      "municipality": "Toholampi",
+      "status_id": 2,
+      "measurements": {
+        "37": {
+          "rows": 82,
+          "values": 82,
+          "first": "1983-11-20T00:00:00",
+          "last": "1995-03-30T00:00:00"
+        },
+        "38": {
+          "rows": 82,
+          "values": 82,
+          "first": "1983-11-20T00:00:00",
+          "last": "1995-03-30T00:00:00"
+        },
+        "40": {
+          "rows": 67,
+          "values": 67,
+          "first": "1983-11-20T00:00:00",
+          "last": "1994-03-10T00:00:00"
+        },
+        "41": {
+          "rows": 82,
+          "values": 82,
+          "first": "1983-11-20T00:00:00",
+          "last": "1995-03-30T00:00:00"
+        },
+        "39": {
+          "rows": 23,
+          "values": 23,
+          "first": "1993-02-11T00:00:00",
+          "last": "1995-03-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 498,
+      "name": "Haapajärvi",
+      "municipality": "Haapajärvi",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 53,
+          "values": 53,
+          "first": "1977-11-29T00:00:00",
+          "last": "1983-03-30T00:00:00"
+        },
+        "37": {
+          "rows": 48,
+          "values": 48,
+          "first": "1977-11-30T00:00:00",
+          "last": "1983-03-30T00:00:00"
+        },
+        "38": {
+          "rows": 25,
+          "values": 25,
+          "first": "1979-11-30T00:00:00",
+          "last": "1983-03-15T00:00:00"
+        },
+        "40": {
+          "rows": 28,
+          "values": 28,
+          "first": "1979-11-30T00:00:00",
+          "last": "1983-03-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 499,
+      "name": "Kalajoki Ylivieska W 53:6",
+      "municipality": "Ylivieska",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 152,
+          "values": 152,
+          "first": "1961-01-15T00:00:00",
+          "last": "1977-04-15T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 500,
+      "name": "Pyhäjärvi, Pyhäsalmi",
+      "municipality": "Pyhäjärvi",
+      "status_id": 1,
+      "measurements": {
+        "41": {
+          "rows": 814,
+          "values": 814,
+          "first": "1961-01-15T00:00:00",
+          "last": "2026-03-30T00:00:00"
+        },
+        "37": {
+          "rows": 567,
+          "values": 567,
+          "first": "1977-11-30T00:00:00",
+          "last": "2026-03-30T00:00:00"
+        },
+        "40": {
+          "rows": 155,
+          "values": 155,
+          "first": "1977-11-30T00:00:00",
+          "last": "2012-04-20T00:00:00"
+        },
+        "38": {
+          "rows": 591,
+          "values": 591,
+          "first": "1980-11-30T00:00:00",
+          "last": "2026-03-30T00:00:00"
+        },
+        "39": {
+          "rows": 339,
+          "values": 339,
+          "first": "1990-11-30T00:00:00",
+          "last": "2026-03-09T00:00:00"
+        },
+        "112": {
+          "rows": 45,
+          "values": 45,
+          "first": "2015-01-11T00:00:00",
+          "last": "2025-12-30T00:00:00"
+        },
+        "113": {
+          "rows": 47,
+          "values": 47,
+          "first": "2015-01-19T00:00:00",
+          "last": "2026-03-09T00:00:00"
+        },
+        "114": {
+          "rows": 36,
+          "values": 36,
+          "first": "2015-01-19T00:00:00",
+          "last": "2025-12-30T00:00:00"
+        },
+        "43": {
+          "rows": 1,
+          "values": 1,
+          "first": "2021-04-20T00:00:00",
+          "last": "2021-04-20T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 501,
+      "name": "Pyhäjärvi Pyhäsalmi B W 54:1",
+      "municipality": "Pyhäjärvi",
+      "status_id": 2,
+      "measurements": {
+        "37": {
+          "rows": 1,
+          "values": 1,
+          "first": "1989-03-30T00:00:00",
+          "last": "1989-03-30T00:00:00"
+        },
+        "41": {
+          "rows": 2,
+          "values": 2,
+          "first": "1989-03-30T00:00:00",
+          "last": "1989-04-10T00:00:00"
+        },
+        "38": {
+          "rows": 1,
+          "values": 1,
+          "first": "1989-04-10T00:00:00",
+          "last": "1989-04-10T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 502,
+      "name": "Pyhäjoki Uimussuvanto",
+      "municipality": "Pyhäjoki",
+      "status_id": 2,
+      "measurements": {
+        "37": {
+          "rows": 132,
+          "values": 132,
+          "first": "1983-11-30T00:00:00",
+          "last": "1995-03-30T00:00:00"
+        },
+        "38": {
+          "rows": 135,
+          "values": 135,
+          "first": "1983-11-30T00:00:00",
+          "last": "1995-03-30T00:00:00"
+        },
+        "41": {
+          "rows": 135,
+          "values": 135,
+          "first": "1983-11-30T00:00:00",
+          "last": "1995-03-30T00:00:00"
+        },
+        "40": {
+          "rows": 109,
+          "values": 109,
+          "first": "1983-12-20T00:00:00",
+          "last": "1994-03-30T00:00:00"
+        },
+        "39": {
+          "rows": 46,
+          "values": 46,
+          "first": "1990-11-23T00:00:00",
+          "last": "1995-03-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 503,
+      "name": "Oulujärvi, Manamansalo",
+      "municipality": "Vaala",
+      "status_id": 1,
+      "measurements": {
+        "41": {
+          "rows": 815,
+          "values": 815,
+          "first": "1969-12-15T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "37": {
+          "rows": 645,
+          "values": 645,
+          "first": "1977-12-15T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "40": {
+          "rows": 469,
+          "values": 469,
+          "first": "1979-03-15T00:00:00",
+          "last": "2014-03-20T00:00:00"
+        },
+        "38": {
+          "rows": 658,
+          "values": 658,
+          "first": "1979-12-15T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "39": {
+          "rows": 466,
+          "values": 466,
+          "first": "1990-12-10T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "112": {
+          "rows": 171,
+          "values": 171,
+          "first": "2014-12-23T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "113": {
+          "rows": 171,
+          "values": 171,
+          "first": "2014-12-23T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "114": {
+          "rows": 170,
+          "values": 170,
+          "first": "2014-12-23T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "43": {
+          "rows": 29,
+          "values": 29,
+          "first": "2018-11-26T00:00:00",
+          "last": "2026-03-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 504,
+      "name": "Hyrynjärvi Hyrynsalmi W 59:6a",
+      "municipality": "Hyrynsalmi",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 95,
+          "values": 95,
+          "first": "1977-10-16T00:00:00",
+          "last": "1987-01-30T00:00:00"
+        },
+        "37": {
+          "rows": 85,
+          "values": 85,
+          "first": "1978-02-15T00:00:00",
+          "last": "1987-01-30T00:00:00"
+        },
+        "38": {
+          "rows": 84,
+          "values": 84,
+          "first": "1979-11-30T00:00:00",
+          "last": "1987-01-30T00:00:00"
+        },
+        "40": {
+          "rows": 61,
+          "values": 61,
+          "first": "1979-11-30T00:00:00",
+          "last": "1986-04-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 505,
+      "name": "Vuokkijärvi Sanki W 59:4",
+      "municipality": "Suomussalmi",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 42,
+          "values": 42,
+          "first": "1961-01-15T00:00:00",
+          "last": "1965-02-28T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 506,
+      "name": "Lammasjärvi, Kuhmo",
+      "municipality": "Kuhmo",
+      "status_id": 1,
+      "measurements": {
+        "41": {
+          "rows": 810,
+          "values": 810,
+          "first": "1961-12-15T00:00:00",
+          "last": "2026-03-30T00:00:00"
+        },
+        "37": {
+          "rows": 593,
+          "values": 593,
+          "first": "1977-11-30T00:00:00",
+          "last": "2026-03-30T00:00:00"
+        },
+        "40": {
+          "rows": 387,
+          "values": 387,
+          "first": "1979-02-15T00:00:00",
+          "last": "2014-04-16T00:00:00"
+        },
+        "38": {
+          "rows": 578,
+          "values": 578,
+          "first": "1979-11-30T00:00:00",
+          "last": "2026-03-30T00:00:00"
+        },
+        "39": {
+          "rows": 339,
+          "values": 339,
+          "first": "1990-11-10T00:00:00",
+          "last": "2026-03-30T00:00:00"
+        },
+        "112": {
+          "rows": 160,
+          "values": 160,
+          "first": "2014-11-30T00:00:00",
+          "last": "2026-03-30T00:00:00"
+        },
+        "113": {
+          "rows": 160,
+          "values": 160,
+          "first": "2014-11-30T00:00:00",
+          "last": "2026-03-30T00:00:00"
+        },
+        "114": {
+          "rows": 169,
+          "values": 169,
+          "first": "2014-11-30T00:00:00",
+          "last": "2026-03-30T00:00:00"
+        },
+        "43": {
+          "rows": 27,
+          "values": 27,
+          "first": "2018-11-30T00:00:00",
+          "last": "2026-11-20T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 507,
+      "name": "Kiiminkijoki Haukipuda W 60:4a",
+      "municipality": "Oulu",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 296,
+          "values": 296,
+          "first": "1961-01-30T00:00:00",
+          "last": "1995-02-28T00:00:00"
+        },
+        "37": {
+          "rows": 147,
+          "values": 147,
+          "first": "1977-12-30T00:00:00",
+          "last": "1995-02-28T00:00:00"
+        },
+        "38": {
+          "rows": 142,
+          "values": 142,
+          "first": "1978-12-15T00:00:00",
+          "last": "1995-02-28T00:00:00"
+        },
+        "40": {
+          "rows": 132,
+          "values": 132,
+          "first": "1983-12-10T00:00:00",
+          "last": "1995-02-28T00:00:00"
+        },
+        "39": {
+          "rows": 39,
+          "values": 39,
+          "first": "1990-11-30T00:00:00",
+          "last": "1995-01-10T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 508,
+      "name": "Iijoki Kipinä W 61:14",
+      "municipality": "Pudasjärvi",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 64,
+          "values": 64,
+          "first": "1961-01-15T00:00:00",
+          "last": "1967-04-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 509,
+      "name": "Tyräjärvi, Tyrämäki",
+      "municipality": "Taivalkoski",
+      "status_id": 1,
+      "measurements": {
+        "37": {
+          "rows": 805,
+          "values": 805,
+          "first": "1977-12-30T00:00:00",
+          "last": "2026-04-10T00:00:00"
+        },
+        "41": {
+          "rows": 862,
+          "values": 862,
+          "first": "1977-12-30T00:00:00",
+          "last": "2026-04-10T00:00:00"
+        },
+        "40": {
+          "rows": 590,
+          "values": 590,
+          "first": "1979-02-28T00:00:00",
+          "last": "2014-04-30T00:00:00"
+        },
+        "38": {
+          "rows": 779,
+          "values": 779,
+          "first": "1980-04-15T00:00:00",
+          "last": "2026-04-10T00:00:00"
+        },
+        "39": {
+          "rows": 561,
+          "values": 561,
+          "first": "1990-11-10T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "112": {
+          "rows": 194,
+          "values": 194,
+          "first": "2014-11-10T00:00:00",
+          "last": "2026-04-10T00:00:00"
+        },
+        "113": {
+          "rows": 194,
+          "values": 194,
+          "first": "2014-11-10T00:00:00",
+          "last": "2026-04-10T00:00:00"
+        },
+        "114": {
+          "rows": 194,
+          "values": 194,
+          "first": "2014-11-10T00:00:00",
+          "last": "2026-04-10T00:00:00"
+        },
+        "43": {
+          "rows": 11,
+          "values": 11,
+          "first": "2019-05-10T00:00:00",
+          "last": "2026-04-20T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 510,
+      "name": "Koitijärvi Koitiharju W 61:4",
+      "municipality": "Taivalkoski",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 96,
+          "values": 96,
+          "first": "1961-01-15T00:00:00",
+          "last": "1971-12-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 511,
+      "name": "Oijärvi Matilanjärvi W 63:1",
+      "municipality": "Ii",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 292,
+          "values": 292,
+          "first": "1961-01-15T00:00:00",
+          "last": "1984-02-29T00:00:00"
+        },
+        "37": {
+          "rows": 89,
+          "values": 89,
+          "first": "1977-12-30T00:00:00",
+          "last": "1984-02-29T00:00:00"
+        },
+        "38": {
+          "rows": 61,
+          "values": 61,
+          "first": "1980-03-30T00:00:00",
+          "last": "1984-02-29T00:00:00"
+        },
+        "40": {
+          "rows": 24,
+          "values": 24,
+          "first": "1980-12-15T00:00:00",
+          "last": "1984-01-20T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 512,
+      "name": "Kemijärvi Luusua W 65:20aa",
+      "municipality": "Kemijärvi",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 50,
+          "values": 50,
+          "first": "1961-01-15T00:00:00",
+          "last": "1965-04-15T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 513,
+      "name": "Kemihaara Kummaniva W 65:17",
+      "municipality": "Pelkosenniemi",
+      "status_id": 2,
+      "measurements": {
+        "37": {
+          "rows": 189,
+          "values": 189,
+          "first": "1977-11-30T00:00:00",
+          "last": "1995-04-20T00:00:00"
+        },
+        "41": {
+          "rows": 197,
+          "values": 197,
+          "first": "1977-11-30T00:00:00",
+          "last": "1995-04-20T00:00:00"
+        },
+        "38": {
+          "rows": 161,
+          "values": 161,
+          "first": "1979-11-30T00:00:00",
+          "last": "1995-04-20T00:00:00"
+        },
+        "40": {
+          "rows": 127,
+          "values": 127,
+          "first": "1980-12-15T00:00:00",
+          "last": "1995-04-20T00:00:00"
+        },
+        "39": {
+          "rows": 31,
+          "values": 31,
+          "first": "1990-12-02T00:00:00",
+          "last": "1995-04-10T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 514,
+      "name": "Unari, Sodankylä",
+      "municipality": "Sodankylä",
+      "status_id": 1,
+      "measurements": {
+        "41": {
+          "rows": 1083,
+          "values": 1083,
+          "first": "1961-01-15T00:00:00",
+          "last": "2026-04-19T00:00:00"
+        },
+        "37": {
+          "rows": 805,
+          "values": 805,
+          "first": "1977-11-30T00:00:00",
+          "last": "2026-04-19T00:00:00"
+        },
+        "40": {
+          "rows": 569,
+          "values": 569,
+          "first": "1978-11-15T00:00:00",
+          "last": "2014-04-20T00:00:00"
+        },
+        "38": {
+          "rows": 774,
+          "values": 774,
+          "first": "1980-11-15T00:00:00",
+          "last": "2026-04-19T00:00:00"
+        },
+        "39": {
+          "rows": 569,
+          "values": 569,
+          "first": "1990-11-12T00:00:00",
+          "last": "2026-04-19T00:00:00"
+        },
+        "112": {
+          "rows": 193,
+          "values": 193,
+          "first": "2014-11-09T00:00:00",
+          "last": "2026-04-19T00:00:00"
+        },
+        "113": {
+          "rows": 193,
+          "values": 193,
+          "first": "2014-11-09T00:00:00",
+          "last": "2026-04-19T00:00:00"
+        },
+        "114": {
+          "rows": 193,
+          "values": 193,
+          "first": "2014-11-09T00:00:00",
+          "last": "2026-04-19T00:00:00"
+        },
+        "43": {
+          "rows": 26,
+          "values": 26,
+          "first": "2018-11-10T00:00:00",
+          "last": "2026-11-20T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 515,
+      "name": "Sinettäjärvi W 65:37b",
+      "municipality": "Rovaniemi",
+      "status_id": 2,
+      "measurements": {
+        "38": {
+          "rows": 5,
+          "values": 5,
+          "first": "1983-01-30T00:00:00",
+          "last": "1983-04-20T00:00:00"
+        },
+        "40": {
+          "rows": 5,
+          "values": 5,
+          "first": "1983-01-30T00:00:00",
+          "last": "1983-04-20T00:00:00"
+        },
+        "41": {
+          "rows": 5,
+          "values": 5,
+          "first": "1983-01-30T00:00:00",
+          "last": "1983-04-20T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 516,
+      "name": "Ounasjärvi, Enontekiö",
+      "municipality": "Enontekiö",
+      "status_id": 1,
+      "measurements": {
+        "41": {
+          "rows": 926,
+          "values": 926,
+          "first": "1977-11-15T00:00:00",
+          "last": "2026-11-19T00:00:00"
+        },
+        "37": {
+          "rows": 823,
+          "values": 823,
+          "first": "1980-11-15T00:00:00",
+          "last": "2026-11-19T00:00:00"
+        },
+        "38": {
+          "rows": 815,
+          "values": 815,
+          "first": "1980-11-15T00:00:00",
+          "last": "2026-11-19T00:00:00"
+        },
+        "40": {
+          "rows": 574,
+          "values": 574,
+          "first": "1981-01-15T00:00:00",
+          "last": "2014-05-20T00:00:00"
+        },
+        "39": {
+          "rows": 569,
+          "values": 569,
+          "first": "1990-11-20T00:00:00",
+          "last": "2026-11-19T00:00:00"
+        },
+        "112": {
+          "rows": 219,
+          "values": 219,
+          "first": "2014-11-20T00:00:00",
+          "last": "2026-11-19T00:00:00"
+        },
+        "113": {
+          "rows": 208,
+          "values": 208,
+          "first": "2014-11-20T00:00:00",
+          "last": "2026-11-19T00:00:00"
+        },
+        "114": {
+          "rows": 210,
+          "values": 210,
+          "first": "2014-11-20T00:00:00",
+          "last": "2026-11-19T00:00:00"
+        },
+        "43": {
+          "rows": 9,
+          "values": 9,
+          "first": "2018-11-17T00:00:00",
+          "last": "2025-05-19T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 517,
+      "name": "Porttipahdan Tekojärvi W 65:2a",
+      "municipality": "Sodankylä",
+      "status_id": 2,
+      "measurements": {
+        "37": {
+          "rows": 20,
+          "values": 20,
+          "first": "1981-03-15T00:00:00",
+          "last": "1982-05-10T00:00:00"
+        },
+        "38": {
+          "rows": 20,
+          "values": 20,
+          "first": "1981-03-15T00:00:00",
+          "last": "1982-05-10T00:00:00"
+        },
+        "40": {
+          "rows": 19,
+          "values": 19,
+          "first": "1981-03-15T00:00:00",
+          "last": "1982-05-10T00:00:00"
+        },
+        "41": {
+          "rows": 20,
+          "values": 20,
+          "first": "1981-03-15T00:00:00",
+          "last": "1982-05-10T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 518,
+      "name": "Lokan Tekojärvi W 65:6",
+      "municipality": "Sodankylä",
+      "status_id": 2,
+      "measurements": {
+        "37": {
+          "rows": 30,
+          "values": 30,
+          "first": "1981-03-15T00:00:00",
+          "last": "1984-03-30T00:00:00"
+        },
+        "38": {
+          "rows": 21,
+          "values": 21,
+          "first": "1981-03-15T00:00:00",
+          "last": "1984-03-30T00:00:00"
+        },
+        "40": {
+          "rows": 11,
+          "values": 11,
+          "first": "1981-03-15T00:00:00",
+          "last": "1983-04-10T00:00:00"
+        },
+        "41": {
+          "rows": 31,
+          "values": 31,
+          "first": "1981-03-15T00:00:00",
+          "last": "1984-03-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 519,
+      "name": "Tornionjoki, Tornio",
+      "municipality": "Tornio",
+      "status_id": 1,
+      "measurements": {
+        "41": {
+          "rows": 589,
+          "values": 589,
+          "first": "1963-12-15T00:00:00",
+          "last": "2026-04-10T00:00:00"
+        },
+        "37": {
+          "rows": 402,
+          "values": 402,
+          "first": "1977-12-15T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "38": {
+          "rows": 359,
+          "values": 359,
+          "first": "1981-04-15T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "40": {
+          "rows": 138,
+          "values": 138,
+          "first": "1982-01-30T00:00:00",
+          "last": "2017-03-10T00:00:00"
+        },
+        "39": {
+          "rows": 194,
+          "values": 194,
+          "first": "1990-12-10T00:00:00",
+          "last": "2026-02-10T00:00:00"
+        },
+        "112": {
+          "rows": 11,
+          "values": 11,
+          "first": "2019-02-10T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "113": {
+          "rows": 10,
+          "values": 10,
+          "first": "2024-03-20T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "114": {
+          "rows": 11,
+          "values": 11,
+          "first": "2024-03-20T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "43": {
+          "rows": 2,
+          "values": 2,
+          "first": "2024-04-20T00:00:00",
+          "last": "2025-04-10T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 520,
+      "name": "Tornionjoki Karunki Lauri W-As",
+      "municipality": "Tornio",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 92,
+          "values": 92,
+          "first": "1963-12-30T00:00:00",
+          "last": "1980-02-29T00:00:00"
+        },
+        "37": {
+          "rows": 1,
+          "values": 1,
+          "first": "1980-02-29T00:00:00",
+          "last": "1980-02-29T00:00:00"
+        },
+        "38": {
+          "rows": 1,
+          "values": 1,
+          "first": "1980-02-29T00:00:00",
+          "last": "1980-02-29T00:00:00"
+        },
+        "40": {
+          "rows": 1,
+          "values": 1,
+          "first": "1980-02-29T00:00:00",
+          "last": "1980-02-29T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 521,
+      "name": "Tornionjoki Matkakosk W 67:21a",
+      "municipality": "Tornio",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 115,
+          "values": 115,
+          "first": "1970-01-15T00:00:00",
+          "last": "1995-04-20T00:00:00"
+        },
+        "37": {
+          "rows": 48,
+          "values": 48,
+          "first": "1978-01-15T00:00:00",
+          "last": "1995-04-20T00:00:00"
+        },
+        "38": {
+          "rows": 18,
+          "values": 18,
+          "first": "1980-02-29T00:00:00",
+          "last": "1995-04-20T00:00:00"
+        },
+        "40": {
+          "rows": 1,
+          "values": 1,
+          "first": "1980-02-29T00:00:00",
+          "last": "1980-02-29T00:00:00"
+        },
+        "39": {
+          "rows": 9,
+          "values": 9,
+          "first": "1995-01-30T00:00:00",
+          "last": "1995-04-20T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 522,
+      "name": "Tornionjoki, Vuennonkoski",
+      "municipality": "Ylitornio",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 396,
+          "values": 396,
+          "first": "1963-12-30T00:00:00",
+          "last": "2011-04-10T00:00:00"
+        },
+        "37": {
+          "rows": 278,
+          "values": 278,
+          "first": "1978-01-15T00:00:00",
+          "last": "2011-04-10T00:00:00"
+        },
+        "38": {
+          "rows": 249,
+          "values": 249,
+          "first": "1980-02-29T00:00:00",
+          "last": "2011-04-10T00:00:00"
+        },
+        "40": {
+          "rows": 110,
+          "values": 110,
+          "first": "1980-02-29T00:00:00",
+          "last": "2011-04-10T00:00:00"
+        },
+        "39": {
+          "rows": 129,
+          "values": 129,
+          "first": "1993-02-19T00:00:00",
+          "last": "2010-03-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 523,
+      "name": "Tornionjoki, Pello",
+      "municipality": "Pello",
+      "status_id": 1,
+      "measurements": {
+        "41": {
+          "rows": 944,
+          "values": 944,
+          "first": "1961-01-15T00:00:00",
+          "last": "2026-04-10T00:00:00"
+        },
+        "37": {
+          "rows": 674,
+          "values": 674,
+          "first": "1977-11-30T00:00:00",
+          "last": "2026-04-10T00:00:00"
+        },
+        "38": {
+          "rows": 634,
+          "values": 634,
+          "first": "1980-02-29T00:00:00",
+          "last": "2026-04-10T00:00:00"
+        },
+        "40": {
+          "rows": 195,
+          "values": 195,
+          "first": "1980-02-29T00:00:00",
+          "last": "2022-03-10T00:00:00"
+        },
+        "39": {
+          "rows": 426,
+          "values": 426,
+          "first": "1992-10-30T00:00:00",
+          "last": "2026-04-10T00:00:00"
+        },
+        "43": {
+          "rows": 10,
+          "values": 10,
+          "first": "2018-11-30T00:00:00",
+          "last": "2025-04-20T00:00:00"
+        },
+        "112": {
+          "rows": 74,
+          "values": 74,
+          "first": "2019-01-10T00:00:00",
+          "last": "2026-04-10T00:00:00"
+        },
+        "114": {
+          "rows": 67,
+          "values": 67,
+          "first": "2019-01-10T00:00:00",
+          "last": "2026-04-10T00:00:00"
+        },
+        "113": {
+          "rows": 31,
+          "values": 31,
+          "first": "2024-02-20T00:00:00",
+          "last": "2026-04-10T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 524,
+      "name": "Jerisjärvi Kutuniva W 67:7",
+      "municipality": "Muonio",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 581,
+          "values": 581,
+          "first": "1961-11-15T00:00:00",
+          "last": "1999-04-30T00:00:00"
+        },
+        "37": {
+          "rows": 343,
+          "values": 343,
+          "first": "1977-11-15T00:00:00",
+          "last": "1999-04-20T00:00:00"
+        },
+        "40": {
+          "rows": 326,
+          "values": 326,
+          "first": "1979-03-15T00:00:00",
+          "last": "1999-04-20T00:00:00"
+        },
+        "38": {
+          "rows": 334,
+          "values": 334,
+          "first": "1979-11-15T00:00:00",
+          "last": "1999-04-20T00:00:00"
+        },
+        "39": {
+          "rows": 127,
+          "values": 127,
+          "first": "1990-11-10T00:00:00",
+          "last": "1999-04-20T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 525,
+      "name": "Palojoki,Palojoensuu",
+      "municipality": "Enontekiö",
+      "status_id": 2,
+      "measurements": {
+        "37": {
+          "rows": 37,
+          "values": 37,
+          "first": "1990-11-10T00:00:00",
+          "last": "1992-04-30T00:00:00"
+        },
+        "38": {
+          "rows": 37,
+          "values": 37,
+          "first": "1990-11-10T00:00:00",
+          "last": "1992-04-30T00:00:00"
+        },
+        "39": {
+          "rows": 18,
+          "values": 18,
+          "first": "1990-11-10T00:00:00",
+          "last": "1991-04-30T00:00:00"
+        },
+        "41": {
+          "rows": 37,
+          "values": 37,
+          "first": "1990-11-10T00:00:00",
+          "last": "1992-04-30T00:00:00"
+        },
+        "40": {
+          "rows": 36,
+          "values": 36,
+          "first": "1990-11-20T00:00:00",
+          "last": "1992-04-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 526,
+      "name": "Palojoki Palojoensuu W 67:5d",
+      "municipality": "Enontekiö",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 218,
+          "values": 218,
+          "first": "1977-11-15T00:00:00",
+          "last": "1990-04-20T00:00:00"
+        },
+        "37": {
+          "rows": 180,
+          "values": 180,
+          "first": "1980-11-15T00:00:00",
+          "last": "1990-04-20T00:00:00"
+        },
+        "38": {
+          "rows": 180,
+          "values": 180,
+          "first": "1980-11-15T00:00:00",
+          "last": "1990-04-20T00:00:00"
+        },
+        "40": {
+          "rows": 178,
+          "values": 178,
+          "first": "1980-11-30T00:00:00",
+          "last": "1990-04-20T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 527,
+      "name": "Kilpisjärvi",
+      "municipality": "Enontekiö",
+      "status_id": 1,
+      "measurements": {
+        "41": {
+          "rows": 1049,
+          "values": 1049,
+          "first": "1964-11-15T00:00:00",
+          "last": "2026-11-23T00:00:00"
+        },
+        "37": {
+          "rows": 742,
+          "values": 742,
+          "first": "1977-11-30T00:00:00",
+          "last": "2026-11-23T00:00:00"
+        },
+        "38": {
+          "rows": 753,
+          "values": 753,
+          "first": "1977-11-30T00:00:00",
+          "last": "2026-11-23T00:00:00"
+        },
+        "40": {
+          "rows": 166,
+          "values": 166,
+          "first": "1981-03-15T00:00:00",
+          "last": "2014-05-30T00:00:00"
+        },
+        "39": {
+          "rows": 508,
+          "values": 508,
+          "first": "1992-11-16T00:00:00",
+          "last": "2026-05-09T00:00:00"
+        },
+        "112": {
+          "rows": 229,
+          "values": 229,
+          "first": "2014-11-10T00:00:00",
+          "last": "2026-11-23T00:00:00"
+        },
+        "113": {
+          "rows": 229,
+          "values": 229,
+          "first": "2014-11-10T00:00:00",
+          "last": "2026-11-23T00:00:00"
+        },
+        "114": {
+          "rows": 229,
+          "values": 229,
+          "first": "2014-11-10T00:00:00",
+          "last": "2026-11-23T00:00:00"
+        },
+        "43": {
+          "rows": 15,
+          "values": 15,
+          "first": "2018-12-01T00:00:00",
+          "last": "2026-05-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 528,
+      "name": "Kevojärvi, Utsjoki",
+      "municipality": "Utsjoki",
+      "status_id": 1,
+      "measurements": {
+        "41": {
+          "rows": 1106,
+          "values": 1106,
+          "first": "1962-10-30T00:00:00",
+          "last": "2026-11-20T00:00:00"
+        },
+        "37": {
+          "rows": 834,
+          "values": 834,
+          "first": "1977-11-15T00:00:00",
+          "last": "2026-04-19T00:00:00"
+        },
+        "38": {
+          "rows": 828,
+          "values": 828,
+          "first": "1979-01-15T00:00:00",
+          "last": "2026-04-19T00:00:00"
+        },
+        "40": {
+          "rows": 437,
+          "values": 437,
+          "first": "1979-01-15T00:00:00",
+          "last": "2014-05-10T00:00:00"
+        },
+        "39": {
+          "rows": 21,
+          "values": 21,
+          "first": "1993-10-20T00:00:00",
+          "last": "2002-02-10T00:00:00"
+        },
+        "112": {
+          "rows": 111,
+          "values": 111,
+          "first": "2014-11-10T00:00:00",
+          "last": "2026-04-19T00:00:00"
+        },
+        "113": {
+          "rows": 102,
+          "values": 102,
+          "first": "2014-11-10T00:00:00",
+          "last": "2026-04-19T00:00:00"
+        },
+        "114": {
+          "rows": 118,
+          "values": 118,
+          "first": "2014-11-10T00:00:00",
+          "last": "2026-04-19T00:00:00"
+        },
+        "43": {
+          "rows": 12,
+          "values": 12,
+          "first": "2018-11-10T00:00:00",
+          "last": "2025-05-19T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 529,
+      "name": "Pulmankijärvi",
+      "municipality": "Utsjoki",
+      "status_id": 2,
+      "measurements": {
+        "37": {
+          "rows": 76,
+          "values": 76,
+          "first": "1992-11-30T00:00:00",
+          "last": "1999-04-10T00:00:00"
+        },
+        "38": {
+          "rows": 71,
+          "values": 71,
+          "first": "1992-11-30T00:00:00",
+          "last": "1999-04-10T00:00:00"
+        },
+        "40": {
+          "rows": 72,
+          "values": 72,
+          "first": "1992-11-30T00:00:00",
+          "last": "1999-04-10T00:00:00"
+        },
+        "41": {
+          "rows": 77,
+          "values": 77,
+          "first": "1992-11-30T00:00:00",
+          "last": "1999-04-10T00:00:00"
+        },
+        "39": {
+          "rows": 13,
+          "values": 13,
+          "first": "1993-11-30T00:00:00",
+          "last": "1994-03-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 530,
+      "name": "Idjajavri Tuorbevuodna W 69:1",
+      "municipality": "Inari",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 203,
+          "values": 203,
+          "first": "1961-01-15T00:00:00",
+          "last": "1981-11-30T00:00:00"
+        },
+        "37": {
+          "rows": 14,
+          "values": 14,
+          "first": "1980-11-15T00:00:00",
+          "last": "1981-11-30T00:00:00"
+        },
+        "38": {
+          "rows": 13,
+          "values": 13,
+          "first": "1980-11-15T00:00:00",
+          "last": "1981-11-30T00:00:00"
+        },
+        "40": {
+          "rows": 9,
+          "values": 9,
+          "first": "1980-11-15T00:00:00",
+          "last": "1981-05-15T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 531,
+      "name": "Inari, Nellim",
+      "municipality": "Inari",
+      "status_id": 1,
+      "measurements": {
+        "41": {
+          "rows": 1146,
+          "values": 1146,
+          "first": "1961-01-15T00:00:00",
+          "last": "2026-04-19T00:00:00"
+        },
+        "37": {
+          "rows": 850,
+          "values": 850,
+          "first": "1977-12-15T00:00:00",
+          "last": "2026-04-19T00:00:00"
+        },
+        "40": {
+          "rows": 628,
+          "values": 628,
+          "first": "1979-01-15T00:00:00",
+          "last": "2014-04-22T00:00:00"
+        },
+        "38": {
+          "rows": 833,
+          "values": 833,
+          "first": "1979-10-31T00:00:00",
+          "last": "2026-04-19T00:00:00"
+        },
+        "39": {
+          "rows": 550,
+          "values": 550,
+          "first": "1990-11-30T00:00:00",
+          "last": "2026-04-19T00:00:00"
+        },
+        "112": {
+          "rows": 192,
+          "values": 192,
+          "first": "2014-11-10T00:00:00",
+          "last": "2026-04-19T00:00:00"
+        },
+        "113": {
+          "rows": 192,
+          "values": 192,
+          "first": "2014-11-24T00:00:00",
+          "last": "2026-04-19T00:00:00"
+        },
+        "114": {
+          "rows": 190,
+          "values": 190,
+          "first": "2014-11-24T00:00:00",
+          "last": "2026-04-19T00:00:00"
+        },
+        "43": {
+          "rows": 8,
+          "values": 8,
+          "first": "2020-05-30T00:00:00",
+          "last": "2026-04-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 532,
+      "name": "Inari, Paksuvuono",
+      "municipality": "Inari",
+      "status_id": 1,
+      "measurements": {
+        "41": {
+          "rows": 918,
+          "values": 918,
+          "first": "1961-01-15T00:00:00",
+          "last": "2026-04-19T00:00:00"
+        },
+        "37": {
+          "rows": 794,
+          "values": 794,
+          "first": "1977-11-30T00:00:00",
+          "last": "2026-04-19T00:00:00"
+        },
+        "38": {
+          "rows": 796,
+          "values": 796,
+          "first": "1977-11-30T00:00:00",
+          "last": "2026-04-19T00:00:00"
+        },
+        "40": {
+          "rows": 586,
+          "values": 586,
+          "first": "1977-12-30T00:00:00",
+          "last": "2014-04-22T00:00:00"
+        },
+        "39": {
+          "rows": 523,
+          "values": 523,
+          "first": "1990-11-30T00:00:00",
+          "last": "2026-04-19T00:00:00"
+        },
+        "112": {
+          "rows": 187,
+          "values": 187,
+          "first": "2014-11-24T00:00:00",
+          "last": "2026-04-19T00:00:00"
+        },
+        "113": {
+          "rows": 187,
+          "values": 187,
+          "first": "2014-11-24T00:00:00",
+          "last": "2026-04-19T00:00:00"
+        },
+        "114": {
+          "rows": 186,
+          "values": 186,
+          "first": "2014-11-24T00:00:00",
+          "last": "2026-04-19T00:00:00"
+        },
+        "43": {
+          "rows": 8,
+          "values": 8,
+          "first": "2020-05-30T00:00:00",
+          "last": "2026-04-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 533,
+      "name": "Anarjävri Kessvuona W 71:16",
+      "municipality": "Inari",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 13,
+          "values": 13,
+          "first": "1977-11-25T00:00:00",
+          "last": "1980-03-30T00:00:00"
+        },
+        "37": {
+          "rows": 9,
+          "values": 9,
+          "first": "1977-11-30T00:00:00",
+          "last": "1980-03-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 534,
+      "name": "Äijihjävri Kirakkaköngäs W-As",
+      "municipality": "Inari",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 291,
+          "values": 291,
+          "first": "1961-01-15T00:00:00",
+          "last": "1991-01-30T00:00:00"
+        },
+        "37": {
+          "rows": 119,
+          "values": 119,
+          "first": "1980-02-29T00:00:00",
+          "last": "1991-01-30T00:00:00"
+        },
+        "38": {
+          "rows": 121,
+          "values": 121,
+          "first": "1980-02-29T00:00:00",
+          "last": "1991-01-30T00:00:00"
+        },
+        "40": {
+          "rows": 72,
+          "values": 72,
+          "first": "1980-02-29T00:00:00",
+          "last": "1990-02-10T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 535,
+      "name": "Muddusjävri Riutula W 71:7",
+      "municipality": "Inari",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 379,
+          "values": 379,
+          "first": "1961-01-15T00:00:00",
+          "last": "1995-04-30T00:00:00"
+        },
+        "37": {
+          "rows": 235,
+          "values": 235,
+          "first": "1977-12-30T00:00:00",
+          "last": "1995-04-20T00:00:00"
+        },
+        "38": {
+          "rows": 242,
+          "values": 242,
+          "first": "1980-11-15T00:00:00",
+          "last": "1995-04-30T00:00:00"
+        },
+        "40": {
+          "rows": 177,
+          "values": 177,
+          "first": "1981-01-15T00:00:00",
+          "last": "1995-04-30T00:00:00"
+        },
+        "39": {
+          "rows": 51,
+          "values": 51,
+          "first": "1990-11-20T00:00:00",
+          "last": "1995-04-20T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 536,
+      "name": "Solojävri W 71:8",
+      "municipality": "Inari",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 218,
+          "values": 218,
+          "first": "1961-01-15T00:00:00",
+          "last": "1978-05-15T00:00:00"
+        },
+        "37": {
+          "rows": 7,
+          "values": 7,
+          "first": "1977-11-30T00:00:00",
+          "last": "1978-02-28T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 537,
+      "name": "Rahajävri Kirakkaköngäs W 71:9",
+      "municipality": "Inari",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 314,
+          "values": 314,
+          "first": "1961-01-15T00:00:00",
+          "last": "1991-01-30T00:00:00"
+        },
+        "37": {
+          "rows": 123,
+          "values": 123,
+          "first": "1979-02-28T00:00:00",
+          "last": "1991-01-30T00:00:00"
+        },
+        "38": {
+          "rows": 124,
+          "values": 124,
+          "first": "1979-02-28T00:00:00",
+          "last": "1991-01-30T00:00:00"
+        },
+        "40": {
+          "rows": 74,
+          "values": 74,
+          "first": "1979-02-28T00:00:00",
+          "last": "1990-02-10T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 538,
+      "name": "Oulankajoki Biol. Asema W 73:1",
+      "municipality": "Kuusamo",
+      "status_id": 2,
+      "measurements": {
+        "40": {
+          "rows": 207,
+          "values": 207,
+          "first": "1980-11-30T00:00:00",
+          "last": "1995-04-20T00:00:00"
+        },
+        "41": {
+          "rows": 208,
+          "values": 208,
+          "first": "1980-11-30T00:00:00",
+          "last": "1995-04-20T00:00:00"
+        },
+        "37": {
+          "rows": 199,
+          "values": 199,
+          "first": "1980-12-15T00:00:00",
+          "last": "1995-04-20T00:00:00"
+        },
+        "38": {
+          "rows": 203,
+          "values": 203,
+          "first": "1981-01-30T00:00:00",
+          "last": "1995-04-20T00:00:00"
+        },
+        "39": {
+          "rows": 48,
+          "values": 48,
+          "first": "1990-11-30T00:00:00",
+          "last": "1995-04-20T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 539,
+      "name": "Kuusamojärvi Kaihlalaht W 74:2",
+      "municipality": "Kuusamo",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 548,
+          "values": 548,
+          "first": "1961-01-15T00:00:00",
+          "last": "1998-12-10T00:00:00"
+        },
+        "37": {
+          "rows": 337,
+          "values": 337,
+          "first": "1977-11-15T00:00:00",
+          "last": "1998-11-30T00:00:00"
+        },
+        "38": {
+          "rows": 308,
+          "values": 308,
+          "first": "1979-12-15T00:00:00",
+          "last": "1998-11-30T00:00:00"
+        },
+        "40": {
+          "rows": 293,
+          "values": 293,
+          "first": "1981-01-15T00:00:00",
+          "last": "1998-11-30T00:00:00"
+        },
+        "39": {
+          "rows": 86,
+          "values": 86,
+          "first": "1991-03-30T00:00:00",
+          "last": "1998-04-20T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 540,
+      "name": "Muojärvi, Kuusamo",
+      "municipality": "Kuusamo",
+      "status_id": 1,
+      "measurements": {
+        "37": {
+          "rows": 414,
+          "values": 414,
+          "first": "1996-12-30T00:00:00",
+          "last": "2026-04-10T00:00:00"
+        },
+        "38": {
+          "rows": 413,
+          "values": 413,
+          "first": "1996-12-30T00:00:00",
+          "last": "2026-04-10T00:00:00"
+        },
+        "39": {
+          "rows": 354,
+          "values": 354,
+          "first": "1996-12-30T00:00:00",
+          "last": "2026-04-10T00:00:00"
+        },
+        "40": {
+          "rows": 198,
+          "values": 198,
+          "first": "1996-12-30T00:00:00",
+          "last": "2014-05-10T00:00:00"
+        },
+        "41": {
+          "rows": 473,
+          "values": 473,
+          "first": "1996-12-30T00:00:00",
+          "last": "2026-04-10T00:00:00"
+        },
+        "112": {
+          "rows": 171,
+          "values": 171,
+          "first": "2014-11-10T00:00:00",
+          "last": "2026-04-10T00:00:00"
+        },
+        "113": {
+          "rows": 171,
+          "values": 171,
+          "first": "2014-11-10T00:00:00",
+          "last": "2026-04-10T00:00:00"
+        },
+        "114": {
+          "rows": 171,
+          "values": 171,
+          "first": "2014-11-10T00:00:00",
+          "last": "2026-04-10T00:00:00"
+        },
+        "43": {
+          "rows": 11,
+          "values": 11,
+          "first": "2020-12-10T00:00:00",
+          "last": "2026-11-20T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 541,
+      "name": "Pitkäjärvi, Espoo",
+      "municipality": "Espoo",
+      "status_id": 1,
+      "measurements": {
+        "37": {
+          "rows": 287,
+          "values": 287,
+          "first": "1996-12-20T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "38": {
+          "rows": 304,
+          "values": 304,
+          "first": "1996-12-20T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "40": {
+          "rows": 147,
+          "values": 147,
+          "first": "1996-12-20T00:00:00",
+          "last": "2014-03-31T00:00:00"
+        },
+        "41": {
+          "rows": 335,
+          "values": 335,
+          "first": "1996-12-20T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "39": {
+          "rows": 1,
+          "values": 1,
+          "first": "2009-12-20T00:00:00",
+          "last": "2009-12-20T00:00:00"
+        },
+        "112": {
+          "rows": 115,
+          "values": 115,
+          "first": "2014-12-30T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "113": {
+          "rows": 115,
+          "values": 115,
+          "first": "2014-12-30T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "114": {
+          "rows": 115,
+          "values": 115,
+          "first": "2014-12-30T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "43": {
+          "rows": 12,
+          "values": 12,
+          "first": "2019-04-10T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 542,
+      "name": "Godby,Träsk",
+      "municipality": "Finström",
+      "status_id": 2,
+      "measurements": {
+        "37": {
+          "rows": 44,
+          "values": 44,
+          "first": "1991-01-20T00:00:00",
+          "last": "1998-03-15T00:00:00"
+        },
+        "38": {
+          "rows": 47,
+          "values": 47,
+          "first": "1991-01-20T00:00:00",
+          "last": "1998-03-15T00:00:00"
+        },
+        "39": {
+          "rows": 38,
+          "values": 38,
+          "first": "1991-01-20T00:00:00",
+          "last": "1998-03-15T00:00:00"
+        },
+        "40": {
+          "rows": 42,
+          "values": 42,
+          "first": "1991-01-20T00:00:00",
+          "last": "1998-03-15T00:00:00"
+        },
+        "41": {
+          "rows": 47,
+          "values": 47,
+          "first": "1991-01-20T00:00:00",
+          "last": "1998-03-15T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 543,
+      "name": "Hinjärvi,Narpes",
+      "municipality": "Närpiö",
+      "status_id": 2,
+      "measurements": {
+        "41": {
+          "rows": 86,
+          "values": 86,
+          "first": "1990-11-20T00:00:00",
+          "last": "1997-04-20T00:00:00"
+        },
+        "37": {
+          "rows": 68,
+          "values": 68,
+          "first": "1990-12-02T00:00:00",
+          "last": "1997-04-20T00:00:00"
+        },
+        "38": {
+          "rows": 85,
+          "values": 85,
+          "first": "1990-12-02T00:00:00",
+          "last": "1997-04-20T00:00:00"
+        },
+        "39": {
+          "rows": 38,
+          "values": 38,
+          "first": "1990-12-02T00:00:00",
+          "last": "1995-04-10T00:00:00"
+        },
+        "40": {
+          "rows": 44,
+          "values": 44,
+          "first": "1992-11-10T00:00:00",
+          "last": "1997-04-20T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 2584,
+      "name": "Hiidenvesi, Nummela",
+      "municipality": "Vihti",
+      "status_id": 1,
+      "measurements": {
+        "41": {
+          "rows": 263,
+          "values": 263,
+          "first": "2000-01-30T00:00:00",
+          "last": "2026-03-09T00:00:00"
+        },
+        "37": {
+          "rows": 217,
+          "values": 217,
+          "first": "2000-01-31T00:00:00",
+          "last": "2026-03-09T00:00:00"
+        },
+        "38": {
+          "rows": 227,
+          "values": 227,
+          "first": "2000-01-31T00:00:00",
+          "last": "2026-03-09T00:00:00"
+        },
+        "40": {
+          "rows": 95,
+          "values": 95,
+          "first": "2000-02-10T00:00:00",
+          "last": "2014-02-27T00:00:00"
+        },
+        "39": {
+          "rows": 80,
+          "values": 80,
+          "first": "2012-12-20T00:00:00",
+          "last": "2026-03-09T00:00:00"
+        },
+        "112": {
+          "rows": 90,
+          "values": 90,
+          "first": "2014-12-29T00:00:00",
+          "last": "2026-03-09T00:00:00"
+        },
+        "113": {
+          "rows": 105,
+          "values": 105,
+          "first": "2014-12-29T00:00:00",
+          "last": "2026-03-09T00:00:00"
+        },
+        "114": {
+          "rows": 79,
+          "values": 79,
+          "first": "2014-12-29T00:00:00",
+          "last": "2026-03-09T00:00:00"
+        },
+        "43": {
+          "rows": 16,
+          "values": 16,
+          "first": "2018-12-30T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 2585,
+      "name": "Oulujärvi, Paltaselkä",
+      "municipality": "Kajaani",
+      "status_id": 1,
+      "measurements": {
+        "37": {
+          "rows": 323,
+          "values": 323,
+          "first": "1999-12-10T00:00:00",
+          "last": "2026-03-28T00:00:00"
+        },
+        "38": {
+          "rows": 335,
+          "values": 335,
+          "first": "1999-12-10T00:00:00",
+          "last": "2026-03-28T00:00:00"
+        },
+        "39": {
+          "rows": 311,
+          "values": 311,
+          "first": "1999-12-10T00:00:00",
+          "last": "2026-03-08T00:00:00"
+        },
+        "40": {
+          "rows": 200,
+          "values": 200,
+          "first": "1999-12-10T00:00:00",
+          "last": "2014-04-20T00:00:00"
+        },
+        "41": {
+          "rows": 358,
+          "values": 358,
+          "first": "1999-12-10T00:00:00",
+          "last": "2026-03-28T00:00:00"
+        },
+        "112": {
+          "rows": 111,
+          "values": 111,
+          "first": "2014-12-02T00:00:00",
+          "last": "2026-03-28T00:00:00"
+        },
+        "113": {
+          "rows": 110,
+          "values": 110,
+          "first": "2014-12-02T00:00:00",
+          "last": "2026-03-28T00:00:00"
+        },
+        "114": {
+          "rows": 120,
+          "values": 120,
+          "first": "2014-12-02T00:00:00",
+          "last": "2026-03-28T00:00:00"
+        },
+        "43": {
+          "rows": 19,
+          "values": 19,
+          "first": "2018-11-30T00:00:00",
+          "last": "2026-11-20T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 2586,
+      "name": "Pesiöjärvi, Suomussalmi",
+      "municipality": "Suomussalmi",
+      "status_id": 1,
+      "measurements": {
+        "37": {
+          "rows": 364,
+          "values": 364,
+          "first": "1999-12-10T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "38": {
+          "rows": 365,
+          "values": 365,
+          "first": "1999-12-10T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "39": {
+          "rows": 351,
+          "values": 351,
+          "first": "1999-12-10T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "40": {
+          "rows": 216,
+          "values": 216,
+          "first": "1999-12-10T00:00:00",
+          "last": "2014-04-29T00:00:00"
+        },
+        "41": {
+          "rows": 411,
+          "values": 411,
+          "first": "1999-12-10T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "112": {
+          "rows": 147,
+          "values": 147,
+          "first": "2014-11-25T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "113": {
+          "rows": 147,
+          "values": 147,
+          "first": "2014-11-25T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "114": {
+          "rows": 147,
+          "values": 147,
+          "first": "2014-11-25T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "43": {
+          "rows": 27,
+          "values": 27,
+          "first": "2018-11-01T00:00:00",
+          "last": "2026-11-22T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 2587,
+      "name": "Oijärvi",
+      "municipality": "Ii",
+      "status_id": 1,
+      "measurements": {
+        "37": {
+          "rows": 421,
+          "values": 421,
+          "first": "1999-11-20T00:00:00",
+          "last": "2026-04-11T00:00:00"
+        },
+        "38": {
+          "rows": 423,
+          "values": 423,
+          "first": "1999-11-20T00:00:00",
+          "last": "2026-04-11T00:00:00"
+        },
+        "40": {
+          "rows": 216,
+          "values": 216,
+          "first": "1999-11-20T00:00:00",
+          "last": "2014-04-10T00:00:00"
+        },
+        "41": {
+          "rows": 491,
+          "values": 491,
+          "first": "1999-11-20T00:00:00",
+          "last": "2026-11-11T00:00:00"
+        },
+        "39": {
+          "rows": 394,
+          "values": 394,
+          "first": "1999-12-20T00:00:00",
+          "last": "2026-04-11T00:00:00"
+        },
+        "112": {
+          "rows": 121,
+          "values": 121,
+          "first": "2014-11-30T00:00:00",
+          "last": "2026-04-11T00:00:00"
+        },
+        "113": {
+          "rows": 122,
+          "values": 122,
+          "first": "2014-11-30T00:00:00",
+          "last": "2026-04-11T00:00:00"
+        },
+        "114": {
+          "rows": 173,
+          "values": 173,
+          "first": "2014-11-30T00:00:00",
+          "last": "2026-04-11T00:00:00"
+        },
+        "43": {
+          "rows": 15,
+          "values": 15,
+          "first": "2018-11-20T00:00:00",
+          "last": "2026-11-21T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 2647,
+      "name": "Tuusulanjärvi",
+      "municipality": "Tuusula",
+      "status_id": 1,
+      "measurements": {
+        "37": {
+          "rows": 251,
+          "values": 251,
+          "first": "2002-02-10T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "38": {
+          "rows": 269,
+          "values": 269,
+          "first": "2002-02-10T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "40": {
+          "rows": 115,
+          "values": 115,
+          "first": "2002-02-10T00:00:00",
+          "last": "2013-04-20T00:00:00"
+        },
+        "41": {
+          "rows": 320,
+          "values": 320,
+          "first": "2002-02-10T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "39": {
+          "rows": 192,
+          "values": 192,
+          "first": "2002-10-20T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "112": {
+          "rows": 115,
+          "values": 115,
+          "first": "2014-12-30T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "113": {
+          "rows": 118,
+          "values": 118,
+          "first": "2014-12-30T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "114": {
+          "rows": 113,
+          "values": 113,
+          "first": "2014-12-30T00:00:00",
+          "last": "2026-03-20T00:00:00"
+        },
+        "43": {
+          "rows": 12,
+          "values": 12,
+          "first": "2020-01-10T00:00:00",
+          "last": "2025-12-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 3060,
+      "name": "Petäjävesi, Karikkoselkä",
+      "municipality": "Petäjävesi",
+      "status_id": 1,
+      "measurements": {
+        "37": {
+          "rows": 268,
+          "values": 268,
+          "first": "2002-12-10T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "38": {
+          "rows": 268,
+          "values": 268,
+          "first": "2002-12-10T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "39": {
+          "rows": 251,
+          "values": 251,
+          "first": "2002-12-10T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "40": {
+          "rows": 131,
+          "values": 131,
+          "first": "2002-12-10T00:00:00",
+          "last": "2014-03-30T00:00:00"
+        },
+        "41": {
+          "rows": 320,
+          "values": 320,
+          "first": "2002-12-10T00:00:00",
+          "last": "2026-04-07T00:00:00"
+        },
+        "112": {
+          "rows": 135,
+          "values": 135,
+          "first": "2014-12-30T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "113": {
+          "rows": 131,
+          "values": 131,
+          "first": "2015-01-20T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "114": {
+          "rows": 134,
+          "values": 134,
+          "first": "2015-01-20T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "43": {
+          "rows": 19,
+          "values": 19,
+          "first": "2018-11-29T00:00:00",
+          "last": "2026-03-29T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 3368,
+      "name": "Iso-Naakkima",
+      "municipality": "Mikkeli",
+      "status_id": 2,
+      "measurements": {
+        "37": {
+          "rows": 58,
+          "values": 58,
+          "first": "2004-11-30T00:00:00",
+          "last": "2014-03-20T00:00:00"
+        },
+        "40": {
+          "rows": 56,
+          "values": 56,
+          "first": "2004-11-30T00:00:00",
+          "last": "2014-03-20T00:00:00"
+        },
+        "41": {
+          "rows": 58,
+          "values": 58,
+          "first": "2004-11-30T00:00:00",
+          "last": "2014-03-20T00:00:00"
+        },
+        "38": {
+          "rows": 53,
+          "values": 53,
+          "first": "2005-12-30T00:00:00",
+          "last": "2014-03-20T00:00:00"
+        },
+        "39": {
+          "rows": 1,
+          "values": 1,
+          "first": "2011-12-30T00:00:00",
+          "last": "2011-12-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 3369,
+      "name": "Avojärvi",
+      "municipality": "Mikkeli",
+      "status_id": 2,
+      "measurements": {
+        "37": {
+          "rows": 58,
+          "values": 58,
+          "first": "2004-11-30T00:00:00",
+          "last": "2014-03-20T00:00:00"
+        },
+        "40": {
+          "rows": 57,
+          "values": 57,
+          "first": "2004-11-30T00:00:00",
+          "last": "2014-03-20T00:00:00"
+        },
+        "41": {
+          "rows": 58,
+          "values": 58,
+          "first": "2004-11-30T00:00:00",
+          "last": "2014-03-20T00:00:00"
+        },
+        "38": {
+          "rows": 53,
+          "values": 53,
+          "first": "2005-12-30T00:00:00",
+          "last": "2014-03-20T00:00:00"
+        },
+        "39": {
+          "rows": 1,
+          "values": 1,
+          "first": "2011-12-30T00:00:00",
+          "last": "2011-12-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 3370,
+      "name": "Korpijärvi",
+      "municipality": "Mäntyharju",
+      "status_id": 1,
+      "measurements": {
+        "37": {
+          "rows": 109,
+          "values": 109,
+          "first": "2004-11-29T00:00:00",
+          "last": "2024-04-10T00:00:00"
+        },
+        "38": {
+          "rows": 100,
+          "values": 100,
+          "first": "2004-11-29T00:00:00",
+          "last": "2024-04-10T00:00:00"
+        },
+        "40": {
+          "rows": 74,
+          "values": 74,
+          "first": "2004-11-29T00:00:00",
+          "last": "2018-04-10T00:00:00"
+        },
+        "41": {
+          "rows": 109,
+          "values": 109,
+          "first": "2004-11-29T00:00:00",
+          "last": "2024-04-10T00:00:00"
+        },
+        "39": {
+          "rows": 1,
+          "values": 1,
+          "first": "2011-12-30T00:00:00",
+          "last": "2011-12-30T00:00:00"
+        },
+        "112": {
+          "rows": 33,
+          "values": 33,
+          "first": "2019-01-09T00:00:00",
+          "last": "2024-04-10T00:00:00"
+        },
+        "113": {
+          "rows": 33,
+          "values": 33,
+          "first": "2019-01-09T00:00:00",
+          "last": "2024-04-10T00:00:00"
+        },
+        "114": {
+          "rows": 28,
+          "values": 28,
+          "first": "2019-01-09T00:00:00",
+          "last": "2024-04-10T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 3371,
+      "name": "Peruvesi",
+      "municipality": "Mäntyharju",
+      "status_id": 1,
+      "measurements": {
+        "37": {
+          "rows": 107,
+          "values": 107,
+          "first": "2004-11-29T00:00:00",
+          "last": "2024-04-10T00:00:00"
+        },
+        "40": {
+          "rows": 72,
+          "values": 72,
+          "first": "2004-11-29T00:00:00",
+          "last": "2018-04-10T00:00:00"
+        },
+        "41": {
+          "rows": 107,
+          "values": 107,
+          "first": "2004-11-29T00:00:00",
+          "last": "2024-04-10T00:00:00"
+        },
+        "38": {
+          "rows": 97,
+          "values": 97,
+          "first": "2005-12-29T00:00:00",
+          "last": "2024-04-10T00:00:00"
+        },
+        "39": {
+          "rows": 1,
+          "values": 1,
+          "first": "2011-12-30T00:00:00",
+          "last": "2011-12-30T00:00:00"
+        },
+        "112": {
+          "rows": 34,
+          "values": 34,
+          "first": "2019-01-09T00:00:00",
+          "last": "2024-04-10T00:00:00"
+        },
+        "113": {
+          "rows": 34,
+          "values": 34,
+          "first": "2019-01-09T00:00:00",
+          "last": "2024-04-10T00:00:00"
+        },
+        "114": {
+          "rows": 26,
+          "values": 26,
+          "first": "2019-01-09T00:00:00",
+          "last": "2024-04-10T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 3372,
+      "name": "Yövesi,Kissalahti",
+      "municipality": "Mikkeli",
+      "status_id": 1,
+      "measurements": {
+        "37": {
+          "rows": 113,
+          "values": 113,
+          "first": "2004-11-29T00:00:00",
+          "last": "2024-04-10T00:00:00"
+        },
+        "40": {
+          "rows": 77,
+          "values": 77,
+          "first": "2004-11-29T00:00:00",
+          "last": "2018-04-10T00:00:00"
+        },
+        "41": {
+          "rows": 113,
+          "values": 113,
+          "first": "2004-11-29T00:00:00",
+          "last": "2024-04-10T00:00:00"
+        },
+        "38": {
+          "rows": 101,
+          "values": 101,
+          "first": "2005-12-29T00:00:00",
+          "last": "2024-04-10T00:00:00"
+        },
+        "39": {
+          "rows": 1,
+          "values": 1,
+          "first": "2011-12-30T00:00:00",
+          "last": "2011-12-30T00:00:00"
+        },
+        "112": {
+          "rows": 34,
+          "values": 34,
+          "first": "2019-01-09T00:00:00",
+          "last": "2024-04-10T00:00:00"
+        },
+        "113": {
+          "rows": 34,
+          "values": 34,
+          "first": "2019-01-09T00:00:00",
+          "last": "2024-04-10T00:00:00"
+        },
+        "114": {
+          "rows": 26,
+          "values": 26,
+          "first": "2019-01-09T00:00:00",
+          "last": "2024-04-10T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 3373,
+      "name": "Pyhävesi",
+      "municipality": "Mäntyharju",
+      "status_id": 1,
+      "measurements": {
+        "37": {
+          "rows": 108,
+          "values": 108,
+          "first": "2004-11-29T00:00:00",
+          "last": "2024-04-10T00:00:00"
+        },
+        "40": {
+          "rows": 73,
+          "values": 73,
+          "first": "2004-11-29T00:00:00",
+          "last": "2018-04-10T00:00:00"
+        },
+        "41": {
+          "rows": 108,
+          "values": 108,
+          "first": "2004-11-29T00:00:00",
+          "last": "2024-04-10T00:00:00"
+        },
+        "38": {
+          "rows": 95,
+          "values": 95,
+          "first": "2006-01-30T00:00:00",
+          "last": "2024-04-10T00:00:00"
+        },
+        "39": {
+          "rows": 1,
+          "values": 1,
+          "first": "2011-12-30T00:00:00",
+          "last": "2011-12-30T00:00:00"
+        },
+        "112": {
+          "rows": 34,
+          "values": 34,
+          "first": "2019-01-09T00:00:00",
+          "last": "2024-04-10T00:00:00"
+        },
+        "113": {
+          "rows": 34,
+          "values": 34,
+          "first": "2019-01-09T00:00:00",
+          "last": "2024-04-10T00:00:00"
+        },
+        "114": {
+          "rows": 26,
+          "values": 26,
+          "first": "2019-01-09T00:00:00",
+          "last": "2024-04-10T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 3374,
+      "name": "Jukajärvi",
+      "municipality": "Juva",
+      "status_id": 2,
+      "measurements": {
+        "37": {
+          "rows": 48,
+          "values": 48,
+          "first": "2006-11-16T00:00:00",
+          "last": "2014-03-20T00:00:00"
+        },
+        "38": {
+          "rows": 48,
+          "values": 48,
+          "first": "2006-11-16T00:00:00",
+          "last": "2014-03-20T00:00:00"
+        },
+        "40": {
+          "rows": 47,
+          "values": 47,
+          "first": "2006-11-16T00:00:00",
+          "last": "2014-03-20T00:00:00"
+        },
+        "41": {
+          "rows": 48,
+          "values": 48,
+          "first": "2006-11-16T00:00:00",
+          "last": "2014-03-20T00:00:00"
+        },
+        "39": {
+          "rows": 1,
+          "values": 1,
+          "first": "2011-12-30T00:00:00",
+          "last": "2011-12-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 3375,
+      "name": "Hietanen",
+      "municipality": "Mäntyharju",
+      "status_id": 2,
+      "measurements": {
+        "37": {
+          "rows": 45,
+          "values": 45,
+          "first": "2006-11-15T00:00:00",
+          "last": "2014-03-19T00:00:00"
+        },
+        "38": {
+          "rows": 45,
+          "values": 45,
+          "first": "2006-11-15T00:00:00",
+          "last": "2014-03-19T00:00:00"
+        },
+        "40": {
+          "rows": 44,
+          "values": 44,
+          "first": "2006-11-15T00:00:00",
+          "last": "2014-03-19T00:00:00"
+        },
+        "41": {
+          "rows": 45,
+          "values": 45,
+          "first": "2006-11-15T00:00:00",
+          "last": "2014-03-19T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 3376,
+      "name": "Längelmäenjärvi",
+      "municipality": "Pieksämäki",
+      "status_id": 2,
+      "measurements": {
+        "37": {
+          "rows": 46,
+          "values": 46,
+          "first": "2006-11-16T00:00:00",
+          "last": "2014-03-20T00:00:00"
+        },
+        "38": {
+          "rows": 46,
+          "values": 46,
+          "first": "2006-11-16T00:00:00",
+          "last": "2014-03-20T00:00:00"
+        },
+        "40": {
+          "rows": 45,
+          "values": 45,
+          "first": "2006-11-16T00:00:00",
+          "last": "2014-03-20T00:00:00"
+        },
+        "41": {
+          "rows": 46,
+          "values": 46,
+          "first": "2006-11-16T00:00:00",
+          "last": "2014-03-20T00:00:00"
+        },
+        "39": {
+          "rows": 1,
+          "values": 1,
+          "first": "2011-12-30T00:00:00",
+          "last": "2011-12-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 3377,
+      "name": "Sääksjärvi",
+      "municipality": "Rantasalmi",
+      "status_id": 2,
+      "measurements": {
+        "37": {
+          "rows": 46,
+          "values": 46,
+          "first": "2006-11-16T00:00:00",
+          "last": "2014-03-20T00:00:00"
+        },
+        "38": {
+          "rows": 46,
+          "values": 46,
+          "first": "2006-11-16T00:00:00",
+          "last": "2014-03-20T00:00:00"
+        },
+        "40": {
+          "rows": 45,
+          "values": 45,
+          "first": "2006-11-16T00:00:00",
+          "last": "2014-03-20T00:00:00"
+        },
+        "41": {
+          "rows": 46,
+          "values": 46,
+          "first": "2006-11-16T00:00:00",
+          "last": "2014-03-20T00:00:00"
+        },
+        "39": {
+          "rows": 1,
+          "values": 1,
+          "first": "2011-12-30T00:00:00",
+          "last": "2011-12-30T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 3411,
+      "name": "Koitere, Pohatanselkä",
+      "municipality": "Ilomantsi",
+      "status_id": 2,
+      "measurements": {
+        "37": {
+          "rows": 75,
+          "values": 75,
+          "first": "2008-02-07T00:00:00",
+          "last": "2013-04-24T00:00:00"
+        },
+        "38": {
+          "rows": 76,
+          "values": 76,
+          "first": "2008-02-07T00:00:00",
+          "last": "2013-04-24T00:00:00"
+        },
+        "39": {
+          "rows": 74,
+          "values": 74,
+          "first": "2008-02-07T00:00:00",
+          "last": "2013-04-24T00:00:00"
+        },
+        "40": {
+          "rows": 76,
+          "values": 76,
+          "first": "2008-02-07T00:00:00",
+          "last": "2013-04-24T00:00:00"
+        },
+        "41": {
+          "rows": 76,
+          "values": 76,
+          "first": "2008-02-07T00:00:00",
+          "last": "2013-04-24T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 3412,
+      "name": "Ilomantsinjärvi",
+      "municipality": "Ilomantsi",
+      "status_id": 2,
+      "measurements": {
+        "37": {
+          "rows": 72,
+          "values": 72,
+          "first": "2008-02-10T00:00:00",
+          "last": "2013-04-19T00:00:00"
+        },
+        "38": {
+          "rows": 72,
+          "values": 72,
+          "first": "2008-02-10T00:00:00",
+          "last": "2013-04-19T00:00:00"
+        },
+        "40": {
+          "rows": 60,
+          "values": 60,
+          "first": "2008-02-10T00:00:00",
+          "last": "2013-04-19T00:00:00"
+        },
+        "41": {
+          "rows": 72,
+          "values": 72,
+          "first": "2008-02-10T00:00:00",
+          "last": "2013-04-19T00:00:00"
+        },
+        "39": {
+          "rows": 69,
+          "values": 69,
+          "first": "2008-02-20T00:00:00",
+          "last": "2013-04-19T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 3526,
+      "name": "Nummijärvi, Kauhajoki",
+      "municipality": "Kauhajoki",
+      "status_id": 2,
+      "measurements": {
+        "37": {
+          "rows": 68,
+          "values": 68,
+          "first": "2013-01-30T00:00:00",
+          "last": "2021-02-11T00:00:00"
+        },
+        "38": {
+          "rows": 68,
+          "values": 68,
+          "first": "2013-01-30T00:00:00",
+          "last": "2021-02-11T00:00:00"
+        },
+        "40": {
+          "rows": 16,
+          "values": 16,
+          "first": "2013-01-30T00:00:00",
+          "last": "2014-03-20T00:00:00"
+        },
+        "41": {
+          "rows": 82,
+          "values": 82,
+          "first": "2013-01-30T00:00:00",
+          "last": "2021-02-11T00:00:00"
+        },
+        "39": {
+          "rows": 66,
+          "values": 66,
+          "first": "2013-02-10T00:00:00",
+          "last": "2021-02-11T00:00:00"
+        },
+        "112": {
+          "rows": 52,
+          "values": 52,
+          "first": "2014-12-31T00:00:00",
+          "last": "2021-02-11T00:00:00"
+        },
+        "113": {
+          "rows": 52,
+          "values": 52,
+          "first": "2014-12-31T00:00:00",
+          "last": "2021-02-11T00:00:00"
+        },
+        "114": {
+          "rows": 52,
+          "values": 52,
+          "first": "2014-12-31T00:00:00",
+          "last": "2021-02-11T00:00:00"
+        },
+        "43": {
+          "rows": 1,
+          "values": 1,
+          "first": "2020-01-11T00:00:00",
+          "last": "2020-01-11T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 3721,
+      "name": "Lokka",
+      "municipality": "Sodankylä",
+      "status_id": 1,
+      "measurements": {
+        "37": {
+          "rows": 135,
+          "values": 135,
+          "first": "2017-11-30T00:00:00",
+          "last": "2026-04-10T00:00:00"
+        },
+        "38": {
+          "rows": 134,
+          "values": 134,
+          "first": "2017-11-30T00:00:00",
+          "last": "2026-04-10T00:00:00"
+        },
+        "39": {
+          "rows": 135,
+          "values": 135,
+          "first": "2017-11-30T00:00:00",
+          "last": "2026-04-10T00:00:00"
+        },
+        "41": {
+          "rows": 135,
+          "values": 135,
+          "first": "2017-11-30T00:00:00",
+          "last": "2026-04-10T00:00:00"
+        },
+        "112": {
+          "rows": 135,
+          "values": 135,
+          "first": "2017-11-30T00:00:00",
+          "last": "2026-04-10T00:00:00"
+        },
+        "113": {
+          "rows": 135,
+          "values": 135,
+          "first": "2017-11-30T00:00:00",
+          "last": "2026-04-10T00:00:00"
+        },
+        "114": {
+          "rows": 135,
+          "values": 135,
+          "first": "2017-11-30T00:00:00",
+          "last": "2026-04-10T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 3809,
+      "name": "Lestijärvi",
+      "municipality": "Lestijärvi",
+      "status_id": 1,
+      "measurements": {
+        "37": {
+          "rows": 90,
+          "values": 90,
+          "first": "2020-01-16T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "38": {
+          "rows": 90,
+          "values": 90,
+          "first": "2020-01-16T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "39": {
+          "rows": 71,
+          "values": 71,
+          "first": "2020-01-16T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "41": {
+          "rows": 90,
+          "values": 90,
+          "first": "2020-01-16T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "112": {
+          "rows": 76,
+          "values": 76,
+          "first": "2020-01-16T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "113": {
+          "rows": 75,
+          "values": 75,
+          "first": "2020-01-16T00:00:00",
+          "last": "2026-03-10T00:00:00"
+        },
+        "114": {
+          "rows": 85,
+          "values": 85,
+          "first": "2020-01-16T00:00:00",
+          "last": "2026-03-19T00:00:00"
+        },
+        "43": {
+          "rows": 20,
+          "values": 20,
+          "first": "2020-05-01T00:00:00",
+          "last": "2026-04-09T00:00:00"
+        }
+      }
+    },
+    {
+      "id": 3977,
+      "name": "Lappalanjärvi",
+      "municipality": "Kouvola",
+      "status_id": 1,
+      "measurements": {
+        "37": {
+          "rows": 25,
+          "values": 25,
+          "first": "2024-03-20T00:00:00",
+          "last": "2026-04-06T00:00:00"
+        },
+        "38": {
+          "rows": 25,
+          "values": 25,
+          "first": "2024-03-20T00:00:00",
+          "last": "2026-04-06T00:00:00"
+        },
+        "41": {
+          "rows": 26,
+          "values": 26,
+          "first": "2024-03-20T00:00:00",
+          "last": "2026-04-06T00:00:00"
+        },
+        "112": {
+          "rows": 25,
+          "values": 25,
+          "first": "2024-03-20T00:00:00",
+          "last": "2026-04-06T00:00:00"
+        },
+        "113": {
+          "rows": 25,
+          "values": 25,
+          "first": "2024-03-20T00:00:00",
+          "last": "2026-04-06T00:00:00"
+        },
+        "114": {
+          "rows": 24,
+          "values": 24,
+          "first": "2024-03-20T00:00:00",
+          "last": "2026-04-06T00:00:00"
+        },
+        "43": {
+          "rows": 4,
+          "values": 4,
+          "first": "2024-04-20T00:00:00",
+          "last": "2025-12-29T00:00:00"
+        }
+      }
+    }
+  ]
+}

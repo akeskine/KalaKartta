@@ -119,6 +119,7 @@ class SettingsManager(
     private val iceObservationDialog: IceObservationDialog by lazy {
         IceObservationDialog(
             activity = activity,
+            settingsStore = settingsStore,
             locationProvider = { (activity as? MainActivity)?.getCurrentMapCenterCoordinates() },
             onCenterMap = { lat, lon -> (activity as? MainActivity)?.centerMapOnCoordinates(lat, lon) },
             onShowDialog = ::showDialog

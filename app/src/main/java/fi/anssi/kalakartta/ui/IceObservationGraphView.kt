@@ -9,6 +9,9 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
 import fi.anssi.kalakartta.utils.IceObservation
+import fi.anssi.kalakartta.utils.IceMeasurement
+import fi.anssi.kalakartta.utils.IceObservationSeries
+import fi.anssi.kalakartta.utils.IceSegment
 import java.util.Calendar
 import java.util.TimeZone
 import kotlin.math.abs
@@ -30,7 +33,19 @@ class IceObservationGraphView(context: Context, private val onWindowChanged: (Lo
     private val line = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = 0xff2196f3.toInt(); strokeWidth = 2 * density; style = Paint.Style.STROKE
     }
-    private val dot = Paint(line).apply { style = Paint.Style.FILL }
+    private val seriesPaints = IceMeasurement.entries.associateWith { measurement ->
+        Paint(line).apply {
+            color = measurement.color
+            strokeWidth = (if (measurement == IceMeasurement.TOTAL) 3.5f else 1.7f) * density
+        }
+    }
+    private val missingPaint = Paint(line).apply {
+        color = 0xff9e9e9e.toInt()
+        pathEffect = DashPathEffect(floatArrayOf(5 * density, 4 * density), 0f)
+    }
+    private val dot = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
+    private var measurements = emptyList<IceMeasurement>()
+    private var segments = emptyMap<IceMeasurement, List<IceSegment>>()
     private var points = emptyList<IceObservation>()
     private var anchor: Long? = null
     private var timeOffset = 0L
@@ -54,6 +69,8 @@ class IceObservationGraphView(context: Context, private val onWindowChanged: (Lo
 
     fun setObservations(value: List<IceObservation>) {
         points = value.sortedBy { it.time }
+        measurements = IceMeasurement.entries.filter { type -> points.any { (it.values[type] ?: -1) >= 0 } }
+        segments = measurements.filter { it.centimeters }.associateWith { IceObservationSeries.segments(points, it) }
         if (points.isEmpty()) {
             anchor = null
             timeOffset = 0L
@@ -72,12 +89,14 @@ class IceObservationGraphView(context: Context, private val onWindowChanged: (Lo
     }
 
     fun visibleStart(): Long = bounds().first
+    fun availableMeasurements(): List<IceMeasurement> = measurements
 
     override fun performClick(): Boolean { super.performClick(); return true }
 
     private fun maximumForWindow(): Int {
         val (start, end) = bounds()
-        val maximum = points.asSequence().filter { it.time in start..end }.maxOfOrNull { it.thicknessCm } ?: 0
+        val maximum = points.asSequence().filter { it.time in start..end }
+            .flatMap { it.values.asSequence() }.filter { it.key.centimeters }.maxOfOrNull { it.value } ?: 0
         return maxOf(50, ceil(maximum / 10.0).toInt() * 10)
     }
 
@@ -155,7 +174,7 @@ class IceObservationGraphView(context: Context, private val onWindowChanged: (Lo
         val bottom = height - 42 * density
         if (right <= left || bottom <= top) return
         val (start, end) = bounds()
-        val visible = points.filter { it.time in start..end && it.thicknessCm >= 0 }
+        val visible = points.filter { it.time in start..end }
         val maximum = dragMaximum ?: maximumForWindow()
         fun x(time: Long) = left + ((time - start).toDouble() / (end - start) * (right - left)).toFloat()
         fun y(cm: Int) = bottom - (bottom - top) * cm / maximum
@@ -179,17 +198,35 @@ class IceObservationGraphView(context: Context, private val onWindowChanged: (Lo
         }
         canvas.drawLine(left, top, left, bottom, text)
         canvas.drawLine(left, bottom, right, bottom, text)
-        val samples = points.filter { it.thicknessCm >= 0 }
-        val drawing = listOfNotNull(samples.lastOrNull { it.time < start }) + visible + listOfNotNull(samples.firstOrNull { it.time > end })
         val saved = canvas.save()
         canvas.clipRect(left, top - 3 * density, right, bottom + density)
-        val path = Path()
-        drawing.forEachIndexed { index, point ->
-            if (index == 0 || point.time - drawing[index - 1].time > 45L * 86_400_000) path.moveTo(x(point.time), y(point.thicknessCm))
-            else path.lineTo(x(point.time), y(point.thicknessCm))
+        measurements.filter { it.centimeters }.forEach { measurement ->
+            val paint = seriesPaints.getValue(measurement)
+            missingPaint.strokeWidth = paint.strokeWidth
+            segments[measurement].orEmpty().filter { it.last.time >= start && it.first.time <= end }.forEach { segment ->
+                val firstValue = segment.first.values.getValue(measurement)
+                val lastValue = segment.last.values.getValue(measurement)
+                canvas.drawLine(x(segment.first.time), y(firstValue), x(segment.last.time), y(lastValue),
+                    if (segment.missing) missingPaint else paint)
+            }
+            dot.color = measurement.color
+            visible.forEach { point ->
+                point.values[measurement]?.takeIf { it >= 0 }?.let { cm ->
+                    canvas.drawCircle(x(point.time), y(cm), 2.5f * density, dot)
+                }
+            }
         }
-        canvas.drawPath(path, line)
-        visible.forEach { canvas.drawCircle(x(it.time), y(it.thicknessCm), 3 * density, dot) }
+        dot.color = IceMeasurement.WEAK.color
+        visible.filter { it.values.containsKey(IceMeasurement.WEAK) }.forEach { point ->
+            val at = x(point.time)
+            val marker = Path().apply {
+                moveTo(at, top + 2 * density)
+                lineTo(at - 4 * density, top + 9 * density)
+                lineTo(at + 4 * density, top + 9 * density)
+                close()
+            }
+            canvas.drawPath(marker, dot)
+        }
         canvas.restoreToCount(saved)
         val firstYear = calendar(start).get(Calendar.YEAR)
         val lastYear = calendar(end).get(Calendar.YEAR)

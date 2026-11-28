@@ -143,6 +143,10 @@ class SettingsStore(private val preferences: SharedPreferences) {
         get() = preferences.getBoolean(SettingsKeys.WEATHER_ENABLED, SettingsDefaults.WEATHER_ENABLED)
         set(value) { preferences.edit().putBoolean(SettingsKeys.WEATHER_ENABLED, value).apply() }
 
+    var iceIncludeOldStations: Boolean
+        get() = preferences.getBoolean(SettingsKeys.ICE_INCLUDE_OLD_STATIONS, false)
+        set(value) { preferences.edit().putBoolean(SettingsKeys.ICE_INCLUDE_OLD_STATIONS, value).apply() }
+
     var automaticMissingWeatherUpdate: Boolean
         get() = preferences.getBoolean(
             SettingsKeys.AUTOMATIC_MISSING_WEATHER_UPDATE,

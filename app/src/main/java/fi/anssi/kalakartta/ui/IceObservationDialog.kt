@@ -1,6 +1,9 @@
 package fi.anssi.kalakartta.ui
 
 import android.view.View
+import android.text.SpannableStringBuilder
+import android.text.Spanned
+import android.text.style.ForegroundColorSpan
 import android.widget.*
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -8,6 +11,7 @@ import androidx.lifecycle.lifecycleScope
 import fi.anssi.kalakartta.utils.IceObservation
 import fi.anssi.kalakartta.utils.IceObservationService
 import fi.anssi.kalakartta.utils.IceStation
+import fi.anssi.kalakartta.utils.IceMeasurement
 import kotlinx.coroutines.*
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -16,11 +20,12 @@ import java.util.TimeZone
 
 class IceObservationDialog(
     private val activity: AppCompatActivity,
+    private val settingsStore: SettingsStore,
     private val locationProvider: () -> Pair<Double, Double>?,
     private val onCenterMap: (Double, Double) -> Unit,
     private val onShowDialog: (AlertDialog) -> Unit
 ) {
-    private val service = IceObservationService()
+    private val service = IceObservationService(activity.getSharedPreferences("ice_observation_cache", AppCompatActivity.MODE_PRIVATE))
 
     // Each opening owns its views, selection and requests; closed dialogs cannot update a new one.
     fun show() = Session().show()
@@ -32,22 +37,37 @@ class IceObservationDialog(
         private var requestVersion = 0
         private val loaded = mutableListOf<IceObservation>()
         private var station: IceStation? = null
+        private var stationChoices = emptyList<IceStation>()
         private var exhausted = false
         private var loading = false
         private var historyRequested = false
-        private var offset = 0
         private val density = activity.resources.displayMetrics.density
         private val stationInfo = TextView(activity).apply { visibility = View.GONE }
         private val latestObservation = TextView(activity).apply {
             visibility = View.GONE
             setPadding(0, (12 * density).toInt(), 0, (8 * density).toInt())
         }
-        private val selectorHeading = TextView(activity).apply {
-            text = "Lähimmät muut havaintopaikat:"
-            visibility = View.GONE
+        private val includeOld = CheckBox(activity).apply {
+            text = "myös vanhat"
+            textSize = 12f
+            isChecked = settingsStore.iceIncludeOldStations
+        }
+        private val selectorHeading = LinearLayout(activity).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = android.view.Gravity.CENTER_VERTICAL
             setPadding(0, (12 * density).toInt(), 0, (4 * density).toInt())
+            addView(TextView(activity).apply { text = "Muut havaintopaikat ("; textSize = 12f })
+            addView(includeOld)
+            addView(TextView(activity).apply { text = ")"; textSize = 12f })
         }
         private val status = TextView(activity).apply { visibility = View.GONE }
+        private val legend = TextView(activity).apply {
+            textSize = 10f
+            includeFontPadding = false
+            setLineSpacing(0f, 1f)
+            setPadding(0, (2 * density).toInt(), 0, 0)
+            visibility = View.GONE
+        }
         private val spinner = ProgressBar(activity).apply { visibility = View.GONE }
         private val graph = IceObservationGraphView(activity) {
             historyRequested = true
@@ -74,6 +94,7 @@ class IceObservationDialog(
                     gravity = android.view.Gravity.CENTER_HORIZONTAL
                 })
                 addView(graph)
+                addView(legend)
                 addView(selectorHeading)
                 addView(selector)
             }
@@ -82,6 +103,10 @@ class IceObservationDialog(
                 .setPositiveButton("Takaisin", null).create()
             dialog.setOnDismissListener { scope.cancel() }
             onShowDialog(dialog)
+            includeOld.setOnCheckedChangeListener { _, checked ->
+                settingsStore.iceIncludeOldStations = checked
+                loadStations()
+            }
             loadStations()
         }
 
@@ -116,53 +141,86 @@ class IceObservationDialog(
             }
         }
 
+        private fun distanceTo(value: IceStation, latitude: Double, longitude: Double): Float {
+            val result = FloatArray(1)
+            android.location.Location.distanceBetween(latitude, longitude, value.latitude, value.longitude, result)
+            return result[0]
+        }
+
         private fun loadStations() {
-            val center = locationProvider()
+            val center = station?.let { it.latitude to it.longitude } ?: locationProvider()
             if (center == null) { message("Kartan sijaintia ei saatu."); return }
+            val showOld = includeOld.isChecked
+            selector.isEnabled = false
             runRequest {
-                val near = withContext(Dispatchers.IO) { service.stationsNear(center.first, center.second) }
-                if (near.isEmpty()) {
-                    message("Lähialueelta ei löytynyt jäänpaksuushavaintoja.")
+                stationChoices = withContext(Dispatchers.IO) { service.stations(showOld) }
+                val current = station
+                val selected = current?.takeIf { selected -> stationChoices.any { it.id == selected.id } }
+                    ?: stationChoices.minByOrNull { distanceTo(it, center.first, center.second) }
+                if (selected == null) {
+                    station = null
+                    loaded.clear()
+                    graph.setObservations(emptyList())
+                    stationInfo.visibility = View.GONE
+                    latestObservation.visibility = View.GONE
+                    legend.visibility = View.GONE
+                    selector.onItemSelectedListener = null
+                    selector.visibility = View.GONE
+                    message(if (showOld) "Jäähavaintoasemia ei löytynyt." else "Alle kaksi vuotta vanhoja jäähavaintoja ei löytynyt.")
                     return@runRequest
                 }
-                val labels = near.map {
-                    val name = displayName(it.first)
-                    "$name (${(it.second / 1000).toInt()} km)"
+                if (current?.id != selected.id || loaded.isEmpty()) {
+                    selectStation(selected, centerMap = current != null)
+                } else {
+                    refreshStationSelector()
+                    message(null)
                 }
-                selector.adapter = object : ArrayAdapter<String>(activity, android.R.layout.simple_spinner_item, labels) {
-                    override fun getView(position: Int, convertView: View?, parent: android.view.ViewGroup): View =
-                        super.getView(position, convertView, parent).apply {
-                            (this as? TextView)?.apply {
-                                maxLines = 1
-                                ellipsize = android.text.TextUtils.TruncateAt.END
-                            }
+            }
+        }
+
+        private fun refreshStationSelector() {
+            val current = station ?: return
+            val near = stationChoices.asSequence().filter { it.id != current.id }
+                .map { it to distanceTo(it, current.latitude, current.longitude) }
+                .filter { it.second <= 300_000f }.sortedBy { it.second }.toList()
+            val labels = listOf(if (near.isEmpty()) "Ei muita havaintopaikkoja 300 km säteellä" else "Valitse havaintopaikka") +
+                near.map { "${displayName(it.first)} (${(it.second / 1000).toInt()} km)" }
+            selector.onItemSelectedListener = null
+            selector.adapter = object : ArrayAdapter<String>(activity, android.R.layout.simple_spinner_item, labels) {
+                override fun getView(position: Int, convertView: View?, parent: android.view.ViewGroup): View =
+                    super.getView(position, convertView, parent).apply {
+                        (this as? TextView)?.apply {
+                            maxLines = 1
+                            ellipsize = android.text.TextUtils.TruncateAt.END
                         }
-                }.apply { setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item) }
-                selector.visibility = View.VISIBLE
-                selectorHeading.visibility = View.VISIBLE
-                selector.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-                    override fun onNothingSelected(parent: AdapterView<*>?) = Unit
-                    override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
-                        val selected = near[position].first
-                        if (station?.id != selected.id) selectStation(selected, centerMap = true)
                     }
+            }.apply { setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item) }
+            selector.setSelection(0, false)
+            selector.visibility = View.VISIBLE
+            selector.isEnabled = near.isNotEmpty()
+            selector.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+                override fun onNothingSelected(parent: AdapterView<*>?) = Unit
+                override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                    val selected = near.getOrNull(position - 1)?.first ?: return
+                    selectStation(selected, centerMap = true)
                 }
-                selectStation(near.first().first, centerMap = false)
             }
         }
 
         private fun selectStation(selected: IceStation, centerMap: Boolean) {
             station = selected
+            refreshStationSelector()
             stationInfo.text = "Havaintoasema: ${displayName(selected)}."
             stationInfo.visibility = View.VISIBLE
             latestObservation.text = ""
             latestObservation.visibility = View.GONE
             if (centerMap) onCenterMap(selected.latitude, selected.longitude)
             loaded.clear()
-            offset = 0
             exhausted = false
             historyRequested = false
             graph.setObservations(emptyList())
+            legend.text = ""
+            legend.visibility = View.GONE
             message(null)
             runRequest {
                 appendPage(selected, 10)
@@ -177,18 +235,56 @@ class IceObservationDialog(
             value.name.split(',').take(2).joinToString(", ") { it.trim() }
 
         private suspend fun appendPage(selected: IceStation, count: Int) {
-            val rows = withContext(Dispatchers.IO) { service.observations(selected.id, offset, count) }
-            offset += rows.size
-            exhausted = rows.size < count
-            loaded.addAll(rows)
+            val before = loaded.minOfOrNull { it.time }
+            val page = withContext(Dispatchers.IO) { service.observations(selected.id, before, count) }
+            exhausted = !page.hasMore
+            loaded.addAll(page.observations)
             graph.setObservations(loaded.distinctBy { it.time })
+            updateLegend()
             loaded.maxByOrNull { it.time }?.let { latest ->
                 val date = SimpleDateFormat("d.M.yyyy", Locale("fi", "FI")).apply {
                     timeZone = TimeZone.getTimeZone("UTC")
                 }.format(Date(latest.time))
-                latestObservation.text = "Viimeisin havainto: $date: ${latest.thicknessCm} cm"
+                val total = latest.values[IceMeasurement.TOTAL]
+                val description = when {
+                    total != null -> "$total cm"
+                    latest.values.containsKey(IceMeasurement.WEAK) -> "heikko jää, ei paksuusmittausta"
+                    else -> "kokonaispaksuutta ei mitattu"
+                }
+                latestObservation.text = "Viimeisin havainto: $date: $description"
                 latestObservation.visibility = View.VISIBLE
             }
+        }
+
+        private fun updateLegend() {
+            val latestValues = loaded.maxByOrNull { it.time }?.values.orEmpty()
+            val types = graph.availableMeasurements().sortedWith(
+                compareBy<IceMeasurement> {
+                    when (it) {
+                        IceMeasurement.TOTAL -> 0
+                        IceMeasurement.WATER_LEVEL -> 1
+                        IceMeasurement.WEAK -> 3
+                        else -> 2
+                    }
+                }.thenByDescending { latestValues[it] ?: Int.MIN_VALUE }
+            )
+            val labels = SpannableStringBuilder()
+            types.forEachIndexed { index, type ->
+                if (index > 0) labels.append('\n')
+                val start = labels.length
+                labels.append(if (type.centimeters) "━━" else "▲")
+                labels.setSpan(ForegroundColorSpan(type.color), start, labels.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                labels.append('\u00a0').append(type.label)
+            }
+            if (types.any { it.centimeters }) {
+                labels.append('\n')
+                val start = labels.length
+                labels.append("┄┄")
+                labels.setSpan(ForegroundColorSpan(0xff9e9e9e.toInt()), start, labels.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                labels.append(" Puuttuva / interpoloitu · cm")
+            }
+            legend.text = labels
+            legend.visibility = if (types.isEmpty()) View.GONE else View.VISIBLE
         }
 
         private fun loadOlder() {
