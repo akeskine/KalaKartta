@@ -32,6 +32,7 @@ import fi.anssi.kalakartta.data.FishDiaryPage
 import fi.anssi.kalakartta.data.FishDiarySearchDictionary
 import fi.anssi.kalakartta.data.Media
 import fi.anssi.kalakartta.utils.FishDiaryPageSearchQuery
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -55,6 +56,9 @@ class DiaryActivity : AppCompatActivity() {
     private lateinit var searchProgress: ProgressBar
     private lateinit var searchResultsRecyclerView: LinearLayout
     private lateinit var loadMoreSearchButton: Button
+    private lateinit var generateMissingDaysButton: TextView
+    private var isGeneratingMissingDays = false
+    private var diaryLoadRequestId = 0L
     private var allDiaryPages: List<FishDiaryPage> = emptyList()
     private var currentCalendar = Calendar.getInstance(TimeZone.getTimeZone("Europe/Helsinki"))
     private var selectedCalendar = Calendar.getInstance(TimeZone.getTimeZone("Europe/Helsinki"))
@@ -131,6 +135,8 @@ class DiaryActivity : AppCompatActivity() {
             }
         })
         findViewById<View>(R.id.addDiaryPageButton).setOnClickListener { openNewPage() }
+        generateMissingDaysButton = findViewById(R.id.generateMissingDaysButton)
+        generateMissingDaysButton.setOnClickListener { generateMissingDays() }
         searchButton.setOnClickListener { performSearch(searchEdit.text.toString()) }
         clearSearchButton.setOnClickListener { searchEdit.text.clear() }
         searchEdit.setOnEditorActionListener { _, actionId, _ ->
@@ -177,13 +183,43 @@ class DiaryActivity : AppCompatActivity() {
     }
 
     private fun loadDiaryPages() {
+        val requestId = ++diaryLoadRequestId
         if (isSearchMode) performSearch(searchQuery)
         lifecycleScope.launch {
-            allDiaryPages = withContext(Dispatchers.IO) {
-                db.fishDiaryPageDao().getAll()
+            val (pages, hasMissingDays) = withContext(Dispatchers.IO) {
+                val pages = db.fishDiaryPageDao().getAll()
                     .sortedWith(compareBy<FishDiaryPage> { it.startDate }.thenBy { it.id })
+                val missing = DiaryPageGenerator.missingDays(db.fishingSessionDao().getAll(), pages)
+                pages to missing.isNotEmpty()
             }
+            if (requestId != diaryLoadRequestId) return@launch
+            allDiaryPages = pages
+            generateMissingDaysButton.visibility = if (hasMissingDays) View.VISIBLE else View.GONE
             if (!isSearchMode) selectDate(selectedCalendar)
+        }
+    }
+
+    private fun generateMissingDays() {
+        if (isGeneratingMissingDays) return
+        isGeneratingMissingDays = true
+        diaryLoadRequestId++
+        generateMissingDaysButton.isEnabled = false
+        generateMissingDaysButton.setText(R.string.diary_generating_missing_days)
+        lifecycleScope.launch {
+            try {
+                val count = withContext(Dispatchers.IO) { DiaryPageGenerator.generateMissingPages(db) }
+                generateMissingDaysButton.visibility = View.GONE
+                Toast.makeText(this@DiaryActivity, getString(R.string.diary_generated_days, count), Toast.LENGTH_LONG).show()
+                loadDiaryPages()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                Toast.makeText(this@DiaryActivity, R.string.diary_generation_failed, Toast.LENGTH_LONG).show()
+            } finally {
+                isGeneratingMissingDays = false
+                generateMissingDaysButton.isEnabled = true
+                generateMissingDaysButton.setText(R.string.diary_generate_missing_days)
+            }
         }
     }
 

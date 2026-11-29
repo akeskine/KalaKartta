@@ -173,8 +173,8 @@ class EditDiaryPageActivity : AppCompatActivity() {
         val rangeEnd = Calendar.getInstance().apply { timeInMillis = normalize(selectedEnd); add(Calendar.DAY_OF_MONTH, 1) }.timeInMillis
         lifecycleScope.launch(Dispatchers.IO) {
             try {
-                val catches = db.fishCatchDao().getCatchesInRange(rangeStart, rangeEnd).filter { it.species != "UNKNOWN" && (it.eventType == null || it.eventType == fi.anssi.kalakartta.data.FishCatch.CAUGHT_FISH) }
-                val text = CatchSummaryFormatter.format(catches, db.fishSpeciesDao().getAll().associateBy { it.id })
+                val catches = db.fishCatchDao().getCatchesInRange(rangeStart, rangeEnd - 1)
+                val text = DiaryPageGenerator.catchText(catches, db.fishSpeciesDao().getAll().associateBy { it.id })
                 withContext(Dispatchers.Main) { catchEdit.setText(text); catchEdit.setSelection(text.length); changed = true }
             } catch (_: Exception) { withContext(Dispatchers.Main) { Toast.makeText(this@EditDiaryPageActivity, "Virhe saaliita luotaessa", Toast.LENGTH_LONG).show() } }
         }
@@ -186,7 +186,7 @@ class EditDiaryPageActivity : AppCompatActivity() {
         val rangeEnd = Calendar.getInstance().apply { timeInMillis = normalize(selectedEnd); add(Calendar.DAY_OF_MONTH, 1) }.timeInMillis
         lifecycleScope.launch(Dispatchers.IO) {
             try {
-                val sessions = db.fishingSessionDao().getSessionsInRange(rangeStart, rangeEnd)
+                val sessions = db.fishingSessionDao().getSessionsInRange(rangeStart, rangeEnd - 1)
                 val text = FishingSessionSummaryFormatter.format(sessions)
                 withContext(Dispatchers.Main) { storyEdit.setText(text); storyEdit.setSelection(text.length); changed = true }
             } catch (_: Exception) { withContext(Dispatchers.Main) { Toast.makeText(this@EditDiaryPageActivity, "Virhe sessioita luotaessa", Toast.LENGTH_LONG).show() } }

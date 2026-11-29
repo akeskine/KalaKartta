@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diary_generate_missing_days">Generoi puuttuvat päivät</string>
+    <string name="diary_generating_missing_days">Generoidaan puuttuvia päiviä…</string>
+    <string name="diary_generated_days">Luotiin %1$d päiväkirjasivua.</string>
+    <string name="diary_generation_failed">Puuttuvien päivien generointi epäonnistui.</string>
+</resources>
