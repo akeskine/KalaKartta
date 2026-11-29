@@ -1,0 +1,312 @@
+{
+  "2": {
+    "sourceCommit": "synthetic: f4291f3 without tripNotes (schema before MIGRATION_2_3)",
+    "createSql": [
+      "CREATE TABLE `FishCatch` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `species` TEXT NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `caughtAt` INTEGER NOT NULL, `weight` INTEGER NOT NULL, `length` INTEGER NOT NULL, `method` TEXT NOT NULL, `strikeDepth` REAL NOT NULL, `waterDepth` REAL NOT NULL, `waterTemp` REAL NOT NULL, `airTemp` REAL NOT NULL, `cloudiness` INTEGER NOT NULL, `rain` INTEGER NOT NULL, `windSpeed` REAL NOT NULL, `windDirection` INTEGER NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL)",
+      "CREATE TABLE `FishSpecies` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `small_weight` INTEGER NOT NULL, `small_length` INTEGER NOT NULL, `large_weight` INTEGER NOT NULL, `large_length` INTEGER NOT NULL, `giant_weight` INTEGER NOT NULL, `giant_length` INTEGER NOT NULL, `icon_small` TEXT NOT NULL, `icon_default` TEXT NOT NULL, `icon_large` TEXT NOT NULL, `icon_giant` TEXT NOT NULL)"
+    ]
+  },
+  "3": {
+    "sourceCommit": "f4291f3",
+    "createSql": [
+      "CREATE TABLE `FishCatch` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `species` TEXT NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `caughtAt` INTEGER NOT NULL, `weight` INTEGER NOT NULL, `length` INTEGER NOT NULL, `method` TEXT NOT NULL, `strikeDepth` REAL NOT NULL, `waterDepth` REAL NOT NULL, `waterTemp` REAL NOT NULL, `airTemp` REAL NOT NULL, `cloudiness` INTEGER NOT NULL, `rain` INTEGER NOT NULL, `windSpeed` REAL NOT NULL, `windDirection` INTEGER NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL, `tripNotes` TEXT NOT NULL)",
+      "CREATE TABLE `FishSpecies` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `small_weight` INTEGER NOT NULL, `small_length` INTEGER NOT NULL, `large_weight` INTEGER NOT NULL, `large_length` INTEGER NOT NULL, `giant_weight` INTEGER NOT NULL, `giant_length` INTEGER NOT NULL, `icon_small` TEXT NOT NULL, `icon_default` TEXT NOT NULL, `icon_large` TEXT NOT NULL, `icon_giant` TEXT NOT NULL)"
+    ]
+  },
+  "4": {
+    "sourceCommit": "9ac3ed6",
+    "createSql": [
+      "CREATE TABLE `FishCatch` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `species` TEXT NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `caughtAt` INTEGER NOT NULL, `weight` INTEGER NOT NULL, `length` INTEGER NOT NULL, `method` TEXT NOT NULL, `strikeDepth` REAL NOT NULL, `waterDepth` REAL NOT NULL, `waterTemp` REAL NOT NULL, `airTemp` REAL NOT NULL, `cloudiness` INTEGER NOT NULL, `rain` INTEGER NOT NULL, `windSpeed` REAL NOT NULL, `windDirection` INTEGER NOT NULL, `pressure` REAL NOT NULL, `weatherSource` TEXT NOT NULL, `weatherTime` INTEGER NOT NULL, `weatherStation` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL, `tripNotes` TEXT NOT NULL)",
+      "CREATE TABLE `FishSpecies` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `small_weight` INTEGER NOT NULL, `small_length` INTEGER NOT NULL, `large_weight` INTEGER NOT NULL, `large_length` INTEGER NOT NULL, `giant_weight` INTEGER NOT NULL, `giant_length` INTEGER NOT NULL, `icon_small` TEXT NOT NULL, `icon_default` TEXT NOT NULL, `icon_large` TEXT NOT NULL, `icon_giant` TEXT NOT NULL)",
+      "CREATE TABLE `WeatherError` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `timestamp` INTEGER NOT NULL, `message` TEXT NOT NULL, `catchId` INTEGER)"
+    ]
+  },
+  "5": {
+    "sourceCommit": "798c197",
+    "createSql": [
+      "CREATE TABLE `FishCatch` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `species` TEXT NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `caughtAt` INTEGER NOT NULL, `weight` INTEGER, `length` INTEGER, `method` TEXT NOT NULL, `strikeDepth` REAL, `waterDepth` REAL, `waterTemp` REAL, `airTemp` REAL, `cloudiness` INTEGER, `rain` INTEGER, `rainHourMm` REAL, `windSpeed` REAL, `windDirection` INTEGER, `pressure` REAL, `weatherSource` TEXT NOT NULL, `weatherTime` INTEGER, `weatherStation` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL, `tripNotes` TEXT NOT NULL, `weatherDataCompleteTime` INTEGER)",
+      "CREATE TABLE `FishSpecies` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `small_weight` INTEGER NOT NULL, `small_length` INTEGER NOT NULL, `large_weight` INTEGER NOT NULL, `large_length` INTEGER NOT NULL, `giant_weight` INTEGER NOT NULL, `giant_length` INTEGER NOT NULL, `icon_small` TEXT NOT NULL, `icon_default` TEXT NOT NULL, `icon_large` TEXT NOT NULL, `icon_giant` TEXT NOT NULL)",
+      "CREATE TABLE `WeatherError` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `timestamp` INTEGER NOT NULL, `message` TEXT NOT NULL, `catchId` INTEGER)"
+    ]
+  },
+  "6": {
+    "sourceCommit": "13c2c4e",
+    "createSql": [
+      "CREATE TABLE `FishCatch` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `species` TEXT NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `caughtAt` INTEGER NOT NULL, `weight` INTEGER, `length` INTEGER, `method` TEXT NOT NULL, `strikeDepth` REAL, `waterDepth` REAL, `waterTemp` REAL, `airTemp` REAL, `cloudiness` INTEGER, `rain` INTEGER, `rainHourMm` REAL, `windSpeed` REAL, `windDirection` INTEGER, `pressure` REAL, `weatherSource` TEXT NOT NULL, `weatherTime` INTEGER, `weatherStation` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL, `tripNotes` TEXT NOT NULL, `weatherDataCompleteTime` INTEGER)",
+      "CREATE TABLE `FishSpecies` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `small_weight` INTEGER NOT NULL, `small_length` INTEGER NOT NULL, `large_weight` INTEGER NOT NULL, `large_length` INTEGER NOT NULL, `giant_weight` INTEGER NOT NULL, `giant_length` INTEGER NOT NULL, `icon_small` TEXT NOT NULL, `icon_default` TEXT NOT NULL, `icon_large` TEXT NOT NULL, `icon_giant` TEXT NOT NULL)",
+      "CREATE TABLE `WeatherError` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `timestamp` INTEGER NOT NULL, `message` TEXT NOT NULL, `catchId` INTEGER)",
+      "CREATE TABLE `PlaceOfInterest` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `typeId` TEXT NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `name` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL)",
+      "CREATE TABLE `PlaceOfInterestType` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `icon` TEXT NOT NULL)"
+    ]
+  },
+  "7": {
+    "sourceCommit": "1ee7feb",
+    "createSql": [
+      "CREATE TABLE `FishCatch` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `species` TEXT NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `caughtAt` INTEGER NOT NULL, `weight` INTEGER, `length` INTEGER, `method` TEXT NOT NULL, `strikeDepth` REAL, `waterDepth` REAL, `waterTemp` REAL, `airTemp` REAL, `cloudiness` INTEGER, `rain` INTEGER, `rainHourMm` REAL, `windSpeed` REAL, `windDirection` INTEGER, `pressure` REAL, `weatherSource` TEXT NOT NULL, `weatherTime` INTEGER, `weatherStation` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL, `tripNotes` TEXT NOT NULL, `weatherDataCompleteTime` INTEGER)",
+      "CREATE TABLE `FishSpecies` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `small_weight` INTEGER NOT NULL, `small_length` INTEGER NOT NULL, `large_weight` INTEGER NOT NULL, `large_length` INTEGER NOT NULL, `giant_weight` INTEGER NOT NULL, `giant_length` INTEGER NOT NULL, `icon_small` TEXT NOT NULL, `icon_default` TEXT NOT NULL, `icon_large` TEXT NOT NULL, `icon_giant` TEXT NOT NULL)",
+      "CREATE TABLE `WeatherError` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `timestamp` INTEGER NOT NULL, `message` TEXT NOT NULL, `catchId` INTEGER)",
+      "CREATE TABLE `PlaceOfInterest` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `typeId` TEXT NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `name` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL)",
+      "CREATE TABLE `PlaceOfInterestType` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `icon` TEXT NOT NULL, `sortOrder` INTEGER NOT NULL)"
+    ]
+  },
+  "8": {
+    "sourceCommit": "d5379c6",
+    "createSql": [
+      "CREATE TABLE `FishCatch` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `species` TEXT NOT NULL, `eventType` TEXT, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `caughtAt` INTEGER NOT NULL, `weight` INTEGER, `length` INTEGER, `method` TEXT NOT NULL, `strikeDepth` REAL, `waterDepth` REAL, `waterTemp` REAL, `airTemp` REAL, `cloudiness` INTEGER, `rain` INTEGER, `rainHourMm` REAL, `windSpeed` REAL, `windDirection` INTEGER, `pressure` REAL, `weatherSource` TEXT NOT NULL, `weatherTime` INTEGER, `weatherStation` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL, `tripNotes` TEXT NOT NULL, `weatherDataCompleteTime` INTEGER)",
+      "CREATE TABLE `FishSpecies` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `small_weight` INTEGER NOT NULL, `small_length` INTEGER NOT NULL, `large_weight` INTEGER NOT NULL, `large_length` INTEGER NOT NULL, `giant_weight` INTEGER NOT NULL, `giant_length` INTEGER NOT NULL, `icon_small` TEXT NOT NULL, `icon_default` TEXT NOT NULL, `icon_large` TEXT NOT NULL, `icon_giant` TEXT NOT NULL)",
+      "CREATE TABLE `WeatherError` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `timestamp` INTEGER NOT NULL, `message` TEXT NOT NULL, `catchId` INTEGER)",
+      "CREATE TABLE `PlaceOfInterest` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `typeId` TEXT NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `name` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL)",
+      "CREATE TABLE `PlaceOfInterestType` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `icon` TEXT NOT NULL, `sortOrder` INTEGER NOT NULL)"
+    ]
+  },
+  "9": {
+    "sourceCommit": "2b996e9",
+    "createSql": [
+      "CREATE TABLE `FishCatch` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `species` TEXT NOT NULL, `eventType` TEXT, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `caughtAt` INTEGER, `weight` INTEGER, `length` INTEGER, `method` TEXT NOT NULL, `strikeDepth` REAL, `waterDepth` REAL, `waterTemp` REAL, `airTemp` REAL, `cloudiness` INTEGER, `rain` INTEGER, `rainHourMm` REAL, `windSpeed` REAL, `windDirection` INTEGER, `pressure` REAL, `weatherSource` TEXT NOT NULL, `weatherTime` INTEGER, `weatherStation` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL, `tripNotes` TEXT NOT NULL, `weatherDataCompleteTime` INTEGER)",
+      "CREATE TABLE `FishSpecies` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `small_weight` INTEGER NOT NULL, `small_length` INTEGER NOT NULL, `large_weight` INTEGER NOT NULL, `large_length` INTEGER NOT NULL, `giant_weight` INTEGER NOT NULL, `giant_length` INTEGER NOT NULL, `icon_small` TEXT NOT NULL, `icon_default` TEXT NOT NULL, `icon_large` TEXT NOT NULL, `icon_giant` TEXT NOT NULL)",
+      "CREATE TABLE `WeatherError` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `timestamp` INTEGER NOT NULL, `message` TEXT NOT NULL, `catchId` INTEGER)",
+      "CREATE TABLE `PlaceOfInterest` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `typeId` TEXT NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `name` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL)",
+      "CREATE TABLE `PlaceOfInterestType` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `icon` TEXT NOT NULL, `sortOrder` INTEGER NOT NULL)"
+    ]
+  },
+  "10": {
+    "sourceCommit": "70dd287",
+    "createSql": [
+      "CREATE TABLE `FishCatch` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `species` TEXT NOT NULL, `eventType` TEXT, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `caughtAt` INTEGER, `weight` INTEGER, `length` INTEGER, `method` TEXT NOT NULL, `strikeDepth` REAL, `waterDepth` REAL, `waterTemp` REAL, `airTemp` REAL, `cloudiness` INTEGER, `rain` INTEGER, `rainHourMm` REAL, `windSpeed` REAL, `windDirection` INTEGER, `pressure` REAL, `weatherSource` TEXT NOT NULL, `weatherTime` INTEGER, `weatherStation` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL, `tripNotes` TEXT NOT NULL, `fisherman` TEXT NOT NULL, `weatherDataCompleteTime` INTEGER)",
+      "CREATE TABLE `FishSpecies` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `small_weight` INTEGER NOT NULL, `small_length` INTEGER NOT NULL, `large_weight` INTEGER NOT NULL, `large_length` INTEGER NOT NULL, `giant_weight` INTEGER NOT NULL, `giant_length` INTEGER NOT NULL, `icon_small` TEXT NOT NULL, `icon_default` TEXT NOT NULL, `icon_large` TEXT NOT NULL, `icon_giant` TEXT NOT NULL)",
+      "CREATE TABLE `WeatherError` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `timestamp` INTEGER NOT NULL, `message` TEXT NOT NULL, `catchId` INTEGER)",
+      "CREATE TABLE `PlaceOfInterest` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `typeId` TEXT NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `name` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL)",
+      "CREATE TABLE `PlaceOfInterestType` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `icon` TEXT NOT NULL, `sortOrder` INTEGER NOT NULL)"
+    ]
+  },
+  "11": {
+    "sourceCommit": "8a5e49b",
+    "createSql": [
+      "CREATE TABLE `FishCatch` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `species` TEXT NOT NULL, `eventType` TEXT, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `caughtAt` INTEGER, `weight` INTEGER, `length` INTEGER, `method` TEXT NOT NULL, `strikeDepth` REAL, `waterDepth` REAL, `waterTemp` REAL, `airTemp` REAL, `cloudiness` INTEGER, `rain` INTEGER, `rainHourMm` REAL, `windSpeed` REAL, `windDirection` INTEGER, `pressure` REAL, `weatherSource` TEXT NOT NULL, `weatherTime` INTEGER, `weatherStation` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL, `tripNotes` TEXT NOT NULL, `fisherman` TEXT NOT NULL, `otherSpecies` TEXT, `weatherDataCompleteTime` INTEGER)",
+      "CREATE TABLE `FishSpecies` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `small_weight` INTEGER NOT NULL, `small_length` INTEGER NOT NULL, `large_weight` INTEGER NOT NULL, `large_length` INTEGER NOT NULL, `giant_weight` INTEGER NOT NULL, `giant_length` INTEGER NOT NULL, `icon_small` TEXT NOT NULL, `icon_default` TEXT NOT NULL, `icon_large` TEXT NOT NULL, `icon_giant` TEXT NOT NULL)",
+      "CREATE TABLE `WeatherError` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `timestamp` INTEGER NOT NULL, `message` TEXT NOT NULL, `catchId` INTEGER)",
+      "CREATE TABLE `PlaceOfInterest` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `typeId` TEXT NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `name` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL)",
+      "CREATE TABLE `PlaceOfInterestType` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `icon` TEXT NOT NULL, `sortOrder` INTEGER NOT NULL)"
+    ]
+  },
+  "12": {
+    "sourceCommit": "21140b9",
+    "createSql": [
+      "CREATE TABLE `FishCatch` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `species` TEXT NOT NULL, `eventType` TEXT, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `caughtAt` INTEGER, `weight` INTEGER, `length` INTEGER, `method` TEXT NOT NULL, `strikeDepth` REAL, `waterDepth` REAL, `waterTemp` REAL, `airTemp` REAL, `cloudiness` INTEGER, `rain` INTEGER, `rainHourMm` REAL, `windSpeed` REAL, `windDirection` INTEGER, `pressure` REAL, `weatherSource` TEXT NOT NULL, `weatherTime` INTEGER, `weatherStation` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL, `tripNotes` TEXT NOT NULL, `fisherman` TEXT NOT NULL, `otherSpecies` TEXT, `weatherDataCompleteTime` INTEGER)",
+      "CREATE TABLE `FishSpecies` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `small_weight` INTEGER NOT NULL, `small_length` INTEGER NOT NULL, `large_weight` INTEGER NOT NULL, `large_length` INTEGER NOT NULL, `giant_weight` INTEGER NOT NULL, `giant_length` INTEGER NOT NULL, `icon_small` TEXT NOT NULL, `icon_default` TEXT NOT NULL, `icon_large` TEXT NOT NULL, `icon_giant` TEXT NOT NULL, `favourite_fish` INTEGER NOT NULL, `sortOrder` INTEGER NOT NULL)",
+      "CREATE TABLE `WeatherError` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `timestamp` INTEGER NOT NULL, `message` TEXT NOT NULL, `catchId` INTEGER)",
+      "CREATE TABLE `PlaceOfInterest` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `typeId` TEXT NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `name` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL)",
+      "CREATE TABLE `PlaceOfInterestType` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `icon` TEXT NOT NULL, `sortOrder` INTEGER NOT NULL)"
+    ]
+  },
+  "13": {
+    "sourceCommit": "6171ef5",
+    "createSql": [
+      "CREATE TABLE `FishCatch` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `species` TEXT NOT NULL, `eventType` TEXT, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `caughtAt` INTEGER, `weight` INTEGER, `length` INTEGER, `method` TEXT NOT NULL, `strikeDepth` REAL, `waterDepth` REAL, `waterTemp` REAL, `airTemp` REAL, `cloudiness` INTEGER, `rain` INTEGER, `rainHourMm` REAL, `windSpeed` REAL, `windDirection` INTEGER, `pressure` REAL, `weatherSource` TEXT NOT NULL, `weatherTime` INTEGER, `weatherStation` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL, `tripNotes` TEXT NOT NULL, `fisherman` TEXT NOT NULL, `otherSpecies` TEXT, `weatherDataCompleteTime` INTEGER)",
+      "CREATE TABLE `FishSpecies` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `small_weight` INTEGER NOT NULL, `small_length` INTEGER NOT NULL, `large_weight` INTEGER NOT NULL, `large_length` INTEGER NOT NULL, `giant_weight` INTEGER NOT NULL, `giant_length` INTEGER NOT NULL, `icon_small` TEXT NOT NULL, `icon_default` TEXT NOT NULL, `icon_large` TEXT NOT NULL, `icon_giant` TEXT NOT NULL, `favourite_fish` INTEGER NOT NULL, `sortOrder` INTEGER NOT NULL)",
+      "CREATE TABLE `WeatherError` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `timestamp` INTEGER NOT NULL, `message` TEXT NOT NULL, `catchId` INTEGER)",
+      "CREATE TABLE `PlaceOfInterest` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `typeId` TEXT NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `name` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL)",
+      "CREATE TABLE `PlaceOfInterestType` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `icon` TEXT NOT NULL, `sortOrder` INTEGER NOT NULL)",
+      "CREATE TABLE `FishingSession` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `startedAt` INTEGER NOT NULL, `endedAt` INTEGER)",
+      "CREATE TABLE `TrackPoint` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `fishingSessionId` INTEGER NOT NULL, `timestamp` INTEGER NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `speed` REAL NOT NULL, `accuracy` REAL NOT NULL, FOREIGN KEY(`fishingSessionId`) REFERENCES `FishingSession`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE)",
+      "CREATE INDEX `index_TrackPoint_fishingSessionId` ON `TrackPoint` (`fishingSessionId`)"
+    ]
+  },
+  "14": {
+    "sourceCommit": "e29315b",
+    "createSql": [
+      "CREATE TABLE `FishCatch` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `species` TEXT NOT NULL, `eventType` TEXT, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `caughtAt` INTEGER, `weight` INTEGER, `length` INTEGER, `method` TEXT NOT NULL, `strikeDepth` REAL, `waterDepth` REAL, `waterTemp` REAL, `airTemp` REAL, `cloudiness` INTEGER, `rain` INTEGER, `rainHourMm` REAL, `windSpeed` REAL, `windDirection` INTEGER, `pressure` REAL, `weatherSource` TEXT NOT NULL, `weatherTime` INTEGER, `weatherStation` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL, `tripNotes` TEXT NOT NULL, `fisherman` TEXT NOT NULL, `otherSpecies` TEXT, `weatherDataCompleteTime` INTEGER)",
+      "CREATE TABLE `FishSpecies` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `small_weight` INTEGER NOT NULL, `small_length` INTEGER NOT NULL, `large_weight` INTEGER NOT NULL, `large_length` INTEGER NOT NULL, `giant_weight` INTEGER NOT NULL, `giant_length` INTEGER NOT NULL, `icon_small` TEXT NOT NULL, `icon_default` TEXT NOT NULL, `icon_large` TEXT NOT NULL, `icon_giant` TEXT NOT NULL, `favourite_fish` INTEGER NOT NULL, `sortOrder` INTEGER NOT NULL)",
+      "CREATE TABLE `WeatherError` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `timestamp` INTEGER NOT NULL, `message` TEXT NOT NULL, `catchId` INTEGER)",
+      "CREATE TABLE `PlaceOfInterest` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `typeId` TEXT NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `name` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL)",
+      "CREATE TABLE `PlaceOfInterestType` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `icon` TEXT NOT NULL, `sortOrder` INTEGER NOT NULL)",
+      "CREATE TABLE `FishingSession` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `startedAt` INTEGER NOT NULL, `endedAt` INTEGER, `notes` TEXT NOT NULL)",
+      "CREATE TABLE `TrackPoint` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `fishingSessionId` INTEGER NOT NULL, `timestamp` INTEGER NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `speed` REAL NOT NULL, `accuracy` REAL NOT NULL, FOREIGN KEY(`fishingSessionId`) REFERENCES `FishingSession`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE)",
+      "CREATE INDEX `index_TrackPoint_fishingSessionId` ON `TrackPoint` (`fishingSessionId`)"
+    ]
+  },
+  "15": {
+    "sourceCommit": "ada8d3f",
+    "createSql": [
+      "CREATE TABLE `FishCatch` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `species` TEXT NOT NULL, `eventType` TEXT, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `caughtAt` INTEGER, `weight` INTEGER, `length` INTEGER, `method` TEXT NOT NULL, `strikeDepth` REAL, `waterDepth` REAL, `waterTemp` REAL, `airTemp` REAL, `cloudiness` INTEGER, `rain` INTEGER, `rainHourMm` REAL, `windSpeed` REAL, `windDirection` INTEGER, `pressure` REAL, `weatherSource` TEXT NOT NULL, `weatherTime` INTEGER, `weatherStation` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL, `tripNotes` TEXT NOT NULL, `fisherman` TEXT NOT NULL, `lure` TEXT, `lureColor` TEXT, `otherSpecies` TEXT, `weatherDataCompleteTime` INTEGER)",
+      "CREATE TABLE `FishSpecies` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `small_weight` INTEGER NOT NULL, `small_length` INTEGER NOT NULL, `large_weight` INTEGER NOT NULL, `large_length` INTEGER NOT NULL, `giant_weight` INTEGER NOT NULL, `giant_length` INTEGER NOT NULL, `icon_small` TEXT NOT NULL, `icon_default` TEXT NOT NULL, `icon_large` TEXT NOT NULL, `icon_giant` TEXT NOT NULL, `favourite_fish` INTEGER NOT NULL, `sortOrder` INTEGER NOT NULL)",
+      "CREATE TABLE `WeatherError` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `timestamp` INTEGER NOT NULL, `message` TEXT NOT NULL, `catchId` INTEGER)",
+      "CREATE TABLE `PlaceOfInterest` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `typeId` TEXT NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `name` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL)",
+      "CREATE TABLE `PlaceOfInterestType` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `icon` TEXT NOT NULL, `sortOrder` INTEGER NOT NULL)",
+      "CREATE TABLE `FishingSession` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `startedAt` INTEGER NOT NULL, `endedAt` INTEGER, `notes` TEXT NOT NULL)",
+      "CREATE TABLE `TrackPoint` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `fishingSessionId` INTEGER NOT NULL, `timestamp` INTEGER NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `speed` REAL NOT NULL, `accuracy` REAL NOT NULL, FOREIGN KEY(`fishingSessionId`) REFERENCES `FishingSession`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE)",
+      "CREATE INDEX `index_TrackPoint_fishingSessionId` ON `TrackPoint` (`fishingSessionId`)"
+    ]
+  },
+  "16": {
+    "sourceCommit": "43bb7a4",
+    "createSql": [
+      "CREATE TABLE `FishCatch` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `species` TEXT NOT NULL, `eventType` TEXT, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `caughtAt` INTEGER, `weight` INTEGER, `length` INTEGER, `method` TEXT NOT NULL, `strikeDepth` REAL, `waterDepth` REAL, `waterTemp` REAL, `airTemp` REAL, `cloudiness` INTEGER, `rain` INTEGER, `rainHourMm` REAL, `windSpeed` REAL, `windDirection` INTEGER, `pressure` REAL, `weatherSource` TEXT NOT NULL, `weatherTime` INTEGER, `weatherStation` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL, `tripNotes` TEXT NOT NULL, `fisherman` TEXT NOT NULL, `lure` TEXT, `lureColor` TEXT, `otherSpecies` TEXT, `weatherDataCompleteTime` INTEGER)",
+      "CREATE TABLE `FishSpecies` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `small_weight` INTEGER NOT NULL, `small_length` INTEGER NOT NULL, `large_weight` INTEGER NOT NULL, `large_length` INTEGER NOT NULL, `giant_weight` INTEGER NOT NULL, `giant_length` INTEGER NOT NULL, `icon_small` TEXT NOT NULL, `icon_default` TEXT NOT NULL, `icon_large` TEXT NOT NULL, `icon_giant` TEXT NOT NULL, `favourite_fish` INTEGER NOT NULL, `sortOrder` INTEGER NOT NULL)",
+      "CREATE TABLE `WeatherError` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `timestamp` INTEGER NOT NULL, `message` TEXT NOT NULL, `catchId` INTEGER)",
+      "CREATE TABLE `PlaceOfInterest` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `typeId` TEXT NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `name` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL)",
+      "CREATE TABLE `PlaceOfInterestType` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `icon` TEXT NOT NULL, `sortOrder` INTEGER NOT NULL)",
+      "CREATE TABLE `FishingSession` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `startedAt` INTEGER NOT NULL, `endedAt` INTEGER, `notes` TEXT NOT NULL)",
+      "CREATE TABLE `TrackPoint` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `fishingSessionId` INTEGER NOT NULL, `timestamp` INTEGER NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `speed` REAL NOT NULL, `accuracy` REAL NOT NULL, FOREIGN KEY(`fishingSessionId`) REFERENCES `FishingSession`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE)",
+      "CREATE INDEX `index_TrackPoint_fishingSessionId` ON `TrackPoint` (`fishingSessionId`)",
+      "CREATE TABLE `Media` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `pointTime` INTEGER, `mimeType` TEXT NOT NULL, `originalFileName` TEXT NOT NULL, `fileName` TEXT NOT NULL, `externalId` TEXT)"
+    ]
+  },
+  "17": {
+    "sourceCommit": "e04b68c",
+    "createSql": [
+      "CREATE TABLE `FishCatch` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `species` TEXT NOT NULL, `eventType` TEXT, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `caughtAt` INTEGER, `weight` INTEGER, `length` INTEGER, `method` TEXT NOT NULL, `strikeDepth` REAL, `waterDepth` REAL, `waterTemp` REAL, `airTemp` REAL, `cloudiness` INTEGER, `rain` INTEGER, `rainHourMm` REAL, `windSpeed` REAL, `windDirection` INTEGER, `pressure` REAL, `weatherSource` TEXT NOT NULL, `weatherTime` INTEGER, `weatherStation` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL, `tripNotes` TEXT NOT NULL, `fisherman` TEXT NOT NULL, `lure` TEXT, `lureColor` TEXT, `otherSpecies` TEXT, `weatherDataCompleteTime` INTEGER)",
+      "CREATE TABLE `FishSpecies` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `small_weight` INTEGER NOT NULL, `small_length` INTEGER NOT NULL, `large_weight` INTEGER NOT NULL, `large_length` INTEGER NOT NULL, `giant_weight` INTEGER NOT NULL, `giant_length` INTEGER NOT NULL, `icon_small` TEXT NOT NULL, `icon_default` TEXT NOT NULL, `icon_large` TEXT NOT NULL, `icon_giant` TEXT NOT NULL, `favourite_fish` INTEGER NOT NULL, `sortOrder` INTEGER NOT NULL)",
+      "CREATE TABLE `WeatherError` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `timestamp` INTEGER NOT NULL, `message` TEXT NOT NULL, `catchId` INTEGER)",
+      "CREATE TABLE `PlaceOfInterest` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `typeId` TEXT NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `name` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL)",
+      "CREATE TABLE `PlaceOfInterestType` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `icon` TEXT NOT NULL, `sortOrder` INTEGER NOT NULL)",
+      "CREATE TABLE `FishingSession` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `startedAt` INTEGER NOT NULL, `endedAt` INTEGER, `notes` TEXT NOT NULL, `fisherman` TEXT NOT NULL)",
+      "CREATE TABLE `TrackPoint` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `fishingSessionId` INTEGER NOT NULL, `timestamp` INTEGER NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `speed` REAL NOT NULL, `accuracy` REAL NOT NULL, FOREIGN KEY(`fishingSessionId`) REFERENCES `FishingSession`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE)",
+      "CREATE INDEX `index_TrackPoint_fishingSessionId` ON `TrackPoint` (`fishingSessionId`)",
+      "CREATE TABLE `Media` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `pointTime` INTEGER, `mimeType` TEXT NOT NULL, `originalFileName` TEXT NOT NULL, `fileName` TEXT NOT NULL, `externalId` TEXT)"
+    ]
+  },
+  "18": {
+    "sourceCommit": "inferred: 6a1da48 (18 and 19 share the canonical entity schema)",
+    "createSql": [
+      "CREATE TABLE `FishCatch` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `species` TEXT NOT NULL, `eventType` TEXT, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `caughtAt` INTEGER, `weight` INTEGER, `length` INTEGER, `method` TEXT NOT NULL, `strikeDepth` REAL, `waterDepth` REAL, `waterTemp` REAL, `airTemp` REAL, `cloudiness` INTEGER, `rain` INTEGER, `rainHourMm` REAL, `windSpeed` REAL, `windDirection` INTEGER, `pressure` REAL, `weatherSource` TEXT NOT NULL, `weatherTime` INTEGER, `weatherStation` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL, `tripNotes` TEXT NOT NULL, `fisherman` TEXT NOT NULL, `lure` TEXT, `lureColor` TEXT, `otherSpecies` TEXT, `weatherDataCompleteTime` INTEGER)",
+      "CREATE TABLE `FishSpecies` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `small_weight` INTEGER NOT NULL, `small_length` INTEGER NOT NULL, `large_weight` INTEGER NOT NULL, `large_length` INTEGER NOT NULL, `giant_weight` INTEGER NOT NULL, `giant_length` INTEGER NOT NULL, `icon_small` TEXT NOT NULL, `icon_default` TEXT NOT NULL, `icon_large` TEXT NOT NULL, `icon_giant` TEXT NOT NULL, `favourite_fish` INTEGER NOT NULL, `sortOrder` INTEGER NOT NULL)",
+      "CREATE TABLE `WeatherError` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `timestamp` INTEGER NOT NULL, `message` TEXT NOT NULL, `catchId` INTEGER)",
+      "CREATE TABLE `PlaceOfInterest` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `typeId` TEXT NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `name` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL)",
+      "CREATE TABLE `PlaceOfInterestType` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `icon` TEXT NOT NULL, `sortOrder` INTEGER NOT NULL)",
+      "CREATE TABLE `FishingSession` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `startedAt` INTEGER NOT NULL, `endedAt` INTEGER, `notes` TEXT NOT NULL, `fisherman` TEXT NOT NULL)",
+      "CREATE TABLE `TrackPoint` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `fishingSessionId` INTEGER NOT NULL, `timestamp` INTEGER NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `speed` REAL NOT NULL, `accuracy` REAL NOT NULL, FOREIGN KEY(`fishingSessionId`) REFERENCES `FishingSession`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE)",
+      "CREATE INDEX `index_TrackPoint_fishingSessionId` ON `TrackPoint` (`fishingSessionId`)",
+      "CREATE TABLE `Media` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `latitude` REAL, `longitude` REAL, `pointTime` INTEGER, `mimeType` TEXT NOT NULL, `originalFileName` TEXT NOT NULL, `fileName` TEXT NOT NULL, `externalId` TEXT)",
+      "CREATE TABLE `FishDiaryPage` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `startDate` INTEGER NOT NULL, `endDate` INTEGER, `location` TEXT NOT NULL, `fishingMethod` TEXT NOT NULL, `catch` TEXT NOT NULL, `story` TEXT NOT NULL)"
+    ]
+  },
+  "19": {
+    "sourceCommit": "6a1da48",
+    "createSql": [
+      "CREATE TABLE `FishCatch` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `species` TEXT NOT NULL, `eventType` TEXT, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `caughtAt` INTEGER, `weight` INTEGER, `length` INTEGER, `method` TEXT NOT NULL, `strikeDepth` REAL, `waterDepth` REAL, `waterTemp` REAL, `airTemp` REAL, `cloudiness` INTEGER, `rain` INTEGER, `rainHourMm` REAL, `windSpeed` REAL, `windDirection` INTEGER, `pressure` REAL, `weatherSource` TEXT NOT NULL, `weatherTime` INTEGER, `weatherStation` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL, `tripNotes` TEXT NOT NULL, `fisherman` TEXT NOT NULL, `lure` TEXT, `lureColor` TEXT, `otherSpecies` TEXT, `weatherDataCompleteTime` INTEGER)",
+      "CREATE TABLE `FishSpecies` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `small_weight` INTEGER NOT NULL, `small_length` INTEGER NOT NULL, `large_weight` INTEGER NOT NULL, `large_length` INTEGER NOT NULL, `giant_weight` INTEGER NOT NULL, `giant_length` INTEGER NOT NULL, `icon_small` TEXT NOT NULL, `icon_default` TEXT NOT NULL, `icon_large` TEXT NOT NULL, `icon_giant` TEXT NOT NULL, `favourite_fish` INTEGER NOT NULL, `sortOrder` INTEGER NOT NULL)",
+      "CREATE TABLE `WeatherError` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `timestamp` INTEGER NOT NULL, `message` TEXT NOT NULL, `catchId` INTEGER)",
+      "CREATE TABLE `PlaceOfInterest` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `typeId` TEXT NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `name` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL)",
+      "CREATE TABLE `PlaceOfInterestType` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `icon` TEXT NOT NULL, `sortOrder` INTEGER NOT NULL)",
+      "CREATE TABLE `FishingSession` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `startedAt` INTEGER NOT NULL, `endedAt` INTEGER, `notes` TEXT NOT NULL, `fisherman` TEXT NOT NULL)",
+      "CREATE TABLE `TrackPoint` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `fishingSessionId` INTEGER NOT NULL, `timestamp` INTEGER NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `speed` REAL NOT NULL, `accuracy` REAL NOT NULL, FOREIGN KEY(`fishingSessionId`) REFERENCES `FishingSession`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE)",
+      "CREATE INDEX `index_TrackPoint_fishingSessionId` ON `TrackPoint` (`fishingSessionId`)",
+      "CREATE TABLE `Media` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `latitude` REAL, `longitude` REAL, `pointTime` INTEGER, `mimeType` TEXT NOT NULL, `originalFileName` TEXT NOT NULL, `fileName` TEXT NOT NULL, `externalId` TEXT)",
+      "CREATE TABLE `FishDiaryPage` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `startDate` INTEGER NOT NULL, `endDate` INTEGER, `location` TEXT NOT NULL, `fishingMethod` TEXT NOT NULL, `catch` TEXT NOT NULL, `story` TEXT NOT NULL)"
+    ]
+  },
+  "20": {
+    "sourceCommit": "64d1b9c",
+    "createSql": [
+      "CREATE TABLE `FishCatch` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `species` TEXT NOT NULL, `eventType` TEXT, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `caughtAt` INTEGER, `weight` INTEGER, `length` INTEGER, `method` TEXT NOT NULL, `strikeDepth` REAL, `waterDepth` REAL, `waterTemp` REAL, `airTemp` REAL, `cloudiness` INTEGER, `rain` INTEGER, `rainHourMm` REAL, `windSpeed` REAL, `windDirection` INTEGER, `pressure` REAL, `weatherSource` TEXT NOT NULL, `weatherTime` INTEGER, `weatherStation` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL, `fisherman` TEXT NOT NULL, `lure` TEXT, `lureColor` TEXT, `otherSpecies` TEXT, `weatherDataCompleteTime` INTEGER)",
+      "CREATE TABLE `FishSpecies` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `small_weight` INTEGER NOT NULL, `small_length` INTEGER NOT NULL, `large_weight` INTEGER NOT NULL, `large_length` INTEGER NOT NULL, `giant_weight` INTEGER NOT NULL, `giant_length` INTEGER NOT NULL, `icon_small` TEXT NOT NULL, `icon_default` TEXT NOT NULL, `icon_large` TEXT NOT NULL, `icon_giant` TEXT NOT NULL, `favourite_fish` INTEGER NOT NULL, `sortOrder` INTEGER NOT NULL)",
+      "CREATE TABLE `WeatherError` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `timestamp` INTEGER NOT NULL, `message` TEXT NOT NULL, `catchId` INTEGER)",
+      "CREATE TABLE `PlaceOfInterest` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `typeId` TEXT NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `name` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL)",
+      "CREATE TABLE `PlaceOfInterestType` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `icon` TEXT NOT NULL, `sortOrder` INTEGER NOT NULL)",
+      "CREATE TABLE `FishingSession` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `startedAt` INTEGER NOT NULL, `endedAt` INTEGER, `notes` TEXT NOT NULL, `fisherman` TEXT NOT NULL)",
+      "CREATE TABLE `TrackPoint` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `fishingSessionId` INTEGER NOT NULL, `timestamp` INTEGER NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `speed` REAL NOT NULL, `accuracy` REAL NOT NULL, FOREIGN KEY(`fishingSessionId`) REFERENCES `FishingSession`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE)",
+      "CREATE INDEX `index_TrackPoint_fishingSessionId` ON `TrackPoint` (`fishingSessionId`)",
+      "CREATE TABLE `Media` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `latitude` REAL, `longitude` REAL, `pointTime` INTEGER, `mimeType` TEXT NOT NULL, `originalFileName` TEXT NOT NULL, `fileName` TEXT NOT NULL, `externalId` TEXT)",
+      "CREATE TABLE `FishDiaryPage` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `startDate` INTEGER NOT NULL, `endDate` INTEGER, `location` TEXT NOT NULL, `fishingMethod` TEXT NOT NULL, `catch` TEXT NOT NULL, `story` TEXT NOT NULL)"
+    ]
+  },
+  "21": {
+    "sourceCommit": "1bc5061",
+    "createSql": [
+      "CREATE TABLE `FishCatch` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `species` TEXT NOT NULL, `eventType` TEXT, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `caughtAt` INTEGER, `weight` INTEGER, `length` INTEGER, `method` TEXT NOT NULL, `strikeDepth` REAL, `waterDepth` REAL, `waterTemp` REAL, `airTemp` REAL, `cloudiness` INTEGER, `rain` INTEGER, `rainHourMm` REAL, `windSpeed` REAL, `windDirection` INTEGER, `pressure` REAL, `weatherSource` TEXT NOT NULL, `weatherTime` INTEGER, `weatherStation` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL, `fisherman` TEXT NOT NULL, `lure` TEXT, `lureColor` TEXT, `otherSpecies` TEXT, `weatherDataCompleteTime` INTEGER, `pressureTrend` REAL, `pressureSamples` TEXT NOT NULL, `moonPhase` REAL, `moonAltitude` REAL)",
+      "CREATE TABLE `FishSpecies` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `small_weight` INTEGER NOT NULL, `small_length` INTEGER NOT NULL, `large_weight` INTEGER NOT NULL, `large_length` INTEGER NOT NULL, `giant_weight` INTEGER NOT NULL, `giant_length` INTEGER NOT NULL, `icon_small` TEXT NOT NULL, `icon_default` TEXT NOT NULL, `icon_large` TEXT NOT NULL, `icon_giant` TEXT NOT NULL, `favourite_fish` INTEGER NOT NULL, `sortOrder` INTEGER NOT NULL)",
+      "CREATE TABLE `WeatherError` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `timestamp` INTEGER NOT NULL, `message` TEXT NOT NULL, `catchId` INTEGER)",
+      "CREATE TABLE `PlaceOfInterest` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `typeId` TEXT NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `name` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL)",
+      "CREATE TABLE `PlaceOfInterestType` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `icon` TEXT NOT NULL, `sortOrder` INTEGER NOT NULL)",
+      "CREATE TABLE `FishingSession` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `startedAt` INTEGER NOT NULL, `endedAt` INTEGER, `notes` TEXT NOT NULL, `fisherman` TEXT NOT NULL)",
+      "CREATE TABLE `TrackPoint` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `fishingSessionId` INTEGER NOT NULL, `timestamp` INTEGER NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `speed` REAL NOT NULL, `accuracy` REAL NOT NULL, FOREIGN KEY(`fishingSessionId`) REFERENCES `FishingSession`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE)",
+      "CREATE INDEX `index_TrackPoint_fishingSessionId` ON `TrackPoint` (`fishingSessionId`)",
+      "CREATE TABLE `Media` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `latitude` REAL, `longitude` REAL, `pointTime` INTEGER, `mimeType` TEXT NOT NULL, `originalFileName` TEXT NOT NULL, `fileName` TEXT NOT NULL, `externalId` TEXT)",
+      "CREATE TABLE `FishDiaryPage` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `startDate` INTEGER NOT NULL, `endDate` INTEGER, `location` TEXT NOT NULL, `fishingMethod` TEXT NOT NULL, `catch` TEXT NOT NULL, `story` TEXT NOT NULL)"
+    ]
+  },
+  "22": {
+    "sourceCommit": "e8aa6d1",
+    "createSql": [
+      "CREATE TABLE `FishCatch` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `species` TEXT NOT NULL, `eventType` TEXT, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `caughtAt` INTEGER, `weight` INTEGER, `length` INTEGER, `method` TEXT NOT NULL, `strikeDepth` REAL, `waterDepth` REAL, `waterTemp` REAL, `airTemp` REAL, `cloudiness` INTEGER, `rain` INTEGER, `rainHourMm` REAL, `windSpeed` REAL, `windDirection` INTEGER, `pressure` REAL, `weatherSource` TEXT NOT NULL, `weatherTime` INTEGER, `weatherStation` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL, `fisherman` TEXT NOT NULL, `lure` TEXT, `lureColor` TEXT, `otherSpecies` TEXT, `weatherDataCompleteTime` INTEGER, `pressureTrend` REAL, `pressureSamples` TEXT NOT NULL, `moonPhase` REAL, `moonAltitude` REAL)",
+      "CREATE TABLE `FishSpecies` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `small_weight` INTEGER NOT NULL, `small_length` INTEGER NOT NULL, `large_weight` INTEGER NOT NULL, `large_length` INTEGER NOT NULL, `giant_weight` INTEGER NOT NULL, `giant_length` INTEGER NOT NULL, `icon_small` TEXT NOT NULL, `icon_default` TEXT NOT NULL, `icon_large` TEXT NOT NULL, `icon_giant` TEXT NOT NULL, `favourite_fish` INTEGER NOT NULL, `sortOrder` INTEGER NOT NULL)",
+      "CREATE TABLE `WeatherError` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `timestamp` INTEGER NOT NULL, `message` TEXT NOT NULL, `catchId` INTEGER)",
+      "CREATE TABLE `WeatherUpdateAttempt` (`catchId` INTEGER PRIMARY KEY NOT NULL, `attemptedAt` INTEGER NOT NULL, `succeeded` INTEGER NOT NULL, `errorMessage` TEXT)",
+      "CREATE TABLE `PlaceOfInterest` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `typeId` TEXT NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `name` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL)",
+      "CREATE TABLE `PlaceOfInterestType` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `icon` TEXT NOT NULL, `sortOrder` INTEGER NOT NULL)",
+      "CREATE TABLE `FishingSession` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `startedAt` INTEGER NOT NULL, `endedAt` INTEGER, `notes` TEXT NOT NULL, `fisherman` TEXT NOT NULL)",
+      "CREATE TABLE `TrackPoint` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `fishingSessionId` INTEGER NOT NULL, `timestamp` INTEGER NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `speed` REAL NOT NULL, `accuracy` REAL NOT NULL, FOREIGN KEY(`fishingSessionId`) REFERENCES `FishingSession`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE)",
+      "CREATE INDEX `index_TrackPoint_fishingSessionId` ON `TrackPoint` (`fishingSessionId`)",
+      "CREATE TABLE `Media` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `latitude` REAL, `longitude` REAL, `pointTime` INTEGER, `mimeType` TEXT NOT NULL, `originalFileName` TEXT NOT NULL, `fileName` TEXT NOT NULL, `externalId` TEXT)",
+      "CREATE TABLE `FishDiaryPage` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `startDate` INTEGER NOT NULL, `endDate` INTEGER, `location` TEXT NOT NULL, `fishingMethod` TEXT NOT NULL, `catch` TEXT NOT NULL, `story` TEXT NOT NULL)"
+    ]
+  },
+  "23": {
+    "sourceCommit": "84a30ed",
+    "createSql": [
+      "CREATE TABLE `FishCatch` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `species` TEXT NOT NULL, `eventType` TEXT, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `caughtAt` INTEGER, `weight` INTEGER, `length` INTEGER, `method` TEXT NOT NULL, `strikeDepth` REAL, `waterDepth` REAL, `waterTemp` REAL, `airTemp` REAL, `cloudiness` INTEGER, `rain` INTEGER, `rainHourMm` REAL, `windSpeed` REAL, `windDirection` INTEGER, `pressure` REAL, `weatherSource` TEXT NOT NULL, `weatherTime` INTEGER, `weatherStation` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL, `fisherman` TEXT NOT NULL, `lure` TEXT, `lureColor` TEXT, `otherSpecies` TEXT, `weatherDataCompleteTime` INTEGER, `pressureTrend` REAL, `pressureTurningTrend` REAL, `pressureSamples` TEXT NOT NULL, `moonPhase` REAL, `moonAltitude` REAL)",
+      "CREATE TABLE `FishSpecies` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `small_weight` INTEGER NOT NULL, `small_length` INTEGER NOT NULL, `large_weight` INTEGER NOT NULL, `large_length` INTEGER NOT NULL, `giant_weight` INTEGER NOT NULL, `giant_length` INTEGER NOT NULL, `icon_small` TEXT NOT NULL, `icon_default` TEXT NOT NULL, `icon_large` TEXT NOT NULL, `icon_giant` TEXT NOT NULL, `favourite_fish` INTEGER NOT NULL, `sortOrder` INTEGER NOT NULL)",
+      "CREATE TABLE `WeatherError` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `timestamp` INTEGER NOT NULL, `message` TEXT NOT NULL, `catchId` INTEGER)",
+      "CREATE TABLE `WeatherUpdateAttempt` (`catchId` INTEGER PRIMARY KEY NOT NULL, `attemptedAt` INTEGER NOT NULL, `succeeded` INTEGER NOT NULL, `errorMessage` TEXT)",
+      "CREATE TABLE `PlaceOfInterest` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `typeId` TEXT NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `name` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL)",
+      "CREATE TABLE `PlaceOfInterestType` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `icon` TEXT NOT NULL, `sortOrder` INTEGER NOT NULL)",
+      "CREATE TABLE `FishingSession` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `startedAt` INTEGER NOT NULL, `endedAt` INTEGER, `notes` TEXT NOT NULL, `fisherman` TEXT NOT NULL)",
+      "CREATE TABLE `TrackPoint` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `fishingSessionId` INTEGER NOT NULL, `timestamp` INTEGER NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `speed` REAL NOT NULL, `accuracy` REAL NOT NULL, FOREIGN KEY(`fishingSessionId`) REFERENCES `FishingSession`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE)",
+      "CREATE INDEX `index_TrackPoint_fishingSessionId` ON `TrackPoint` (`fishingSessionId`)",
+      "CREATE TABLE `Media` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `latitude` REAL, `longitude` REAL, `pointTime` INTEGER, `mimeType` TEXT NOT NULL, `originalFileName` TEXT NOT NULL, `fileName` TEXT NOT NULL, `externalId` TEXT)",
+      "CREATE TABLE `FishDiaryPage` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `startDate` INTEGER NOT NULL, `endDate` INTEGER, `location` TEXT NOT NULL, `fishingMethod` TEXT NOT NULL, `catch` TEXT NOT NULL, `story` TEXT NOT NULL)"
+    ]
+  },
+  "24": {
+    "sourceCommit": "735b1e8",
+    "createSql": [
+      "CREATE TABLE `FishCatch` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `species` TEXT NOT NULL, `eventType` TEXT, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `caughtAt` INTEGER, `weight` INTEGER, `length` INTEGER, `method` TEXT NOT NULL, `strikeDepth` REAL, `waterDepth` REAL, `waterTemp` REAL, `airTemp` REAL, `cloudiness` INTEGER, `rain` INTEGER, `rainHourMm` REAL, `windSpeed` REAL, `windDirection` INTEGER, `pressure` REAL, `weatherSource` TEXT NOT NULL, `weatherTime` INTEGER, `weatherStation` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL, `fisherman` TEXT NOT NULL, `lure` TEXT, `lureColor` TEXT, `otherSpecies` TEXT, `weatherDataCompleteTime` INTEGER, `pressureTrend` REAL, `pressureTurningTrend` REAL, `pressureSamples` TEXT NOT NULL, `moonPhase` REAL, `moonAltitude` REAL)",
+      "CREATE TABLE `FishSpecies` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `small_weight` INTEGER NOT NULL, `small_length` INTEGER NOT NULL, `large_weight` INTEGER NOT NULL, `large_length` INTEGER NOT NULL, `giant_weight` INTEGER NOT NULL, `giant_length` INTEGER NOT NULL, `icon_small` TEXT NOT NULL, `icon_default` TEXT NOT NULL, `icon_large` TEXT NOT NULL, `icon_giant` TEXT NOT NULL, `favourite_fish` INTEGER NOT NULL, `sortOrder` INTEGER NOT NULL)",
+      "CREATE TABLE `WeatherError` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `timestamp` INTEGER NOT NULL, `message` TEXT NOT NULL, `catchId` INTEGER)",
+      "CREATE TABLE `WeatherUpdateAttempt` (`catchId` INTEGER PRIMARY KEY NOT NULL, `attemptedAt` INTEGER NOT NULL, `succeeded` INTEGER NOT NULL, `errorMessage` TEXT)",
+      "CREATE TABLE `PlaceOfInterest` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `typeId` TEXT NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `name` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL)",
+      "CREATE TABLE `PlaceOfInterestType` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `icon` TEXT NOT NULL, `sortOrder` INTEGER NOT NULL)",
+      "CREATE TABLE `FishingSession` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `startedAt` INTEGER NOT NULL, `endedAt` INTEGER, `notes` TEXT NOT NULL, `fisherman` TEXT NOT NULL)",
+      "CREATE TABLE `TrackPoint` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `fishingSessionId` INTEGER NOT NULL, `timestamp` INTEGER NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `speed` REAL NOT NULL, `accuracy` REAL NOT NULL, FOREIGN KEY(`fishingSessionId`) REFERENCES `FishingSession`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE)",
+      "CREATE INDEX `index_TrackPoint_fishingSessionId` ON `TrackPoint` (`fishingSessionId`)",
+      "CREATE TABLE `Media` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `latitude` REAL, `longitude` REAL, `pointTime` INTEGER, `mimeType` TEXT NOT NULL, `originalFileName` TEXT NOT NULL, `fileName` TEXT NOT NULL, `externalId` TEXT)",
+      "CREATE TABLE `FishDiaryPage` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `startDate` INTEGER NOT NULL, `endDate` INTEGER, `location` TEXT NOT NULL, `fishingMethod` TEXT NOT NULL, `catch` TEXT NOT NULL, `story` TEXT NOT NULL)",
+      "CREATE TABLE `ActiveFishingSession` (`singletonId` INTEGER PRIMARY KEY NOT NULL, `sessionId` INTEGER NOT NULL, `locationCheckIntervalSeconds` INTEGER NOT NULL, `minTrackPointIntervalSeconds` INTEGER NOT NULL, `maxTrackPointIntervalSeconds` INTEGER NOT NULL, `minTrackPointDistanceMeters` INTEGER NOT NULL)"
+    ]
+  },
+  "25": {
+    "sourceCommit": "fd83f8b",
+    "createSql": [
+      "CREATE TABLE `FishCatch` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `species` TEXT NOT NULL, `eventType` TEXT, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `caughtAt` INTEGER, `weight` INTEGER, `length` INTEGER, `method` TEXT NOT NULL, `strikeDepth` REAL, `waterDepth` REAL, `waterTemp` REAL, `airTemp` REAL, `cloudiness` INTEGER, `rain` INTEGER, `rainHourMm` REAL, `windSpeed` REAL, `windDirection` INTEGER, `pressure` REAL, `weatherSource` TEXT NOT NULL, `weatherTime` INTEGER, `weatherStation` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL, `fisherman` TEXT NOT NULL, `lure` TEXT, `lureColor` TEXT, `otherSpecies` TEXT, `weatherDataCompleteTime` INTEGER, `pressureTrend` REAL, `pressureTurningTrend` REAL, `pressureSamples` TEXT NOT NULL, `seaLevel` INTEGER, `seaLevelDataCompleteTime` INTEGER, `seaLevelTrend` REAL, `seaLevelTurningTrend` REAL, `seaLevelSamples` TEXT NOT NULL, `moonPhase` REAL, `moonAltitude` REAL)",
+      "CREATE TABLE `FishSpecies` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `small_weight` INTEGER NOT NULL, `small_length` INTEGER NOT NULL, `large_weight` INTEGER NOT NULL, `large_length` INTEGER NOT NULL, `giant_weight` INTEGER NOT NULL, `giant_length` INTEGER NOT NULL, `icon_small` TEXT NOT NULL, `icon_default` TEXT NOT NULL, `icon_large` TEXT NOT NULL, `icon_giant` TEXT NOT NULL, `favourite_fish` INTEGER NOT NULL, `sortOrder` INTEGER NOT NULL)",
+      "CREATE TABLE `WeatherError` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `timestamp` INTEGER NOT NULL, `message` TEXT NOT NULL, `catchId` INTEGER)",
+      "CREATE TABLE `WeatherUpdateAttempt` (`catchId` INTEGER PRIMARY KEY NOT NULL, `attemptedAt` INTEGER NOT NULL, `succeeded` INTEGER NOT NULL, `errorMessage` TEXT)",
+      "CREATE TABLE `PlaceOfInterest` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `typeId` TEXT NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `name` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL)",
+      "CREATE TABLE `PlaceOfInterestType` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `icon` TEXT NOT NULL, `sortOrder` INTEGER NOT NULL)",
+      "CREATE TABLE `FishingSession` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `startedAt` INTEGER NOT NULL, `endedAt` INTEGER, `notes` TEXT NOT NULL, `fisherman` TEXT NOT NULL)",
+      "CREATE TABLE `TrackPoint` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `fishingSessionId` INTEGER NOT NULL, `timestamp` INTEGER NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `speed` REAL NOT NULL, `accuracy` REAL NOT NULL, FOREIGN KEY(`fishingSessionId`) REFERENCES `FishingSession`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE)",
+      "CREATE INDEX `index_TrackPoint_fishingSessionId` ON `TrackPoint` (`fishingSessionId`)",
+      "CREATE TABLE `Media` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `latitude` REAL, `longitude` REAL, `pointTime` INTEGER, `mimeType` TEXT NOT NULL, `originalFileName` TEXT NOT NULL, `fileName` TEXT NOT NULL, `externalId` TEXT)",
+      "CREATE TABLE `FishDiaryPage` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `startDate` INTEGER NOT NULL, `endDate` INTEGER, `location` TEXT NOT NULL, `fishingMethod` TEXT NOT NULL, `catch` TEXT NOT NULL, `story` TEXT NOT NULL)",
+      "CREATE TABLE `ActiveFishingSession` (`singletonId` INTEGER PRIMARY KEY NOT NULL, `sessionId` INTEGER NOT NULL, `locationCheckIntervalSeconds` INTEGER NOT NULL, `minTrackPointIntervalSeconds` INTEGER NOT NULL, `maxTrackPointIntervalSeconds` INTEGER NOT NULL, `minTrackPointDistanceMeters` INTEGER NOT NULL)"
+    ]
+  },
+  "26": {
+    "sourceCommit": "f5a4bdd",
+    "createSql": [
+      "CREATE TABLE `FishCatch` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `species` TEXT NOT NULL, `eventType` TEXT, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `caughtAt` INTEGER, `weight` INTEGER, `length` INTEGER, `method` TEXT NOT NULL, `strikeDepth` REAL, `waterDepth` REAL, `waterTemp` REAL, `airTemp` REAL, `cloudiness` INTEGER, `rain` INTEGER, `rainHourMm` REAL, `windSpeed` REAL, `windDirection` INTEGER, `pressure` REAL, `weatherSource` TEXT NOT NULL, `weatherTime` INTEGER, `weatherStation` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL, `fisherman` TEXT NOT NULL, `lure` TEXT, `lureColor` TEXT, `otherSpecies` TEXT, `weatherDataCompleteTime` INTEGER, `pressureTrend` REAL, `pressureTurningTrend` REAL, `pressureSamples` TEXT NOT NULL, `seaLevel` INTEGER, `seaLevelSource` TEXT NOT NULL, `seaLevelTime` INTEGER, `seaLevelStation` TEXT NOT NULL, `seaLevelDataCompleteTime` INTEGER, `seaLevelTrend` REAL, `seaLevelTurningTrend` REAL, `seaLevelSamples` TEXT NOT NULL, `moonPhase` REAL, `moonAltitude` REAL)",
+      "CREATE TABLE `FishSpecies` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `small_weight` INTEGER NOT NULL, `small_length` INTEGER NOT NULL, `large_weight` INTEGER NOT NULL, `large_length` INTEGER NOT NULL, `giant_weight` INTEGER NOT NULL, `giant_length` INTEGER NOT NULL, `icon_small` TEXT NOT NULL, `icon_default` TEXT NOT NULL, `icon_large` TEXT NOT NULL, `icon_giant` TEXT NOT NULL, `favourite_fish` INTEGER NOT NULL, `sortOrder` INTEGER NOT NULL)",
+      "CREATE TABLE `WeatherError` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `timestamp` INTEGER NOT NULL, `message` TEXT NOT NULL, `catchId` INTEGER)",
+      "CREATE TABLE `WeatherUpdateAttempt` (`catchId` INTEGER PRIMARY KEY NOT NULL, `attemptedAt` INTEGER NOT NULL, `succeeded` INTEGER NOT NULL, `errorMessage` TEXT)",
+      "CREATE TABLE `PlaceOfInterest` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `typeId` TEXT NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `name` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL)",
+      "CREATE TABLE `PlaceOfInterestType` (`id` TEXT PRIMARY KEY NOT NULL, `name` TEXT NOT NULL, `icon` TEXT NOT NULL, `sortOrder` INTEGER NOT NULL)",
+      "CREATE TABLE `FishingSession` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `startedAt` INTEGER NOT NULL, `endedAt` INTEGER, `notes` TEXT NOT NULL, `fisherman` TEXT NOT NULL)",
+      "CREATE TABLE `TrackPoint` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `fishingSessionId` INTEGER NOT NULL, `timestamp` INTEGER NOT NULL, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `speed` REAL NOT NULL, `accuracy` REAL NOT NULL, FOREIGN KEY(`fishingSessionId`) REFERENCES `FishingSession`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE)",
+      "CREATE INDEX `index_TrackPoint_fishingSessionId` ON `TrackPoint` (`fishingSessionId`)",
+      "CREATE TABLE `Media` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `latitude` REAL, `longitude` REAL, `pointTime` INTEGER, `mimeType` TEXT NOT NULL, `originalFileName` TEXT NOT NULL, `fileName` TEXT NOT NULL, `externalId` TEXT)",
+      "CREATE TABLE `FishDiaryPage` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `startDate` INTEGER NOT NULL, `endDate` INTEGER, `location` TEXT NOT NULL, `fishingMethod` TEXT NOT NULL, `catch` TEXT NOT NULL, `story` TEXT NOT NULL)",
+      "CREATE TABLE `ActiveFishingSession` (`singletonId` INTEGER PRIMARY KEY NOT NULL, `sessionId` INTEGER NOT NULL, `locationCheckIntervalSeconds` INTEGER NOT NULL, `minTrackPointIntervalSeconds` INTEGER NOT NULL, `maxTrackPointIntervalSeconds` INTEGER NOT NULL, `minTrackPointDistanceMeters` INTEGER NOT NULL)"
+    ]
+  }
+}

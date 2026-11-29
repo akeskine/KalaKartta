@@ -34,6 +34,8 @@ import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.Lifecycle
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -171,10 +173,18 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun initializeDatabase(): Boolean {
+    private suspend fun initializeDatabase(): Boolean {
         return try {
-            db = AppDatabase.getInstance(this)
+            db = withContext(Dispatchers.IO) {
+                AppDatabase.getInstance(this@MainActivity).also {
+                    // Room.build() alone does not open or migrate the database.
+                    it.openHelper.writableDatabase
+                    it.initializeDefaults()
+                }
+            }
             true
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             android.util.Log.e("KalaKartta", "Database initialization failed", e)
             showDatabaseInitializationError(e)
@@ -183,23 +193,33 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showDatabaseInitializationError(error: Exception) {
+        val details = "KalaKartta ${BuildConfig.VERSION_NAME}\n${error.stackTraceToString()}"
         val dialog = AlertDialog.Builder(this)
             .setTitle("Tietokantavirhe")
             .setMessage(
                 "Tietokannan avaaminen epäonnistui, joten normaalia käyttöä ei jatketa " +
-                        "tietojen suojaamiseksi. Yritä käynnistää tietokanta uudelleen. " +
-                        "Jos virhe toistuu, sovelluksen poistaminen ja uudelleenasennus " +
-                        "voi korjata migraation, mutta poistaa paikalliset tiedot.\n\n" +
+                        "tietojen suojaamiseksi. Yritä käynnistää sovellus uudelleen. " +
+                        "Jos virhe toistuu, ota tämä virheilmoitus talteen ja ota yhteyttä " +
+                        "sovelluksen kehittäjään. Älä poista sovellusta tai tyhjennä sen tietoja.\n\n" +
                         "Virhe: ${error.localizedMessage}"
             )
             .setNegativeButton("Sulje") { _, _ -> finish() }
             .setPositiveButton("Yritä uudelleen") { _, _ -> recreate() }
+            .setNeutralButton("Kopioi virhe", null)
             .setCancelable(false)
             .create()
+        dialog.setOnShowListener {
+            dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
+                val clipboard = getSystemService(CLIPBOARD_SERVICE) as android.content.ClipboardManager
+                clipboard.setPrimaryClip(android.content.ClipData.newPlainText("KalaKartan tietokantavirhe", details))
+                Toast.makeText(this, "Virhetiedot kopioitu", Toast.LENGTH_SHORT).show()
+            }
+        }
         dialogOrientationLock.show(dialog)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
         val crashFile = java.io.File(filesDir, "startup-crash.txt")
 
         if (crashFile.exists()) {
@@ -231,14 +251,38 @@ class MainActivity : AppCompatActivity() {
                 )
             }
 
-            super.onCreate(savedInstanceState)
             returnToDiaryOnBack = savedInstanceState?.getBoolean(RETURN_TO_DIARY_STATE)
                 ?: intent.getBooleanExtra(SummaryMapNavigator.EXTRA_RETURN_TO_DIARY, false)
 
             android.util.Log.d("KalaKartta", "before config init")
             Configuration.getInstance().userAgentValue = packageName
             android.util.Log.d("KalaKartta", "before db init")
-            if (!initializeDatabase()) return
+            lifecycleScope.launch {
+                if (!initializeDatabase()) return@launch
+                try {
+                    initializeContent(savedInstanceState, crashFile)
+                    // onStart/onResume may already have run while the database was opening.
+                    if (lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
+                        startControllers()
+                    }
+                    if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                        resumeControllers()
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (t: Throwable) {
+                    crashFile.writeText(t.stackTraceToString())
+                    throw t
+                }
+            }
+        } catch (t: Throwable) {
+            crashFile.writeText(t.stackTraceToString())
+            throw t
+        }
+    }
+
+    private fun initializeContent(savedInstanceState: Bundle?, crashFile: java.io.File) {
+        try {
             android.util.Log.d("KalaKartta", "after db init")
 
             setContentView(R.layout.activity_main)
@@ -340,7 +384,7 @@ class MainActivity : AppCompatActivity() {
                         // Suljetaan asetukset ennen sessioiden listauksen avaamista.
                         // Näkyvä Takaisin-linkki avaa edellisen valikon tuloksen kautta.
                         settingsManager.closeSettings()
-                        
+
                         // Avataan FishingSessionActivity suoraan oikealla ID:llä
                         val intent = Intent(this@MainActivity, fi.anssi.kalakartta.ui.FishingSessionActivity::class.java)
                         intent.putExtra("EXTRA_OPEN_SESSION_ID", sessionId)
@@ -537,7 +581,7 @@ class MainActivity : AppCompatActivity() {
                 // Tarkista rajat ennen päälle kytkemistä
                 val checkingHeatmap = newHeatmap && !heatmapEnabled
                 val checkingRoutes = newRoutes && !routesEnabled
-                
+
                 if (checkingHeatmap || checkingRoutes) {
                     settingsManager.checkLimits(checkingHeatmap, checkingRoutes) { success ->
                         if (success) {
@@ -602,11 +646,6 @@ class MainActivity : AppCompatActivity() {
             }
 
             android.util.Log.d("KalaKartta", "after db init")
-            
-            // Esitäyttö taustasäikeessä
-            lifecycleScope.launch(Dispatchers.IO) {
-                db.initializeDefaults()
-            }
 
             map.addMapListener(object : MapListener {
                 override fun onScroll(event: ScrollEvent?): Boolean {
@@ -726,7 +765,7 @@ class MainActivity : AppCompatActivity() {
             if (crashFile.exists()) {
                 crashFile.delete()
             }
-            
+
             settingsManager.checkShowUserManual()
         } catch (t: Throwable) {
             crashFile.writeText(t.stackTraceToString())
@@ -901,6 +940,10 @@ class MainActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
+        startControllers()
+    }
+
+    private fun startControllers() {
         if (::locationController.isInitialized) {
             locationController.onStart((application as KalaKarttaApplication).isForegroundEntry(this))
         }
@@ -1080,6 +1123,10 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        resumeControllers()
+    }
+
+    private fun resumeControllers() {
         if (!::map.isInitialized ||
             !::mapNavigationController.isInitialized ||
             !::fishingSessionController.isInitialized ||

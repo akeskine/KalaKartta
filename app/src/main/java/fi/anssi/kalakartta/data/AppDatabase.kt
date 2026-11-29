@@ -108,12 +108,16 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "kalakartta-db"
                 )
-                .addMigrations(MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12, MIGRATION_12_13, MIGRATION_13_14, MIGRATION_14_15, MIGRATION_15_16, MIGRATION_16_17, MIGRATION_17_18, MIGRATION_18_19, MIGRATION_19_20, MIGRATION_20_21, MIGRATION_21_22, MIGRATION_22_23, MIGRATION_23_24, MIGRATION_24_25, MIGRATION_25_26)
+                .addMigrations(*ALL_MIGRATIONS)
                 .build()
                 INSTANCE = instance
                 instance
             }
         }
+
+        // Keep the same migration set available to the builder and upgrade tests.
+        val ALL_MIGRATIONS: Array<Migration>
+            get() = arrayOf(MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12, MIGRATION_12_13, MIGRATION_13_14, MIGRATION_14_15, MIGRATION_15_16, MIGRATION_16_17, MIGRATION_17_18, MIGRATION_18_19, MIGRATION_19_20, MIGRATION_20_21, MIGRATION_21_22, MIGRATION_22_23, MIGRATION_23_24, MIGRATION_24_25, MIGRATION_25_26)
 
         val MIGRATION_20_21 = object : Migration(20, 21) {
             override fun migrate(db: SupportSQLiteDatabase) {
@@ -184,11 +188,12 @@ abstract class AppDatabase : RoomDatabase() {
 
         val MIGRATION_19_20 = object : Migration(19, 20) {
             override fun migrate(db: SupportSQLiteDatabase) {
+                // Historical pressure must remain pressure; seaLevel is added in 24 -> 25.
                 // Poistetaan tripNotes-kenttä FishCatch-taulusta.
                 // SQLite ei tue sarakkeen poistamista suoraan, joten luodaan uusi taulu ja kopioidaan tiedot.
-                db.execSQL("CREATE TABLE `FishCatch_new` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `species` TEXT NOT NULL, `eventType` TEXT, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `caughtAt` INTEGER, `weight` INTEGER, `length` INTEGER, `method` TEXT NOT NULL, `strikeDepth` REAL, `waterDepth` REAL, `waterTemp` REAL, `airTemp` REAL, `cloudiness` INTEGER, `rain` INTEGER, `rainHourMm` REAL, `windSpeed` REAL, `windDirection` INTEGER, `seaLevel` REAL, `weatherSource` TEXT NOT NULL, `weatherTime` INTEGER, `weatherStation` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL, `fisherman` TEXT NOT NULL, `lure` TEXT, `lureColor` TEXT, `otherSpecies` TEXT, `weatherDataCompleteTime` INTEGER)")
+                db.execSQL("CREATE TABLE `FishCatch_new` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `species` TEXT NOT NULL, `eventType` TEXT, `latitude` REAL NOT NULL, `longitude` REAL NOT NULL, `caughtAt` INTEGER, `weight` INTEGER, `length` INTEGER, `method` TEXT NOT NULL, `strikeDepth` REAL, `waterDepth` REAL, `waterTemp` REAL, `airTemp` REAL, `cloudiness` INTEGER, `rain` INTEGER, `rainHourMm` REAL, `windSpeed` REAL, `windDirection` INTEGER, `pressure` REAL, `weatherSource` TEXT NOT NULL, `weatherTime` INTEGER, `weatherStation` TEXT NOT NULL, `additionalInfo` TEXT NOT NULL, `originalRef` TEXT NOT NULL, `fisherman` TEXT NOT NULL, `lure` TEXT, `lureColor` TEXT, `otherSpecies` TEXT, `weatherDataCompleteTime` INTEGER)")
                 
-                db.execSQL("INSERT INTO `FishCatch_new` (`id`, `species`, `eventType`, `latitude`, `longitude`, `caughtAt`, `weight`, `length`, `method`, `strikeDepth`, `waterDepth`, `waterTemp`, `airTemp`, `cloudiness`, `rain`, `rainHourMm`, `windSpeed`, `windDirection`, `seaLevel`, `weatherSource`, `weatherTime`, `weatherStation`, `additionalInfo`, `originalRef`, `fisherman`, `lure`, `lureColor`, `otherSpecies`, `weatherDataCompleteTime`) SELECT `id`, `species`, `eventType`, `latitude`, `longitude`, `caughtAt`, `weight`, `length`, `method`, `strikeDepth`, `waterDepth`, `waterTemp`, `airTemp`, `cloudiness`, `rain`, `rainHourMm`, `windSpeed`, `windDirection`, `seaLevel`, `weatherSource`, `weatherTime`, `weatherStation`, `additionalInfo`, `originalRef`, `fisherman`, `lure`, `lureColor`, `otherSpecies`, `weatherDataCompleteTime` FROM `FishCatch`")
+                db.execSQL("INSERT INTO `FishCatch_new` (`id`, `species`, `eventType`, `latitude`, `longitude`, `caughtAt`, `weight`, `length`, `method`, `strikeDepth`, `waterDepth`, `waterTemp`, `airTemp`, `cloudiness`, `rain`, `rainHourMm`, `windSpeed`, `windDirection`, `pressure`, `weatherSource`, `weatherTime`, `weatherStation`, `additionalInfo`, `originalRef`, `fisherman`, `lure`, `lureColor`, `otherSpecies`, `weatherDataCompleteTime`) SELECT `id`, `species`, `eventType`, `latitude`, `longitude`, `caughtAt`, `weight`, `length`, `method`, `strikeDepth`, `waterDepth`, `waterTemp`, `airTemp`, `cloudiness`, `rain`, `rainHourMm`, `windSpeed`, `windDirection`, `pressure`, `weatherSource`, `weatherTime`, `weatherStation`, `additionalInfo`, `originalRef`, `fisherman`, `lure`, `lureColor`, `otherSpecies`, `weatherDataCompleteTime` FROM `FishCatch`")
                 
                 db.execSQL("DROP TABLE `FishCatch`")
                 db.execSQL("ALTER TABLE `FishCatch_new` RENAME TO `FishCatch`")
@@ -334,7 +339,7 @@ abstract class AppDatabase : RoomDatabase() {
                     "rainHourMm REAL",
                     "windSpeed REAL",
                     "windDirection INTEGER",
-                    "seaLevel REAL",
+                    "pressure REAL",
                     "weatherSource TEXT NOT NULL DEFAULT ''",
                     "weatherTime INTEGER",
                     "weatherStation TEXT NOT NULL DEFAULT ''",
@@ -380,7 +385,7 @@ abstract class AppDatabase : RoomDatabase() {
                         "rainHourMm REAL, " +
                         "windSpeed REAL, " +
                         "windDirection INTEGER, " +
-                        "seaLevel REAL, " +
+                        "pressure REAL, " +
                         "weatherSource TEXT NOT NULL, " +
                         "weatherTime INTEGER, " +
                         "weatherStation TEXT NOT NULL, " +
@@ -389,7 +394,7 @@ abstract class AppDatabase : RoomDatabase() {
                         "tripNotes TEXT NOT NULL, " +
                         "weatherDataCompleteTime INTEGER)")
                 
-                val columns = "id, species, eventType, latitude, longitude, caughtAt, weight, length, method, strikeDepth, waterDepth, waterTemp, airTemp, cloudiness, rain, rainHourMm, windSpeed, windDirection, seaLevel, weatherSource, weatherTime, weatherStation, additionalInfo, originalRef, tripNotes, weatherDataCompleteTime"
+                val columns = "id, species, eventType, latitude, longitude, caughtAt, weight, length, method, strikeDepth, waterDepth, waterTemp, airTemp, cloudiness, rain, rainHourMm, windSpeed, windDirection, pressure, weatherSource, weatherTime, weatherStation, additionalInfo, originalRef, tripNotes, weatherDataCompleteTime"
                 db.execSQL("INSERT INTO FishCatch_new ($columns) SELECT $columns FROM FishCatch")
                 db.execSQL("DROP TABLE FishCatch")
                 db.execSQL("ALTER TABLE FishCatch_new RENAME TO FishCatch")

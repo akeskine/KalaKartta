@@ -15,8 +15,8 @@ android {
         applicationId = "fi.anssi.kalakartta"
         minSdk = 24
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.20"
+        versionCode = 2
+        versionName = "0.20.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -59,6 +59,7 @@ dependencies {
     implementation(libs.proj4j)
     implementation(libs.proj4j.epsg)
     testImplementation(libs.junit)
+    testImplementation("org.xerial:sqlite-jdbc:3.41.2.2")
     testImplementation("org.json:json:20240303")
     testImplementation("net.sf.kxml:kxml2:2.3.0")
     androidTestImplementation(libs.androidx.espresso.core)
