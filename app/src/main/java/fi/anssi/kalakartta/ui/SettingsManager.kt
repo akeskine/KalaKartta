@@ -8,13 +8,14 @@ import android.widget.*
 import fi.anssi.kalakartta.BuildConfig
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.result.ActivityResult
 import androidx.lifecycle.lifecycleScope
 import fi.anssi.kalakartta.R
 import fi.anssi.kalakartta.data.AppDatabase
 import fi.anssi.kalakartta.io.ImportExportManager
 import fi.anssi.kalakartta.utils.enlargeButtons
 import fi.anssi.kalakartta.MainActivity
+import fi.anssi.kalakartta.utils.DeferredActivityResult
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -23,6 +24,7 @@ class SettingsManager(
     private val activity: AppCompatActivity,
     private val db: AppDatabase,
     private val importExportManager: ImportExportManager,
+    settingsActivityResult: DeferredActivityResult<Intent, ActivityResult>,
     private val dialogOrientationLock: DialogOrientationLock,
     private val onWeatherSettingsChanged: (Boolean) -> Unit = {},
     private val onMapSettingsChanged: () -> Unit = {},
@@ -32,10 +34,8 @@ class SettingsManager(
 
     private var currentDialog: AlertDialog? = null
     private var pendingActivityResultRequestCode: Int? = null
-    private val settingsActivityLauncher = activity.registerForActivityResult(
-        ActivityResultContracts.StartActivityForResult()
-    ) { result ->
-        val requestCode = pendingActivityResultRequestCode ?: return@registerForActivityResult
+    private val settingsActivityLauncher = settingsActivityResult.bind { result ->
+        val requestCode = pendingActivityResultRequestCode ?: return@bind
         pendingActivityResultRequestCode = null
         onSettingsActivityResult(requestCode, result.resultCode, result.data)
     }

@@ -15,8 +15,8 @@ android {
         applicationId = "fi.anssi.kalakartta"
         minSdk = 24
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.20.1"
+        versionCode = 3
+        versionName = "0.20.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

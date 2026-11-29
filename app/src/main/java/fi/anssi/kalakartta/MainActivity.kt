@@ -30,6 +30,7 @@ import fi.anssi.kalakartta.ui.MapSourceIds
 import fi.anssi.kalakartta.ui.MapSourceQuickSelectPolicy
 import fi.anssi.kalakartta.ui.WindDirectionView
 import fi.anssi.kalakartta.utils.SessionStatsFormatter
+import fi.anssi.kalakartta.utils.DeferredActivityResult
 import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
@@ -75,9 +76,8 @@ class MainActivity : AppCompatActivity() {
         SettingsStore(getSharedPreferences("settings", MODE_PRIVATE))
     }
 
-    private val requestNotificationPermissionLauncher = registerForActivityResult(
-        ActivityResultContracts.RequestPermission()
-    ) { isGranted: Boolean ->
+    private val notificationPermissionResult = DeferredActivityResult(this, ActivityResultContracts.RequestPermission())
+    private val requestNotificationPermissionLauncher = notificationPermissionResult.bind { isGranted: Boolean ->
         if (isGranted) {
             // Jos lupa annettiin, kokeillaan avata asetukset uudelleen
             // Mutta tarkistetaan vielä Alarm-lupa jos tarpeen
@@ -87,20 +87,23 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private val fishingSessionActivityLauncher = registerForActivityResult(
-        ActivityResultContracts.StartActivityForResult()
-    ) { result ->
+    private val fishingSessionActivityResult = DeferredActivityResult(this, ActivityResultContracts.StartActivityForResult())
+    private val fishingSessionActivityLauncher = fishingSessionActivityResult.bind { result ->
         handleActivityResult(3001, result.resultCode, result.data)
     }
 
     private var pendingActivityResultRequestCode: Int? = null
-    private val activityResultLauncher = registerForActivityResult(
-        ActivityResultContracts.StartActivityForResult()
-    ) { result ->
-        val requestCode = pendingActivityResultRequestCode ?: return@registerForActivityResult
+    private val generalActivityResult = DeferredActivityResult(this, ActivityResultContracts.StartActivityForResult())
+    private val activityResultLauncher = generalActivityResult.bind { result ->
+        val requestCode = pendingActivityResultRequestCode ?: return@bind
         pendingActivityResultRequestCode = null
         handleActivityResult(requestCode, result.resultCode, result.data)
     }
+
+    // Keep this order stable across recreation. No registration may wait for Room to open.
+    private val locationPermissionResult = DeferredActivityResult(this, ActivityResultContracts.RequestPermission())
+    private val importExportLaunchers = ImportExportManager.Launchers(this)
+    private val settingsActivityResult = DeferredActivityResult(this, ActivityResultContracts.StartActivityForResult())
 
     fun getNotificationPermissionLauncher() = requestNotificationPermissionLauncher
 
@@ -261,6 +264,12 @@ class MainActivity : AppCompatActivity() {
                 if (!initializeDatabase()) return@launch
                 try {
                     initializeContent(savedInstanceState, crashFile)
+                    notificationPermissionResult.activate()
+                    fishingSessionActivityResult.activate()
+                    generalActivityResult.activate()
+                    locationPermissionResult.activate()
+                    importExportLaunchers.activate()
+                    settingsActivityResult.activate()
                     // onStart/onResume may already have run while the database was opening.
                     if (lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
                         startControllers()
@@ -303,6 +312,7 @@ class MainActivity : AppCompatActivity() {
                 activity = this,
                 map = map,
                 settingsStore = settingsStore,
+                locationPermissionResult = locationPermissionResult,
                 isSelectionMode = { isSelectionMode }
             )
             weatherController = WeatherController(
@@ -353,11 +363,12 @@ class MainActivity : AppCompatActivity() {
             importExportManager = ImportExportManager(
                 activity = this,
                 db = db,
+                launchers = importExportLaunchers,
                 onDocumentPickerReturned = { locationController.suppressAutoCenterUntilStop() },
                 onImportDone = { forceRefreshSpecies -> reloadMarkersFromDb(forceRefreshSpecies) }
             )
 
-            settingsManager = SettingsManager(this, db, importExportManager, onWeatherSettingsChanged = { isEnabled ->
+            settingsManager = SettingsManager(this, db, importExportManager, settingsActivityResult, onWeatherSettingsChanged = { isEnabled ->
                 if (isEnabled) {
                     checkWeather(force = true)
                 }

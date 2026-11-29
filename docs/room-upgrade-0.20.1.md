@@ -1,5 +1,9 @@
 # Version 0.20.1 tietokantakorjauksen kokeilu
 
+**Käytä korjausversiota 0.20.2:** versiossa 0.20.1 havaittiin tietokannan
+avauksen jälkeinen ActivityResult-rekisteröinnin ajoitusvirhe.
+[Version 0.20.2 korjaus ja kokeiluohje](room-upgrade-0.20.2.md).
+
 Korjaus palauttaa migraatioiden 8→9 ja 19→20 ilmanpainesarakkeen nimeksi
 `pressure`. Merivedenkorkeuden `seaLevel` lisätään edelleen migraatiossa 24→25.
 Tietokantaversio säilyy numerossa 26. Sovellusversio on 0.20.1, versionCode 2.

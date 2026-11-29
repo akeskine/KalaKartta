@@ -8,7 +8,7 @@ import android.widget.TextView
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import androidx.activity.ComponentActivity
-import androidx.activity.result.contract.ActivityResultContract
+import androidx.activity.result.ActivityResultCaller
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.lifecycle.lifecycleScope
@@ -18,6 +18,7 @@ import fi.anssi.kalakartta.data.MediaService
 import fi.anssi.kalakartta.data.PlaceOfInterest
 import fi.anssi.kalakartta.data.JsonService
 import fi.anssi.kalakartta.utils.enlargeButtons
+import fi.anssi.kalakartta.utils.DeferredActivityResult
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
@@ -31,9 +32,41 @@ import java.util.*
 class ImportExportManager(
     private val activity: ComponentActivity,
     private val db: AppDatabase,
+    private val launchers: Launchers,
     private val onDocumentPickerReturned: () -> Unit,
     private val onImportDone: (forceRefreshSpecies: Boolean) -> Unit
 ) {
+    /** Construct during Activity field initialization, before STARTED and before opening Room. */
+    class Launchers(caller: ActivityResultCaller) {
+        val export = DeferredActivityResult(caller, ActivityResultContracts.CreateDocument("application/json"))
+        val exportSpecies = DeferredActivityResult(caller, ActivityResultContracts.CreateDocument("application/json"))
+        val exportRoutes = DeferredActivityResult(caller, ActivityResultContracts.CreateDocument("application/json"))
+        val exportDiary = DeferredActivityResult(caller, ActivityResultContracts.CreateDocument("application/json"))
+        val importPoints = DeferredActivityResult(caller, ActivityResultContracts.OpenDocument())
+        val importSpecies = DeferredActivityResult(caller, ActivityResultContracts.OpenDocument())
+        val importRoutes = DeferredActivityResult(caller, ActivityResultContracts.OpenDocument())
+        val importDiary = DeferredActivityResult(caller, ActivityResultContracts.OpenDocument())
+        val exportMedia = DeferredActivityResult(caller, ActivityResultContracts.CreateDocument("application/zip"))
+        val importMedia = DeferredActivityResult(caller, ActivityResultContracts.OpenDocument())
+        val exportAll = DeferredActivityResult(caller, ActivityResultContracts.CreateDocument("application/zip"))
+        val importAll = DeferredActivityResult(caller, ActivityResultContracts.OpenDocument())
+
+        fun activate() {
+            export.activate()
+            exportSpecies.activate()
+            exportRoutes.activate()
+            exportDiary.activate()
+            importPoints.activate()
+            importSpecies.activate()
+            importRoutes.activate()
+            importDiary.activate()
+            exportMedia.activate()
+            importMedia.activate()
+            exportAll.activate()
+            importAll.activate()
+        }
+    }
+
     private val jsonService = JsonService()
     private val mediaService = MediaService(activity)
 
@@ -44,10 +77,10 @@ class ImportExportManager(
         }
     }
 
-    private fun <I> registerDocumentLauncher(
-        contract: ActivityResultContract<I, Uri?>,
+    private fun <I> bindDocumentLauncher(
+        result: DeferredActivityResult<I, Uri?>,
         onResult: (Uri?) -> Unit
-    ) = activity.registerForActivityResult(contract) { uri ->
+    ) = result.bind { uri ->
         onDocumentPickerReturned()
         onResult(uri)
     }
@@ -55,64 +88,64 @@ class ImportExportManager(
     private var pendingExportCatches: List<FishCatch>? = null
     private var pendingExportPlaces: List<PlaceOfInterest>? = null
 
-    private val exportLauncher = registerDocumentLauncher(
-        ActivityResultContracts.CreateDocument("application/json")
+    private val exportLauncher = bindDocumentLauncher(
+        launchers.export
     ) { uri ->
         uri?.let { exportToJson(it, pendingExportCatches, pendingExportPlaces) }
         pendingExportCatches = null
         pendingExportPlaces = null
     }
 
-    private val exportSpeciesLauncher = registerDocumentLauncher(
-        ActivityResultContracts.CreateDocument("application/json")
+    private val exportSpeciesLauncher = bindDocumentLauncher(
+        launchers.exportSpecies
     ) { uri ->
         uri?.let { exportSpeciesToJson(it) }
     }
 
-    private val exportRoutesLauncher = registerDocumentLauncher(
-        ActivityResultContracts.CreateDocument("application/json")
+    private val exportRoutesLauncher = bindDocumentLauncher(
+        launchers.exportRoutes
     ) { uri ->
         uri?.let { exportRoutesToJson(it) }
     }
 
-    private val exportDiaryLauncher = registerDocumentLauncher(
-        ActivityResultContracts.CreateDocument("application/json")
+    private val exportDiaryLauncher = bindDocumentLauncher(
+        launchers.exportDiary
     ) { uri ->
         uri?.let { exportDiaryToJson(it) }
     }
 
-    private val importLauncher = registerDocumentLauncher(
-        ActivityResultContracts.OpenDocument()
+    private val importLauncher = bindDocumentLauncher(
+        launchers.importPoints
     ) { uri ->
         uri?.let { importFromJson(it) }
     }
 
-    private val importSpeciesLauncher = registerDocumentLauncher(
-        ActivityResultContracts.OpenDocument()
+    private val importSpeciesLauncher = bindDocumentLauncher(
+        launchers.importSpecies
     ) { uri ->
         uri?.let { importSpeciesFromJson(it) }
     }
 
-    private val importRoutesLauncher = registerDocumentLauncher(
-        ActivityResultContracts.OpenDocument()
+    private val importRoutesLauncher = bindDocumentLauncher(
+        launchers.importRoutes
     ) { uri ->
         uri?.let { importRoutesFromJson(it) }
     }
 
-    private val importDiaryLauncher = registerDocumentLauncher(
-        ActivityResultContracts.OpenDocument()
+    private val importDiaryLauncher = bindDocumentLauncher(
+        launchers.importDiary
     ) { uri ->
         uri?.let { importDiaryFromJson(it) }
     }
 
-    private val exportMediaLauncher = registerDocumentLauncher(
-        ActivityResultContracts.CreateDocument("application/zip")
+    private val exportMediaLauncher = bindDocumentLauncher(
+        launchers.exportMedia
     ) { uri ->
         uri?.let { exportMediaToZip(it) }
     }
 
-    private val importMediaLauncher = registerDocumentLauncher(
-        ActivityResultContracts.OpenDocument()
+    private val importMediaLauncher = bindDocumentLauncher(
+        launchers.importMedia
     ) { uri ->
         uri?.let { importMediaFromZip(it) }
     }
@@ -159,14 +192,14 @@ class ImportExportManager(
         importMediaLauncher.launch(arrayOf("application/zip", "application/octet-stream", "*/*"))
     }
 
-    private val exportAllLauncher = registerDocumentLauncher(
-        ActivityResultContracts.CreateDocument("application/zip")
+    private val exportAllLauncher = bindDocumentLauncher(
+        launchers.exportAll
     ) { uri ->
         uri?.let { exportAllToZip(it) }
     }
 
-    private val importAllLauncher = registerDocumentLauncher(
-        ActivityResultContracts.OpenDocument()
+    private val importAllLauncher = bindDocumentLauncher(
+        launchers.importAll
     ) { uri ->
         uri?.let { importAllFromZip(it) }
     }

@@ -10,7 +10,6 @@ import android.location.Location
 import android.location.LocationManager
 import android.view.MotionEvent
 import androidx.appcompat.app.AppCompatActivity
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.toBitmap
 import com.google.android.material.button.MaterialButton
@@ -20,12 +19,14 @@ import org.osmdroid.views.overlay.mylocation.GpsMyLocationProvider
 import org.osmdroid.views.overlay.mylocation.IMyLocationProvider
 import org.osmdroid.views.overlay.mylocation.MyLocationNewOverlay
 import fi.anssi.kalakartta.R
+import fi.anssi.kalakartta.utils.DeferredActivityResult
 
 /** Owns the map location overlay, permissions and location-related UI lifecycle. */
 class LocationController(
     private val activity: AppCompatActivity,
     private val map: OsmMapView,
     private val settingsStore: SettingsStore,
+    locationPermissionResult: DeferredActivityResult<String, Boolean>,
     private val isSelectionMode: () -> Boolean
 ) {
     private companion object {
@@ -43,9 +44,7 @@ class LocationController(
     private var autoCenterSuppressed = false
     private var autoCenterRequestId = 0L
     private var autoCenterWaitingForRequestId: Long? = null
-    private val locationPermissionLauncher = activity.registerForActivityResult(
-        ActivityResultContracts.RequestPermission()
-    ) { isGranted ->
+    private val locationPermissionLauncher = locationPermissionResult.bind { isGranted ->
         if (isGranted) {
             enableMyLocationIfPermitted()
             if (activityResumed) {
