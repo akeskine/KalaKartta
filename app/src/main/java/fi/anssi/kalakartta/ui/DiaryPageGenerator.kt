@@ -31,11 +31,25 @@ internal object DiaryPageGenerator {
                 day.add(Calendar.DAY_OF_MONTH, 1)
             }
         }
+        removeCoveredDays(days, pages)
+        return days.toList()
+    }
+
+    fun missingCatchDays(points: List<FishCatch>, pages: List<FishDiaryPage>): List<Long> {
+        val days = points.asSequence()
+            .filter { it.species != "UNKNOWN" }
+            .mapNotNull { it.caughtAt?.takeIf { timestamp -> timestamp > 0L } }
+            .map { DiaryPageDateRange.from(it).start }
+            .toCollection(TreeSet<Long>())
+        removeCoveredDays(days, pages)
+        return days.toList()
+    }
+
+    private fun removeCoveredDays(days: TreeSet<Long>, pages: List<FishDiaryPage>) {
         pages.forEach { page ->
             val range = DiaryPageDateRange.from(page)
             if (range.start <= range.end) days.subSet(range.start, true, range.end, true).clear()
         }
-        return days.toList()
     }
 
     fun catchText(points: List<FishCatch>, species: Map<String, FishSpecies>): String =
@@ -62,11 +76,21 @@ internal object DiaryPageGenerator {
         story = FishingSessionSummaryFormatter.format(sessions)
     )
 
-    fun generateMissingPages(db: AppDatabase): Int {
-        var count = 0
+    fun generateMissingPages(db: AppDatabase): List<Long> = generatePages(db, fromFishPoints = false)
+
+    // Run after session days have been generated, so only points outside those pages remain.
+    fun generateMissingCatchPages(db: AppDatabase): List<Long> = generatePages(db, fromFishPoints = true)
+
+    private fun generatePages(db: AppDatabase, fromFishPoints: Boolean): List<Long> {
+        var generatedDays = emptyList<Long>()
         db.runInTransaction {
             val dao = db.fishDiaryPageDao()
-            val days = missingDays(db.fishingSessionDao().getAll(), dao.getAll())
+            val pages = dao.getAll()
+            val days = if (fromFishPoints) {
+                missingCatchDays(db.fishCatchDao().getAll(), pages)
+            } else {
+                missingDays(db.fishingSessionDao().getAll(), pages)
+            }
             if (days.isNotEmpty()) {
                 val species = db.fishSpeciesDao().getAll().associateBy { it.id }
                 days.forEach { day ->
@@ -75,9 +99,9 @@ internal object DiaryPageGenerator {
                     val sessions = db.fishingSessionDao().getSessionsInRange(range.start, range.end)
                     dao.insert(createPage(day, points, sessions, species))
                 }
-                count = days.size
+                generatedDays = days
             }
         }
-        return count
+        return generatedDays
     }
 }

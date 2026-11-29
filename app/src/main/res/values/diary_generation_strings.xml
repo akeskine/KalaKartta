@@ -2,6 +2,8 @@
 <resources>
     <string name="diary_generate_missing_days">Generoi puuttuvat päivät</string>
     <string name="diary_generating_missing_days">Generoidaan puuttuvia päiviä…</string>
-    <string name="diary_generated_days">Luotiin %1$d päiväkirjasivua.</string>
+    <string name="diary_generated_days">Generoitiin %1$d kpl uusia päiväkirjasivuja aikavälille %2$s - %3$s</string>
+    <string name="diary_generated_no_days">Generoitiin 0 kpl uusia päiväkirjasivuja.</string>
+    <string name="diary_generate_catch_days_confirmation">Löytyi myös kalapisteitä, jotka eivät liity mihinkään kalapäiväkirjasivuun tai kalastussessioon. Generoidaanko myös näille päiväkirjasivut? Uusia päiväkirjasivuja syntyisi %1$d kpl aikavälille %2$s - %3$s</string>
     <string name="diary_generation_failed">Puuttuvien päivien generointi epäonnistui.</string>
 </resources>

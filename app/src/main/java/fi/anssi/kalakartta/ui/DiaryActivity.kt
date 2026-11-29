@@ -199,7 +199,7 @@ class DiaryActivity : AppCompatActivity() {
         }
     }
 
-    private fun generateMissingDays() {
+    private fun generateMissingDays(fromFishPoints: Boolean = false) {
         if (isGeneratingMissingDays) return
         isGeneratingMissingDays = true
         diaryLoadRequestId++
@@ -207,10 +207,26 @@ class DiaryActivity : AppCompatActivity() {
         generateMissingDaysButton.setText(R.string.diary_generating_missing_days)
         lifecycleScope.launch {
             try {
-                val count = withContext(Dispatchers.IO) { DiaryPageGenerator.generateMissingPages(db) }
+                val (days, orphanDays) = withContext(Dispatchers.IO) {
+                    val days = if (fromFishPoints) {
+                        DiaryPageGenerator.generateMissingCatchPages(db)
+                    } else {
+                        DiaryPageGenerator.generateMissingPages(db)
+                    }
+                    val orphanDays = if (fromFishPoints) emptyList() else {
+                        DiaryPageGenerator.missingCatchDays(db.fishCatchDao().getAll(), db.fishDiaryPageDao().getAll())
+                    }
+                    days to orphanDays
+                }
                 generateMissingDaysButton.visibility = View.GONE
-                Toast.makeText(this@DiaryActivity, getString(R.string.diary_generated_days, count), Toast.LENGTH_LONG).show()
                 loadDiaryPages()
+                AlertDialog.Builder(this@DiaryActivity)
+                    .setMessage(generationMessage(days))
+                    .setCancelable(false)
+                    .setPositiveButton("OK") { _, _ ->
+                        if (orphanDays.isNotEmpty()) confirmCatchPageGeneration(orphanDays)
+                    }
+                    .show()
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
@@ -222,6 +238,34 @@ class DiaryActivity : AppCompatActivity() {
             }
         }
     }
+
+    private fun generationMessage(days: List<Long>): String {
+        if (days.isEmpty()) return getString(R.string.diary_generated_no_days)
+        return getString(
+            R.string.diary_generated_days, days.size,
+            formatGenerationDate(days.first()), formatGenerationDate(days.last())
+        )
+    }
+
+    private fun confirmCatchPageGeneration(days: List<Long>) {
+        val dialog = AlertDialog.Builder(this)
+            .setMessage(getString(
+                R.string.diary_generate_catch_days_confirmation, days.size,
+                formatGenerationDate(days.first()), formatGenerationDate(days.last())
+            ))
+            .setPositiveButton("Kyllä") { _, _ -> generateMissingDays(fromFishPoints = true) }
+            .setNegativeButton("Ei", null)
+            .show()
+        dialog.getButton(AlertDialog.BUTTON_NEGATIVE).apply {
+            isFocusableInTouchMode = true
+            requestFocus()
+        }
+    }
+
+    private fun formatGenerationDate(day: Long): String =
+        SimpleDateFormat("dd.MM.yyyy", Locale("fi", "FI")).apply {
+            timeZone = this@DiaryActivity.timeZone
+        }.format(Date(day))
 
     private fun performSearch(rawQuery: String) {
         val query = rawQuery.trim()

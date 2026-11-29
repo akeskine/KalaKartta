@@ -86,6 +86,54 @@ class DiaryPageGeneratorTest {
     }
 
     @Test
+    fun uncoveredFishPointsProduceSortedDistinctLocalDaysIncludingNonCatchEvents() {
+        val points = listOf(
+            point("2026-11-28T22:00:00Z"),
+            point("2026-11-27T21:59:59Z"),
+            point("2026-11-27T22:00:00Z").copy(eventType = FishCatch.LOST_FISH),
+            point("2026-11-28T10:00:00Z")
+        )
+
+        assertEquals(
+            listOf(time("2026-11-26T22:00:00Z"), time("2026-11-27T22:00:00Z"), time("2026-11-28T22:00:00Z")),
+            DiaryPageGenerator.missingCatchDays(points, emptyList())
+        )
+    }
+
+    @Test
+    fun existingPagesCoverFishPointsThroughTheEndOfTheirLastDay() {
+        val points = listOf(
+            point("2026-11-25T22:00:00Z"), point("2026-11-27T21:59:59Z"),
+            point("2026-11-27T22:00:00Z"), point("2026-11-28T21:59:59Z"),
+            point("2026-11-28T22:00:00Z")
+        )
+        val pages = listOf(page("2026-11-26T12:00:00Z", "2026-11-27T08:00:00Z"), page("2026-11-28T10:00:00Z"))
+
+        assertEquals(listOf(time("2026-11-28T22:00:00Z")), DiaryPageGenerator.missingCatchDays(points, pages))
+    }
+
+    @Test
+    fun undatedPointsAndNonFishMarkersDoNotProduceDiaryDays() {
+        val point = point("2026-11-27T10:00:00Z")
+        val points = listOf(
+            point.copy(species = "UNKNOWN"), point.copy(caughtAt = null),
+            point.copy(caughtAt = 0L), point.copy(caughtAt = -1L)
+        )
+
+        assertTrue(DiaryPageGenerator.missingCatchDays(points, emptyList()).isEmpty())
+    }
+
+    @Test
+    fun uncoveredCatchDaysFollowHelsinkiClockChanges() {
+        val points = listOf(
+            point("2026-03-28T22:00:00Z"), point("2026-03-29T21:00:00Z"),
+            point("2026-10-24T21:00:00Z"), point("2026-10-25T22:00:00Z")
+        )
+
+        assertEquals(points.map { it.caughtAt }, DiaryPageGenerator.missingCatchDays(points, emptyList()))
+    }
+
+    @Test
     fun generatedPageUsesAllFishPointMethodsAndExistingSummaryFormats() {
         val day = time("2026-11-26T22:00:00Z")
         val sessions = listOf(
@@ -127,6 +175,10 @@ class DiaryPageGeneratorTest {
         DiaryPageGenerator.missingDays(sessions, pages, now = time("2026-11-29T12:00:00Z"))
 
     private fun session(start: String, end: String) = FishingSession(startedAt = time(start), endedAt = time(end))
+
+    private fun point(at: String) = FishCatch(
+        species = "PERCH", latitude = 0.0, longitude = 0.0, caughtAt = time(at)
+    )
 
     private fun page(start: String, end: String? = null) = FishDiaryPage(
         startDate = time(start), endDate = end?.let(::time), location = "Puula", fishingMethod = "", catch = "", story = ""
