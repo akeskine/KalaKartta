@@ -10,6 +10,7 @@ import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
 import java.net.URLDecoder
 import java.nio.file.Files
 import java.util.Locale
@@ -20,7 +21,7 @@ class CopernicusRadarTest {
     private val jpeg = byteArrayOf(0xFF.toByte(), 0xD8.toByte(), 1, 0xFF.toByte(), 0xD9.toByte())
 
     @Test
-    fun radarRequestsUseBrowserRgbRatioIwDualVHighResolutionAndBothOrbitsWithoutCloudFilter() {
+    fun radarRequestsUseBrowserVvDecibelGamma0IwDualVHighResolutionAndBothOrbitsWithoutCloudFilter() {
         val body = CopernicusProcessRequest.body(14, 9386, 4590, date, dataset = radar)
         val request = JSONObject(body)
         val data = request.getJSONObject("input").getJSONArray("data").getJSONObject(0)
@@ -38,9 +39,9 @@ class CopernicusRadarTest {
         assertTrue(data.getJSONObject("processing").getBoolean("orthorectify"))
         assertEquals("COPERNICUS", data.getJSONObject("processing").getString("demInstance"))
         val script = request.getString("evalscript")
-        assertTrue(script.contains("s.VV / 0.28"))
-        assertTrue(script.contains("s.VH / 0.06"))
-        assertTrue(script.contains("s.VH / s.VV / 0.49"))
+        assertTrue(script.contains("Math.max(0, Math.log(s.VV) * 0.21714724095 + 1)"))
+        assertTrue(script.contains("return [value, value, value]"))
+        assertFalse(script.contains("VH"))
         assertTrue(script.contains("s.VV <= 0"))
         assertEquals(body, CopernicusProcessRequest.body(14, 9386, 4590, date,
             maxCloudCoveragePercent = 100, dataset = radar))
@@ -100,6 +101,11 @@ class CopernicusRadarTest {
         val root = Files.createTempDirectory("copernicus-radar-cache").toFile()
         try {
             val cache = CopernicusTileCache(root)
+            val oldRgb = jpeg.copyOf().also { it[2] = 3 }
+            File(root, "satellite/sentinel1-iw-dv-rgb-v1/$date/0/4/10/9.jpg").apply {
+                parentFile?.mkdirs()
+                writeBytes(oldRgb)
+            }
             val optical = jpeg.copyOf().also { it[2] = 2 }
             cache.putCached(date, 4, 10, 9, optical)
             var loads = 0

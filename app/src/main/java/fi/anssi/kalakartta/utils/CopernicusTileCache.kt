@@ -123,7 +123,7 @@ class CopernicusTileCache(
         require(x >= 0 && x.toLong() < tileCount && y >= 0 && y.toLong() < tileCount) {
             "Tile coordinates are outside the zoom level"
         }
-        val directory = if (dataset == CopernicusDataset.SENTINEL_1) "sentinel1-iw-dv-rgb-v1" else ""
+        val directory = if (dataset == CopernicusDataset.SENTINEL_1) "sentinel1-iw-dv-vv-db-v1" else ""
         val cloudKey = if (dataset.supportsCloudCoverage) maxCloudCoveragePercent else 0
         return File(rootDirectory, "satellite/$directory/$imageDate/$cloudKey/$zoom/$x/$y.jpg")
     }

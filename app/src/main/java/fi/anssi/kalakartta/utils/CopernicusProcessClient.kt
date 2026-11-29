@@ -139,15 +139,17 @@ function evaluatePixel(s) {
     ];
 }"""
 
-    // Copernicus Browser Default / IW VV+VH / 8_RGB-RATIO.
+    // Copernicus Browser Default / IW VV+VH / IW-DV-VV-DECIBEL-GAMMA0-ORTHORECTIFIED.
     // https://github.com/eu-cdse/copernicus-browser/blob/main/src/assets/cache/configuration.json
     private const val RADAR_EVALSCRIPT = """//VERSION=3
 function setup() {
-    return { input: ["VV", "VH", "dataMask"], output: { bands: 3, sampleType: "AUTO" } };
+    return { input: ["VV", "dataMask"], output: { bands: 3, sampleType: "AUTO" } };
 }
 function evaluatePixel(s) {
     if (s.dataMask == 0 || s.VV <= 0) return [0, 0, 0];
-    return [s.VV / 0.28, s.VH / 0.06, s.VH / s.VV / 0.49];
+    // Display VV in decibels from -20 to 0, using the Browser's scaling.
+    const value = Math.max(0, Math.log(s.VV) * 0.21714724095 + 1);
+    return [value, value, value];
 }"""
 
     fun body(
